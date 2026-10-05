@@ -8,7 +8,9 @@ public static class LauncherItemFilter
         LauncherItemTypeFilter typeFilter,
         string? extensionQuery,
         LauncherItemKind kind,
-        string targetPath)
+        string targetPath,
+        string? searchQuery = null,
+        string? alias = null)
     {
         var matchesType = typeFilter switch
         {
@@ -19,6 +21,8 @@ public static class LauncherItemFilter
             _ => false
         };
 
-        return matchesType && LauncherExtensionFilter.Matches(extensionQuery, kind, targetPath);
+        return matchesType
+            && LauncherExtensionFilter.Matches(extensionQuery, kind, targetPath)
+            && LauncherItemSearchFilter.Matches(searchQuery, alias, targetPath);
     }
 }

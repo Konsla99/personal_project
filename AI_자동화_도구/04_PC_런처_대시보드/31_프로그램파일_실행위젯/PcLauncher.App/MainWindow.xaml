@@ -126,8 +126,11 @@
                 </StackPanel>
             </Border>
 
-            <DockPanel Grid.Row="2" LastChildFill="True" Margin="0,0,0,12">
-                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+            <StackPanel Grid.Row="2" Margin="0,0,0,12">
+                <TextBlock Text="파일은 기본 앱으로 열거나 파일 위치를 탐색기에서 확인할 수 있습니다."
+                           Margin="0,0,0,8" TextWrapping="Wrap"
+                           FontSize="12" Foreground="#788396" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                     <TextBlock Text="유형" VerticalAlignment="Center" Margin="0,0,6,0"
                                FontSize="12" FontWeight="SemiBold" Foreground="#526176" />
                     <ComboBox SelectedValue="{Binding ItemTypeFilter, UpdateSourceTrigger=PropertyChanged}"
@@ -142,12 +145,14 @@
                                FontSize="12" FontWeight="SemiBold" Foreground="#526176" />
                     <TextBox Text="{Binding ExtensionQuery, UpdateSourceTrigger=PropertyChanged}"
                              Width="190" Height="32" Padding="8,4" VerticalContentAlignment="Center"
-                             ToolTip="공백으로 구분해 입력하세요. 예: .pdf .md" />
+                             Margin="0,0,14,0" ToolTip="공백으로 구분해 입력하세요. 예: .pdf .md" />
+                    <TextBlock Text="검색" VerticalAlignment="Center" Margin="0,0,8,0"
+                               FontSize="12" FontWeight="SemiBold" Foreground="#526176" />
+                    <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                             Width="180" Height="32" Padding="8,4" VerticalContentAlignment="Center"
+                             ToolTip="별칭, 실제 이름 또는 경로를 검색합니다." />
                 </StackPanel>
-                <TextBlock Text="파일은 기본 앱으로 열거나 파일 위치를 탐색기에서 확인할 수 있습니다."
-                           VerticalAlignment="Center" TextWrapping="Wrap"
-                           FontSize="12" Foreground="#788396" />
-            </DockPanel>
+            </StackPanel>
 
             <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <Grid>

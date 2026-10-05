@@ -15,6 +15,7 @@ public sealed class MainViewModel : ObservableObject
     private LauncherGroupViewModel? _selectedGroup;
     private string _statusMessage = "이 앱은 로컬 항목만 사용합니다.";
     private string _extensionQuery = string.Empty;
+    private string _searchQuery = string.Empty;
     private LauncherItemTypeFilter _itemTypeFilter = LauncherItemTypeFilter.All;
     private bool _isAlwaysOnTop;
     private bool _isInitialized;
@@ -34,6 +35,18 @@ public sealed class MainViewModel : ObservableObject
         set
         {
             if (SetProperty(ref _extensionQuery, value))
+            {
+                ApplyItemFilters();
+            }
+        }
+    }
+
+    public string SearchQuery
+    {
+        get => _searchQuery;
+        set
+        {
+            if (SetProperty(ref _searchQuery, value))
             {
                 ApplyItemFilters();
             }
@@ -60,6 +73,7 @@ public sealed class MainViewModel : ObservableObject
             if (SetProperty(ref _selectedGroup, value) && _isInitialized)
             {
                 ExtensionQuery = string.Empty;
+                SearchQuery = string.Empty;
                 ItemTypeFilter = LauncherItemTypeFilter.All;
                 _ = RefreshItemsAsync();
             }
@@ -261,6 +275,7 @@ public sealed class MainViewModel : ObservableObject
 
         UpdateItem(itemViewModel.Id, item => item with { Alias = normalizedAlias });
         itemViewModel.Update(_catalog.Items.Single(item => item.Id == itemViewModel.Id));
+        ApplyItemFilters();
         await SaveCatalogAsync("별칭을 저장했습니다. 실제 파일명과 경로는 바뀌지 않았습니다.");
     }
 
@@ -339,7 +354,13 @@ public sealed class MainViewModel : ObservableObject
     {
         Items.Clear();
         foreach (var item in _groupItems.Where(item =>
-            LauncherItemFilter.Matches(ItemTypeFilter, ExtensionQuery, item.Kind, item.TargetPath)))
+            LauncherItemFilter.Matches(
+                ItemTypeFilter,
+                ExtensionQuery,
+                item.Kind,
+                item.TargetPath,
+                SearchQuery,
+                item.Alias)))
         {
             Items.Add(item);
         }

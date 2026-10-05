@@ -1,9 +1,34 @@
+using System.Windows.Media;
 using PcLauncher.App.Models;
 using PcLauncher.App.Services;
+using PcLauncher.App.ViewModels;
 
 // Run from the launcher directory with: dotnet run --project PcLauncher.App.Tests/PcLauncher.App.Tests.csproj
 var cases = new (string Name, bool Expected, bool Actual)[]
 {
+    ("빈 검색어는 별칭 및 경로와 관계없이 통과한다", true,
+        LauncherItemSearchFilter.Matches("", "보고서 별칭", @"C:\Work\report.pdf")),
+    ("공백 검색어는 필터를 적용하지 않는다", true,
+        LauncherItemSearchFilter.Matches("   ", null, @"C:\Work\report.pdf")),
+    ("실제 파일 이름의 일부를 대소문자 구분 없이 찾는다", true,
+        LauncherItemSearchFilter.Matches("REPORT", null, @"C:\Work\annual-report.pdf")),
+    ("별칭의 일부를 대소문자 구분 없이 찾는다", true,
+        LauncherItemSearchFilter.Matches("draft", "Quarterly Draft", @"C:\Work\q1.pdf")),
+    ("폴더 및 상위 경로도 검색한다", true,
+        LauncherItemSearchFilter.Matches("Archive", null, @"D:\Archive\2025\Notes")),
+    ("별칭과 경로 모두 일치하지 않으면 제외한다", false,
+        LauncherItemSearchFilter.Matches("budget", "Quarterly Draft", @"C:\Work\q1.pdf")),
+    ("검색어 양끝의 공백은 무시한다", true,
+        LauncherItemSearchFilter.Matches("  report  ", null, @"C:\Work\annual-report.pdf")),
+    ("검색·유형·확장자 조건을 함께 만족하면 표시한다", true,
+        LauncherItemFilter.Matches(LauncherItemTypeFilter.File, ".pdf", LauncherItemKind.File,
+            @"C:\Work\report.pdf", "report", null)),
+    ("별칭 검색도 유형·확장자 필터와 함께 적용한다", true,
+        LauncherItemFilter.Matches(LauncherItemTypeFilter.File, ".pdf", LauncherItemKind.File,
+            @"C:\Work\q1.pdf", "draft", "Quarterly Draft")),
+    ("검색 조건이 맞지 않으면 유형과 확장자가 일치해도 제외한다", false,
+        LauncherItemFilter.Matches(LauncherItemTypeFilter.File, ".pdf", LauncherItemKind.File,
+            @"C:\Work\report.pdf", "budget", null)),
     ("전체 유형은 폴더를 포함한다", true,
         LauncherItemFilter.Matches(LauncherItemTypeFilter.All, "", LauncherItemKind.Folder, @"C:\Work\Notes")),
     ("폴더 필터는 폴더만 포함한다", true,
@@ -48,4 +73,56 @@ foreach (var test in cases)
     Console.WriteLine($"{(test.Expected == test.Actual ? "PASS" : "FAIL")}: {test.Name}");
 }
 
-return failed.Count == 0 ? 0 : 1;
+var aliasEditResult = await AliasEditRefreshesSearchAsync();
+Console.WriteLine($"{(aliasEditResult ? "PASS" : "FAIL")}: 별칭 변경 및 그룹 전환 시 검색 목록을 갱신한다");
+
+return failed.Count == 0 && aliasEditResult ? 0 : 1;
+
+static async Task<bool> AliasEditRefreshesSearchAsync()
+{
+    var testDirectory = Path.Combine(Path.GetTempPath(), $"PcLauncher.Tests.{Guid.NewGuid():N}");
+    Directory.CreateDirectory(testDirectory);
+
+    try
+    {
+        var targetPath = Path.Combine(testDirectory, "quarterly-report.pdf");
+        await File.WriteAllTextAsync(targetPath, string.Empty);
+
+        var viewModel = new MainViewModel(
+            new CatalogStore(Path.Combine(testDirectory, "catalog.json")),
+            new TestWindowsShellService());
+        await viewModel.InitializeAsync();
+        await viewModel.AddItemAsync(LauncherItemKind.File, targetPath);
+
+        var item = viewModel.Items.Single();
+        await viewModel.EditAliasAsync(item, "Quarterly Draft");
+        viewModel.SearchQuery = "draft";
+        var itemInitiallyMatches = viewModel.Items.Contains(item);
+
+        await viewModel.EditAliasAsync(item, "Final");
+        var aliasEditHidesItem = viewModel.Items.Count == 0;
+
+        viewModel.SearchQuery = "report";
+        var targetPathMatches = viewModel.Items.Contains(item);
+        await viewModel.AddGroupAsync("두 번째 그룹");
+        var groupSwitchResetsSearch = string.IsNullOrEmpty(viewModel.SearchQuery) && viewModel.Items.Count == 0;
+
+        return itemInitiallyMatches && aliasEditHidesItem && targetPathMatches && groupSwitchResetsSearch;
+    }
+    finally
+    {
+        Directory.Delete(testDirectory, recursive: true);
+    }
+}
+
+sealed class TestWindowsShellService : IWindowsShellService
+{
+    public Task<ImageSource?> GetIconAsync(
+        string targetPath,
+        bool isFolder,
+        CancellationToken cancellationToken = default) => Task.FromResult<ImageSource?>(null);
+
+    public void Open(string targetPath) { }
+
+    public void ShowInExplorer(string targetPath) { }
+}

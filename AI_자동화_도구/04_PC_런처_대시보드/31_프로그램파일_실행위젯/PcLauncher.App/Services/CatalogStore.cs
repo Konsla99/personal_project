@@ -15,9 +15,17 @@ public sealed class CatalogStore
     private readonly string _catalogPath;
 
     public CatalogStore()
+        : this(Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "PcLauncher",
+            "catalog.json"))
     {
-        var localData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        _catalogPath = Path.Combine(localData, "PcLauncher", "catalog.json");
+    }
+
+    public CatalogStore(string catalogPath)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(catalogPath);
+        _catalogPath = Path.GetFullPath(catalogPath);
     }
 
     public string CatalogPath => _catalogPath;
