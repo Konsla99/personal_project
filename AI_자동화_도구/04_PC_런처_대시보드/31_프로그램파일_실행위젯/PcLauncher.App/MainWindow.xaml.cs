@@ -114,6 +114,32 @@ public partial class MainWindow : Window
         }
     }
 
+    private void Favorites_DragOver(object sender, DragEventArgs e)
+    {
+        var canAcceptFiles = _viewModel.SelectedGroup is not null &&
+            (e.AllowedEffects & DragDropEffects.Copy) != 0 &&
+            e.Data.GetDataPresent(DataFormats.FileDrop);
+        e.Effects = canAcceptFiles ? DragDropEffects.Copy : DragDropEffects.None;
+        e.Handled = true;
+    }
+
+    private async void Favorites_Drop(object sender, DragEventArgs e)
+    {
+        if (_viewModel.SelectedGroup is null ||
+            (e.AllowedEffects & DragDropEffects.Copy) == 0 ||
+            !e.Data.GetDataPresent(DataFormats.FileDrop) ||
+            e.Data.GetData(DataFormats.FileDrop) is not string[] paths)
+        {
+            e.Effects = DragDropEffects.None;
+            e.Handled = true;
+            return;
+        }
+
+        e.Effects = DragDropEffects.Copy;
+        e.Handled = true;
+        await _viewModel.AddDroppedItemsAsync(paths);
+    }
+
     private async void EditAlias_Click(object sender, RoutedEventArgs e)
     {
         var item = GetItem(sender);

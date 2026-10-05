@@ -76,7 +76,18 @@ foreach (var test in cases)
 var aliasEditResult = await AliasEditRefreshesSearchAsync();
 Console.WriteLine($"{(aliasEditResult ? "PASS" : "FAIL")}: 별칭 변경 및 그룹 전환 시 검색 목록을 갱신한다");
 
-return failed.Count == 0 && aliasEditResult ? 0 : 1;
+var dropTypeResult = DropPathsAreClassifiedByKind();
+Console.WriteLine($"{(dropTypeResult ? "PASS" : "FAIL")}: 드롭 경로를 폴더·프로그램·파일로 분류한다");
+var relativeDropPathResult = RelativeDropPathsAreRejected();
+Console.WriteLine($"{(relativeDropPathResult ? "PASS" : "FAIL")}: 로컬 절대 경로가 아닌 드롭은 분류 전에 거부한다");
+var stableDropGroupResult = await DroppedBatchStaysInInitialGroupAsync();
+Console.WriteLine($"{(stableDropGroupResult ? "PASS" : "FAIL")}: 드롭 중 그룹을 바꿔도 전체 항목을 처음 그룹에 등록한다");
+var mixedDropResult = await DroppedBatchSkipsInvalidPathAsync();
+Console.WriteLine($"{(mixedDropResult ? "PASS" : "FAIL")}: 잘못된 경로가 포함된 드롭도 유효한 항목을 등록하고 결과를 알린다");
+var failedDropSaveResult = await DropSaveFailureIsReportedAsync();
+Console.WriteLine($"{(failedDropSaveResult ? "PASS" : "FAIL")}: 드롭 저장 실패 시 메모리 반영과 디스크 저장 상태를 구분해 알린다");
+
+return failed.Count == 0 && aliasEditResult && dropTypeResult && relativeDropPathResult && stableDropGroupResult && mixedDropResult && failedDropSaveResult ? 0 : 1;
 
 static async Task<bool> AliasEditRefreshesSearchAsync()
 {
@@ -115,12 +126,192 @@ static async Task<bool> AliasEditRefreshesSearchAsync()
     }
 }
 
+static bool DropPathsAreClassifiedByKind()
+{
+    var testDirectory = Path.Combine(Path.GetTempPath(), $"PcLauncher.DropTests.{Guid.NewGuid():N}");
+    var executableNamedFolder = Path.Combine(testDirectory, "folder.exe");
+    Directory.CreateDirectory(executableNamedFolder);
+
+    try
+    {
+        var cases = new (string Name, LauncherItemKind Expected, LauncherItemKind Actual)[]
+        {
+            ("디렉터리 이름이 exe로 끝나도 폴더로 분류한다", LauncherItemKind.Folder,
+                LauncherItemDropClassifier.Resolve(executableNamedFolder)),
+            ("exe 파일은 프로그램으로 분류한다", LauncherItemKind.Program,
+                LauncherItemDropClassifier.Resolve(Path.Combine(testDirectory, "editor.EXE"))),
+            ("lnk 파일은 프로그램으로 분류한다", LauncherItemKind.Program,
+                LauncherItemDropClassifier.Resolve(Path.Combine(testDirectory, "editor.LNK"))),
+            ("일반 문서는 파일로 분류한다", LauncherItemKind.File,
+                LauncherItemDropClassifier.Resolve(Path.Combine(testDirectory, "notes.pdf")))
+        };
+
+        foreach (var test in cases)
+        {
+            Console.WriteLine($"{(test.Expected == test.Actual ? "PASS" : "FAIL")}: {test.Name}");
+        }
+
+        return cases.All(test => test.Expected == test.Actual);
+    }
+    finally
+    {
+        Directory.Delete(testDirectory, recursive: true);
+    }
+}
+
+static bool RelativeDropPathsAreRejected()
+{
+    try
+    {
+        _ = LauncherItemDropClassifier.Resolve("relative.exe");
+        return false;
+    }
+    catch (ArgumentException)
+    {
+        return true;
+    }
+}
+
+static async Task<bool> DroppedBatchStaysInInitialGroupAsync()
+{
+    var testDirectory = Path.Combine(Path.GetTempPath(), $"PcLauncher.DropBatchTests.{Guid.NewGuid():N}");
+    Directory.CreateDirectory(testDirectory);
+
+    var shell = new BlockingWindowsShellService();
+    Task? dropTask = null;
+    try
+    {
+        var firstPath = Path.Combine(testDirectory, "first.pdf");
+        var secondPath = Path.Combine(testDirectory, "second.md");
+        await File.WriteAllTextAsync(firstPath, string.Empty);
+        await File.WriteAllTextAsync(secondPath, string.Empty);
+
+        var store = new CatalogStore(Path.Combine(testDirectory, "catalog.json"));
+        var viewModel = new MainViewModel(store, shell);
+        await viewModel.InitializeAsync();
+        var initialGroup = viewModel.Groups[0];
+
+        await viewModel.AddGroupAsync("두 번째 그룹");
+        var secondGroup = viewModel.Groups.Single(group => group.Name == "두 번째 그룹");
+        viewModel.SelectedGroup = initialGroup;
+
+        dropTask = viewModel.AddDroppedItemsAsync([firstPath, secondPath]);
+        await shell.FirstIconRequested.WaitAsync(TimeSpan.FromSeconds(10));
+        viewModel.SelectedGroup = secondGroup;
+        shell.ReleaseFirstIconLoad();
+        await dropTask;
+
+        var catalog = await store.LoadAsync();
+        return catalog.Items.Count == 2
+            && catalog.Items.All(item => item.GroupId == initialGroup.Id)
+            && viewModel.Items.Count == 0;
+    }
+    finally
+    {
+        shell.ReleaseFirstIconLoad();
+        try
+        {
+            if (dropTask is not null)
+            {
+                await dropTask;
+            }
+        }
+        finally
+        {
+            Directory.Delete(testDirectory, recursive: true);
+        }
+    }
+}
+
+static async Task<bool> DroppedBatchSkipsInvalidPathAsync()
+{
+    var testDirectory = Path.Combine(Path.GetTempPath(), $"PcLauncher.DropInvalidTests.{Guid.NewGuid():N}");
+    Directory.CreateDirectory(testDirectory);
+
+    try
+    {
+        var validPath = Path.Combine(testDirectory, "valid.pdf");
+        await File.WriteAllTextAsync(validPath, string.Empty);
+
+        var store = new CatalogStore(Path.Combine(testDirectory, "catalog.json"));
+        var viewModel = new MainViewModel(store, new TestWindowsShellService());
+        await viewModel.InitializeAsync();
+        await viewModel.AddDroppedItemsAsync([validPath, "relative.exe"]);
+
+        var catalog = await store.LoadAsync();
+        return catalog.Items.Count == 1
+            && string.Equals(catalog.Items[0].TargetPath, validPath, StringComparison.OrdinalIgnoreCase)
+            && viewModel.StatusMessage.Contains("1개를 추가하고 1개를 건너뛰었습니다", StringComparison.Ordinal);
+    }
+    finally
+    {
+        Directory.Delete(testDirectory, recursive: true);
+    }
+}
+
+static async Task<bool> DropSaveFailureIsReportedAsync()
+{
+    var testDirectory = Path.Combine(Path.GetTempPath(), $"PcLauncher.DropSaveTests.{Guid.NewGuid():N}");
+    Directory.CreateDirectory(testDirectory);
+
+    try
+    {
+        var validPath = Path.Combine(testDirectory, "valid.pdf");
+        await File.WriteAllTextAsync(validPath, string.Empty);
+
+        var catalogParentFile = Path.Combine(testDirectory, "catalog-parent");
+        await File.WriteAllTextAsync(catalogParentFile, "blocks directory creation");
+        var store = new CatalogStore(Path.Combine(catalogParentFile, "catalog.json"));
+        var viewModel = new MainViewModel(store, new TestWindowsShellService());
+        await viewModel.InitializeAsync();
+        await viewModel.AddDroppedItemsAsync([validPath]);
+
+        return viewModel.Items.Count == 1
+            && viewModel.StatusMessage.Contains("앱 목록에 반영했지만 저장하지 못했습니다", StringComparison.Ordinal);
+    }
+    finally
+    {
+        Directory.Delete(testDirectory, recursive: true);
+    }
+}
+
 sealed class TestWindowsShellService : IWindowsShellService
 {
     public Task<ImageSource?> GetIconAsync(
         string targetPath,
         bool isFolder,
         CancellationToken cancellationToken = default) => Task.FromResult<ImageSource?>(null);
+
+    public void Open(string targetPath) { }
+
+    public void ShowInExplorer(string targetPath) { }
+}
+
+sealed class BlockingWindowsShellService : IWindowsShellService
+{
+    private readonly TaskCompletionSource<bool> _firstIconRequested =
+        new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource<bool> _iconLoadReleased =
+        new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private int _iconRequestCount;
+
+    public Task FirstIconRequested => _firstIconRequested.Task;
+
+    public async Task<ImageSource?> GetIconAsync(
+        string targetPath,
+        bool isFolder,
+        CancellationToken cancellationToken = default)
+    {
+        if (Interlocked.Increment(ref _iconRequestCount) == 1)
+        {
+            _firstIconRequested.TrySetResult(true);
+            await _iconLoadReleased.Task.WaitAsync(cancellationToken);
+        }
+
+        return null;
+    }
+
+    public void ReleaseFirstIconLoad() => _iconLoadReleased.TrySetResult(true);
 
     public void Open(string targetPath) { }
 

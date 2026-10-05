@@ -211,10 +211,85 @@ public sealed class MainViewModel : ObservableObject
 
     public async Task AddItemAsync(LauncherItemKind kind, string path)
     {
-        if (SelectedGroup is null)
+        var groupId = SelectedGroup?.Id;
+        if (await AddItemToGroupAsync(kind, path, groupId))
+        {
+            await SaveCatalogAsync("즐겨찾기에 추가했습니다.");
+        }
+    }
+
+    public async Task AddDroppedItemsAsync(IEnumerable<string> paths)
+    {
+        ArgumentNullException.ThrowIfNull(paths);
+
+        var groupId = SelectedGroup?.Id;
+        if (groupId is null)
         {
             StatusMessage = "먼저 그룹을 선택해 주세요.";
             return;
+        }
+
+        var distinctPaths = paths
+            .Where(path => !string.IsNullOrWhiteSpace(path))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        if (distinctPaths.Count == 0)
+        {
+            return;
+        }
+
+        var addedCount = 0;
+        var skippedCount = 0;
+        var lastFailureMessage = string.Empty;
+        foreach (var path in distinctPaths)
+        {
+            try
+            {
+                var kind = LauncherItemDropClassifier.Resolve(path);
+                if (await AddItemToGroupAsync(kind, path, groupId))
+                {
+                    addedCount++;
+                }
+                else
+                {
+                    skippedCount++;
+                    lastFailureMessage = StatusMessage;
+                }
+            }
+            catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException)
+            {
+                skippedCount++;
+                lastFailureMessage = $"항목을 등록하지 못했습니다. {ex.Message}";
+                StatusMessage = lastFailureMessage;
+            }
+        }
+
+        if (addedCount > 0)
+        {
+            if (!await SaveCatalogAsync("즐겨찾기에 추가했습니다."))
+            {
+                var saveFailureMessage = StatusMessage;
+                var skippedSummary = skippedCount > 0 ? $" {skippedCount}개를 건너뛰었습니다." : string.Empty;
+                StatusMessage = $"드롭한 항목 {addedCount}개를 앱 목록에 반영했지만 저장하지 못했습니다.{skippedSummary} {saveFailureMessage}";
+                return;
+            }
+
+            StatusMessage = skippedCount == 0
+                ? $"드롭한 항목 {addedCount}개를 즐겨찾기에 추가했습니다."
+                : $"드롭한 항목 {addedCount}개를 추가하고 {skippedCount}개를 건너뛰었습니다. {lastFailureMessage}";
+        }
+        else if (skippedCount > 1)
+        {
+            StatusMessage = $"드롭한 항목 {skippedCount}개를 등록하지 못했습니다. {lastFailureMessage}";
+        }
+    }
+
+    private async Task<bool> AddItemToGroupAsync(LauncherItemKind kind, string path, Guid? groupId)
+    {
+        if (groupId is null)
+        {
+            StatusMessage = "먼저 그룹을 선택해 주세요.";
+            return false;
         }
 
         try
@@ -225,37 +300,42 @@ public sealed class MainViewModel : ObservableObject
                 !string.Equals(Path.GetExtension(normalizedPath), ".lnk", StringComparison.OrdinalIgnoreCase))
             {
                 StatusMessage = "프로그램은 .exe 또는 .lnk 파일만 등록할 수 있습니다.";
-                return;
+                return false;
             }
 
-            if (_catalog.Items.Any(item => item.GroupId == SelectedGroup.Id &&
+            if (_catalog.Items.Any(item => item.GroupId == groupId.Value &&
                 string.Equals(item.TargetPath, normalizedPath, StringComparison.OrdinalIgnoreCase)))
             {
                 StatusMessage = "이 항목은 현재 그룹에 이미 등록되어 있습니다.";
-                return;
+                return false;
             }
 
             var item = new LauncherItem(
                 Guid.NewGuid(),
-                SelectedGroup.Id,
+                groupId.Value,
                 kind,
                 normalizedPath,
                 null,
-                _catalog.Items.Where(existing => existing.GroupId == SelectedGroup.Id)
+                _catalog.Items.Where(existing => existing.GroupId == groupId.Value)
                     .Select(existing => existing.SortOrder)
                     .DefaultIfEmpty(-1)
                     .Max() + 1);
 
             _catalog = _catalog with { Items = [.. _catalog.Items, item] };
-            var viewModel = new LauncherItemViewModel(item);
-            _groupItems.Add(viewModel);
-            ApplyItemFilters();
-            await LoadIconAsync(viewModel);
-            await SaveCatalogAsync("즐겨찾기에 추가했습니다.");
+            if (SelectedGroup?.Id == groupId.Value)
+            {
+                var viewModel = new LauncherItemViewModel(item);
+                _groupItems.Add(viewModel);
+                ApplyItemFilters();
+                await LoadIconAsync(viewModel);
+            }
+
+            return true;
         }
         catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException or NotSupportedException)
         {
             StatusMessage = $"항목을 등록하지 못했습니다. {ex.Message}";
+            return false;
         }
     }
 
@@ -385,17 +465,19 @@ public sealed class MainViewModel : ObservableObject
         }
     }
 
-    private async Task SaveCatalogAsync(string successMessage)
+    private async Task<bool> SaveCatalogAsync(string successMessage)
     {
         try
         {
             _catalog = _catalog with { AlwaysOnTop = IsAlwaysOnTop };
             await _store.SaveAsync(_catalog);
             StatusMessage = successMessage;
+            return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
             StatusMessage = $"목록을 저장하지 못했습니다. 기존 저장 파일은 유지됩니다. {ex.Message}";
+            return false;
         }
     }
 
