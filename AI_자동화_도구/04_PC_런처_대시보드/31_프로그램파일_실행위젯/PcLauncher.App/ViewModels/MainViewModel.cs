@@ -10,9 +10,11 @@ public sealed class MainViewModel : ObservableObject
 {
     private readonly CatalogStore _store;
     private readonly IWindowsShellService _shell;
+    private readonly List<LauncherItemViewModel> _groupItems = [];
     private LauncherCatalog _catalog = LauncherCatalog.CreateDefault();
     private LauncherGroupViewModel? _selectedGroup;
     private string _statusMessage = "이 앱은 로컬 항목만 사용합니다.";
+    private string _extensionQuery = string.Empty;
     private bool _isAlwaysOnTop;
     private bool _isInitialized;
 
@@ -25,6 +27,18 @@ public sealed class MainViewModel : ObservableObject
     public ObservableCollection<LauncherGroupViewModel> Groups { get; } = [];
     public ObservableCollection<LauncherItemViewModel> Items { get; } = [];
 
+    public string ExtensionQuery
+    {
+        get => _extensionQuery;
+        set
+        {
+            if (SetProperty(ref _extensionQuery, value))
+            {
+                ApplyExtensionFilter();
+            }
+        }
+    }
+
     public LauncherGroupViewModel? SelectedGroup
     {
         get => _selectedGroup;
@@ -32,12 +46,16 @@ public sealed class MainViewModel : ObservableObject
         {
             if (SetProperty(ref _selectedGroup, value) && _isInitialized)
             {
+                ExtensionQuery = string.Empty;
                 _ = RefreshItemsAsync();
             }
         }
     }
 
     public string SelectedGroupName => SelectedGroup?.Name ?? "그룹을 선택해 주세요";
+    public string EmptyStateMessage => _groupItems.Count == 0
+        ? "이 그룹에 아직 항목이 없습니다. 위의 파일·폴더·프로그램 버튼으로 추가해 보세요."
+        : "입력한 확장자와 일치하는 항목이 없습니다.";
     public string StatusMessage { get => _statusMessage; private set => SetProperty(ref _statusMessage, value); }
 
     public bool IsAlwaysOnTop
@@ -202,7 +220,8 @@ public sealed class MainViewModel : ObservableObject
 
             _catalog = _catalog with { Items = [.. _catalog.Items, item] };
             var viewModel = new LauncherItemViewModel(item);
-            Items.Add(viewModel);
+            _groupItems.Add(viewModel);
+            ApplyExtensionFilter();
             await LoadIconAsync(viewModel);
             await SaveCatalogAsync("즐겨찾기에 추가했습니다.");
         }
@@ -239,7 +258,8 @@ public sealed class MainViewModel : ObservableObject
         }
 
         _catalog = _catalog with { Items = _catalog.Items.Where(item => item.Id != itemViewModel.Id).ToList() };
-        Items.Remove(itemViewModel);
+        _groupItems.Remove(itemViewModel);
+        ApplyExtensionFilter();
         await SaveCatalogAsync("즐겨찾기에서 제거했습니다. 실제 파일은 변경하지 않았습니다.");
     }
 
@@ -281,9 +301,10 @@ public sealed class MainViewModel : ObservableObject
 
     private async Task RefreshItemsAsync()
     {
-        Items.Clear();
+        _groupItems.Clear();
         if (SelectedGroup is null)
         {
+            ApplyExtensionFilter();
             return;
         }
 
@@ -293,13 +314,23 @@ public sealed class MainViewModel : ObservableObject
             .Select(item => new LauncherItemViewModel(item))
             .ToList();
 
-        foreach (var item in groupItems)
+        _groupItems.AddRange(groupItems);
+        ApplyExtensionFilter();
+
+        await Task.WhenAll(groupItems.Select(LoadIconAsync));
+        OnPropertyChanged(nameof(SelectedGroupName));
+    }
+
+    private void ApplyExtensionFilter()
+    {
+        Items.Clear();
+        foreach (var item in _groupItems.Where(item =>
+            LauncherExtensionFilter.Matches(ExtensionQuery, item.Kind, item.TargetPath)))
         {
             Items.Add(item);
         }
 
-        await Task.WhenAll(groupItems.Select(LoadIconAsync));
-        OnPropertyChanged(nameof(SelectedGroupName));
+        OnPropertyChanged(nameof(EmptyStateMessage));
     }
 
     private async Task LoadIconAsync(LauncherItemViewModel item)
