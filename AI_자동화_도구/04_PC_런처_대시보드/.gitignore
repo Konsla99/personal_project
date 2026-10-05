@@ -1,0 +1,8 @@
+# Generated build and packaging output
+**/bin/
+**/obj/
+**/publish-*/
+**/AppPackages/
+
+# The repository root ignores all PNG files; these are required MSIX source assets.
+!31_프로그램파일_실행위젯/PcLauncher.Package/Images/*.png
