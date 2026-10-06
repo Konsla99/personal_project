@@ -5,12 +5,11 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap rescap">
 
-  <!-- Replace the development identity and publisher after reserving the app in Partner Center. -->
-  <Identity Name="Vtoree.PcLauncher.Local" ProcessorArchitecture="x64" Publisher="CN=Vtoree" Version="1.0.0.0" />
+  <Identity Name="Konsla99.DeskNest" ProcessorArchitecture="x64" Publisher="CN=06409E94-4485-4E9D-9EE1-3749DB747A79" Version="1.0.0.0" />
 
   <Properties>
-    <DisplayName>PC 런처</DisplayName>
-    <PublisherDisplayName>Vtoree</PublisherDisplayName>
+    <DisplayName>DeskNest</DisplayName>
+    <PublisherDisplayName>콘슬라99</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
   </Properties>
 
@@ -25,8 +24,8 @@
   <Applications>
     <Application Id="App" Executable="PcLauncher.App.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="PC 런처"
-        Description="로컬 파일, 폴더, 프로그램 즐겨찾기 런처"
+        DisplayName="DeskNest"
+        Description="즐겨 찾는 폴더, 파일, 프로그램을 그룹별로 관리하는 오프라인 런처"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
         Square44x44Logo="Images\Square44x44Logo.png">

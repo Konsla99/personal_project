@@ -1,6 +1,6 @@
-# PC 런처·대시보드
+# DeskNest
 
-Windows에서 자주 쓰는 폴더, 파일, 프로그램을 그룹별로 모아 빠르게 여는 설치형 데스크톱 앱입니다. Windows 파일 탐색기와 함께 동작하며, 등록한 항목의 실제 파일명이나 위치는 바꾸지 않습니다.
+Windows에서 자주 쓰는 폴더, 파일, 프로그램을 그룹별로 모아 빠르게 여는 설치형 데스크톱 앱입니다. Windows 파일 탐색기와 함께 동작하며, 등록한 항목의 실제 파일명이나 위치는 바꾸지 않습니다. 앱 이름은 DeskNest입니다.
 
 ## 제품 요구사항
 
@@ -38,7 +38,7 @@ Microsoft Store에서 앱을 설치하고 업데이트하는 과정에는 인터
 
 이 앱은 파일 탐색기와의 연동 및 작은 창의 동작이 중심이므로 WPF를 선택합니다. WPF 창에는 항상 위 표시 속성이 있고, Shell에서 받은 아이콘 핸들을 WPF 이미지 소스로 변환할 수 있어 핵심 기능의 구현 경로가 짧습니다. .NET 10은 LTS 지원 중이며 2028년 11월까지 지원됩니다. 앱 런타임에는 외부 패키지나 네트워크 기능을 추가하지 않습니다. 현재 개발 환경의 Visual Studio WAP 도구는 .NET 8까지의 프로젝트 참조 호환 규칙을 사용하므로, .NET 10 앱을 패키징할 때 버전 의존성을 피하도록 Windows SDK의 `MakePri`와 `MakeAppx`를 직접 호출합니다. 이 방식은 앱 실행 시 개발 도구나 네트워크를 요구하지 않습니다. self-contained 배포는 패키지 크기를 늘리는 대신 .NET 런타임을 앱에 포함해 별도 .NET 설치 의존성을 줄입니다. [WPF와 .NET 10](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/whats-new/net100) · [.NET 지원 정책](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) · [MakePri/MakeAppx 수동 패키징](https://learn.microsoft.com/en-us/windows/msix/desktop/desktop-to-uwp-manual-conversion)
 
-패키지 매니페스트의 앱 이름과 게시자 값은 로컬 개발용 자리표시자입니다. Store 등록 후 Partner Center에서 발급된 identity로 바꾸고 Store 제출용 업로드 패키지를 만들어야 합니다. 현재 스크립트는 서명되지 않은 로컬 `.msix`를 생성하며 Store에 업로드하거나 게시하지 않습니다.
+패키지 매니페스트는 Partner Center에서 발급한 DeskNest identity를 사용합니다. 스크립트는 서명되지 않은 로컬 MSIX와 Store 업로드용 `.msixupload`를 생성하지만 Partner Center에 업로드하거나 게시하지 않습니다. DeskNest 브랜드 아이콘의 매니페스트용 크기별 이미지가 패키지에 포함됩니다.
 
 아이콘은 `SHGetFileInfo`로 Windows Shell에서 얻고, WPF의 `Imaging.CreateBitmapSourceFromHIcon`으로 표시합니다. 아이콘 핸들은 사용 후 해제하며 API 호출은 UI를 막지 않도록 백그라운드에서 처리합니다. [SHGetFileInfo 공식 문서](https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shgetfileinfow)
 
@@ -112,7 +112,7 @@ dotnet build .\31_프로그램파일_실행위젯\PcLauncher.sln -c Debug
 
 개발 실행용 `run-test.bat`은 .NET 10 SDK가 있으면 기본 .NET 10 Debug 빌드를 사용합니다. .NET 8 SDK만 있는 경우 Debug 실행을 위해 `net8.0-windows`로 빌드하는 임시 호환 경로를 제공합니다. 이 경로는 개발 테스트 전용이며 프로젝트의 기본 타깃과 Release/MSIX는 계속 .NET 10입니다.
 
-패키지 출력은 `31_프로그램파일_실행위젯/PcLauncher.Package/bin/Release/PcLauncher-x64.msix`입니다. 로컬 개발용 identity 자리표시자를 사용하고 서명하지 않은 파일이며, Store 예약 identity·최종 브랜드 자산·`.msixupload`는 아직 준비 전입니다. 자세한 내용은 [패키징 안내](31_프로그램파일_실행위젯/PcLauncher.Package/README.md)를 확인하세요.
+패키지 출력은 `31_프로그램파일_실행위젯/PcLauncher.Package/bin/Release/DeskNest-x64.msixupload`입니다. Partner Center의 정확한 identity와 DeskNest 아이콘을 사용하며 Store가 서명하도록 업로드용으로 패키징합니다. 자세한 내용은 [패키징 안내](31_프로그램파일_실행위젯/PcLauncher.Package/README.md)를 확인하세요.
 
 ## 계획 문서
 

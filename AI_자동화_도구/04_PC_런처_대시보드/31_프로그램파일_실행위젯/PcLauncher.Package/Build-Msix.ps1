@@ -15,7 +15,9 @@ $artifactDirectory = Join-Path $packageProjectDirectory 'bin\Release'
 $buildId = [Guid]::NewGuid().ToString('N')
 $publishDirectory = Join-Path $artifactDirectory "publish-$buildId"
 $stageDirectory = Join-Path ([IO.Path]::GetTempPath()) "pc-launcher-msix-$buildId"
-$packagePath = Join-Path $artifactDirectory 'PcLauncher-x64.msix'
+$packagePath = Join-Path $artifactDirectory 'DeskNest-x64.msix'
+$uploadPath = Join-Path $artifactDirectory 'DeskNest-x64.msixupload'
+$uploadZipPath = Join-Path $artifactDirectory "DeskNest-x64-$buildId.zip"
 
 if ([string]::IsNullOrWhiteSpace($WindowsSdkVersion)) {
     $windowsSdkBinRoot = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
@@ -114,10 +116,17 @@ try {
         throw "MakeAppx 패키징에 실패했습니다 (exit code $LASTEXITCODE)."
     }
 
+    Compress-Archive -LiteralPath $packagePath -DestinationPath $uploadZipPath -CompressionLevel Optimal
+    Move-Item -LiteralPath $uploadZipPath -Destination $uploadPath -Force
+
     Write-Output "MSIX 생성 완료: $packagePath"
-    Write-Output '이 패키지는 로컬 개발용 identity placeholder를 사용하며 서명되지 않았습니다. Store 제출 전에 Partner Center identity/게시자와 Store용 시각 자산으로 교체해야 합니다.'
+    Write-Output "Microsoft Store 업로드 파일 생성 완료: $uploadPath"
+    Write-Output '패키지는 Partner Center identity를 사용하며 서명하지 않았습니다. Microsoft Store가 제출 과정에서 패키지를 서명합니다.'
 }
 finally {
+    if (Test-Path -LiteralPath $uploadZipPath -PathType Leaf) {
+        Remove-Item -LiteralPath $uploadZipPath -Force
+    }
     if (Test-Path -LiteralPath $stageDirectory -PathType Container) {
         Remove-Item -LiteralPath $stageDirectory -Recurse -Force
     }

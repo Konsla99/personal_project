@@ -24,12 +24,12 @@
   -WindowsSdkVersion '10.0.22621.0'
 ```
 
-산출물은 `bin\Release\PcLauncher-x64.msix`입니다. Windows SDK가 매니페스트를 검증해 패키지를 생성하지만, 이 로컬 패키지는 서명되지 않아 일반적인 Store 밖 설치용이 아닙니다.
+산출물은 `bin\Release\DeskNest-x64.msix`와 Partner Center 권장 형식인 `bin\Release\DeskNest-x64.msixupload`입니다. 패키지는 Partner Center에서 예약한 앱 identity를 사용하고 서명하지 않습니다. Microsoft Store는 제출된 패키지를 인증하고 서명합니다.
 
-## Store 제출 전
+## Store 제출 상태 및 유의사항
 
-- Partner Center에 앱 이름을 예약하고 매니페스트의 `Identity`와 게시자 값을 Store가 발급한 값으로 바꿉니다.
-- 현재 이미지 파일은 개발용 템플릿 자산이므로 Store 규격의 최종 브랜드 자산으로 교체합니다.
-- Store 제출용 `.msixupload`를 생성하고 Partner Center에서 제출·인증합니다. 이 스크립트는 Store와 통신하거나 제출하지 않습니다.
+- 앱 identity는 Partner Center의 `Konsla99.DeskNest`, 게시자 `CN=06409E94-4485-4E9D-9EE1-3749DB747A79`를 사용합니다.
+- DeskNest 브랜드 아이콘의 매니페스트용 크기별 이미지가 `Images`에 포함됩니다.
+- 이 스크립트는 로컬에서 MSIX와 `.msixupload`를 생성할 뿐, Partner Center에 업로드하거나 제출하지 않습니다.
 
 앱 실행 시에는 이 빌드 도구들이 필요하지 않습니다. MSIX의 `runFullTrust`는 Shell/파일 시스템 연동에 필요한 데스크톱 실행을 선언하며, 매니페스트에는 `internetClient` capability가 없습니다. 다만 Store 설치·업데이트, Explorer, Shell 확장 및 실행한 기본 프로그램이 수행하는 통신까지 앱이 통제하는 것은 아닙니다.
