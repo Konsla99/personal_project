@@ -19,6 +19,41 @@ $packagePath = Join-Path $artifactDirectory 'DeskNest-x64.msix'
 $uploadPath = Join-Path $artifactDirectory 'DeskNest-x64.msixupload'
 $uploadZipPath = Join-Path $artifactDirectory "DeskNest-x64-$buildId.zip"
 
+function New-ScaledPngAsset {
+    param(
+        [Parameter(Mandatory)]
+        [string]$SourcePath,
+        [Parameter(Mandatory)]
+        [string]$DestinationPath,
+        [Parameter(Mandatory)]
+        [int]$Width,
+        [Parameter(Mandatory)]
+        [int]$Height
+    )
+
+    $sourceImage = [System.Drawing.Image]::FromFile($SourcePath)
+    $bitmap = [System.Drawing.Bitmap]::new(
+        $Width,
+        $Height,
+        [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+
+    try {
+        $graphics.Clear([System.Drawing.Color]::Transparent)
+        $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+        $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+        $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+        $graphics.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
+        $graphics.DrawImage($sourceImage, 0, 0, $Width, $Height)
+        $bitmap.Save($DestinationPath, [System.Drawing.Imaging.ImageFormat]::Png)
+    }
+    finally {
+        $graphics.Dispose()
+        $bitmap.Dispose()
+        $sourceImage.Dispose()
+    }
+}
+
 if ([string]::IsNullOrWhiteSpace($WindowsSdkVersion)) {
     $windowsSdkBinRoot = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
     $sdkDirectory = Get-ChildItem -LiteralPath $windowsSdkBinRoot -Directory |
@@ -94,6 +129,32 @@ try {
     New-Item -ItemType Directory -Path $stagedImagesPath -Force | Out-Null
     Get-ChildItem -LiteralPath $sourceImagesPath -File | ForEach-Object {
         Copy-Item -LiteralPath $_.FullName -Destination $stagedImagesPath -Force
+    }
+
+    Add-Type -AssemblyName System.Drawing
+    $iconMasterPath = Join-Path $packageProjectDirectory 'Branding\DeskNest-icon-master.png'
+    if (Test-Path -LiteralPath $iconMasterPath -PathType Leaf) {
+        $squareIconSourcePath = $iconMasterPath
+    }
+    else {
+        $squareIconSourcePath = Join-Path $stagedImagesPath 'Square150x150Logo.scale-200.png'
+        Write-Warning 'Branding\DeskNest-icon-master.png was not found; high-density square icons will be derived from the packaged 200% logo.'
+    }
+
+    $generatedAssets = @(
+        [pscustomobject]@{ Source = $squareIconSourcePath; Name = 'Square150x150Logo.png'; Width = 150; Height = 150 }
+        [pscustomobject]@{ Source = $squareIconSourcePath; Name = 'Square150x150Logo.scale-400.png'; Width = 600; Height = 600 }
+        [pscustomobject]@{ Source = $squareIconSourcePath; Name = 'Square44x44Logo.png'; Width = 44; Height = 44 }
+        [pscustomobject]@{ Source = $squareIconSourcePath; Name = 'Square44x44Logo.scale-400.png'; Width = 176; Height = 176 }
+        [pscustomobject]@{ Source = (Join-Path $stagedImagesPath 'Wide310x150Logo.scale-200.png'); Name = 'Wide310x150Logo.png'; Width = 310; Height = 150 }
+        [pscustomobject]@{ Source = (Join-Path $stagedImagesPath 'SplashScreen.scale-200.png'); Name = 'SplashScreen.png'; Width = 620; Height = 300 }
+    )
+    foreach ($asset in $generatedAssets) {
+        New-ScaledPngAsset `
+            -SourcePath $asset.Source `
+            -DestinationPath (Join-Path $stagedImagesPath $asset.Name) `
+            -Width $asset.Width `
+            -Height $asset.Height
     }
 
     $stagedManifestPath = Join-Path $stageDirectory 'AppxManifest.xml'
