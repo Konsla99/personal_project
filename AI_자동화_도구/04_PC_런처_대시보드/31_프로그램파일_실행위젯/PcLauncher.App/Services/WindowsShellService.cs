@@ -63,13 +63,14 @@ public sealed class WindowsShellService : IWindowsShellService
             throw new FileNotFoundException("위치를 열 파일을 찾을 수 없습니다.", localPath);
         }
 
-        var startInfo = new ProcessStartInfo("explorer.exe")
-        {
-            UseShellExecute = true
-        };
-        startInfo.ArgumentList.Add($"/select,{localPath}");
-        Process.Start(startInfo);
+        Process.Start(CreateExplorerStartInfo(localPath));
     }
+
+    internal static ProcessStartInfo CreateExplorerStartInfo(string localPath) => new("explorer.exe")
+    {
+        UseShellExecute = true,
+        Arguments = $"/select,\"{localPath}\""
+    };
 
     private static ImageSource? GetIconCore(string targetPath, bool isFolder)
     {

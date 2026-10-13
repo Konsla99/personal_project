@@ -8,7 +8,7 @@
     <UseWPF>true</UseWPF>
     <RootNamespace>PcLauncher.App</RootNamespace>
     <AssemblyName>PcLauncher.App</AssemblyName>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">

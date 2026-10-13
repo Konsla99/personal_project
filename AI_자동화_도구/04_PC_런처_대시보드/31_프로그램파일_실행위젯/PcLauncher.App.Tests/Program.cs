@@ -86,8 +86,80 @@ var mixedDropResult = await DroppedBatchSkipsInvalidPathAsync();
 Console.WriteLine($"{(mixedDropResult ? "PASS" : "FAIL")}: 잘못된 경로가 포함된 드롭도 유효한 항목을 등록하고 결과를 알린다");
 var failedDropSaveResult = await DropSaveFailureIsReportedAsync();
 Console.WriteLine($"{(failedDropSaveResult ? "PASS" : "FAIL")}: 드롭 저장 실패 시 메모리 반영과 디스크 저장 상태를 구분해 알린다");
+var explorerArgumentsResult = ExplorerSelectArgumentsQuoteOnlyThePath();
+Console.WriteLine($"{(explorerArgumentsResult ? "PASS" : "FAIL")}: 탐색기 위치 열기 인수는 선택 경로만 따옴표로 감싼다");
+var droppedLocationResult = await DroppedPathWithSpacesCanOpenLocationAsync();
+Console.WriteLine($"{(droppedLocationResult ? "PASS" : "FAIL")}: 공백이 포함된 드롭 파일의 경로를 위치 열기에 전달한다");
+var droppedProgramLocationResult = await DroppedProgramCanOpenItsLocationAsync();
+Console.WriteLine($"{(droppedProgramLocationResult ? "PASS" : "FAIL")}: 드롭한 실행 파일도 위치 열기를 제공하고 경로를 전달한다");
 
-return failed.Count == 0 && aliasEditResult && dropTypeResult && relativeDropPathResult && stableDropGroupResult && mixedDropResult && failedDropSaveResult ? 0 : 1;
+return failed.Count == 0 && aliasEditResult && dropTypeResult && relativeDropPathResult && stableDropGroupResult && mixedDropResult && failedDropSaveResult && explorerArgumentsResult && droppedLocationResult && droppedProgramLocationResult ? 0 : 1;
+
+static bool ExplorerSelectArgumentsQuoteOnlyThePath()
+{
+    const string targetPath = @"C:\Users\Tester\Documents\Work Files\run-test.bat";
+    var startInfo = WindowsShellService.CreateExplorerStartInfo(targetPath);
+    return startInfo.FileName == "explorer.exe"
+        && startInfo.UseShellExecute
+        && startInfo.Arguments == $"/select,\"{targetPath}\"";
+}
+
+static async Task<bool> DroppedPathWithSpacesCanOpenLocationAsync()
+{
+    var testDirectory = Path.Combine(Path.GetTempPath(), $"PcLauncher.Drop Location Tests.{Guid.NewGuid():N}");
+    Directory.CreateDirectory(testDirectory);
+
+    try
+    {
+        var targetPath = Path.Combine(testDirectory, "run test.bat");
+        await File.WriteAllTextAsync(targetPath, "@echo off");
+
+        var shell = new TestWindowsShellService();
+        var viewModel = new MainViewModel(
+            new CatalogStore(Path.Combine(testDirectory, "catalog.json")),
+            shell);
+        await viewModel.InitializeAsync();
+        await viewModel.AddDroppedItemsAsync([targetPath]);
+        var item = viewModel.Items.Single();
+        viewModel.ShowItemLocation(item);
+
+        return string.Equals(item.TargetPath, targetPath, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(shell.LastShownPath, targetPath, StringComparison.OrdinalIgnoreCase);
+    }
+    finally
+    {
+        Directory.Delete(testDirectory, recursive: true);
+    }
+}
+
+static async Task<bool> DroppedProgramCanOpenItsLocationAsync()
+{
+    var testDirectory = Path.Combine(Path.GetTempPath(), $"PcLauncher.Drop Program Location Tests.{Guid.NewGuid():N}");
+    Directory.CreateDirectory(testDirectory);
+
+    try
+    {
+        var targetPath = Path.Combine(testDirectory, "my tool.exe");
+        await File.WriteAllTextAsync(targetPath, "test executable placeholder");
+
+        var shell = new TestWindowsShellService();
+        var viewModel = new MainViewModel(
+            new CatalogStore(Path.Combine(testDirectory, "catalog.json")),
+            shell);
+        await viewModel.InitializeAsync();
+        await viewModel.AddDroppedItemsAsync([targetPath]);
+        var item = viewModel.Items.Single();
+        viewModel.ShowItemLocation(item);
+
+        return item.Kind == LauncherItemKind.Program
+            && item.LocationActionVisibility == System.Windows.Visibility.Visible
+            && string.Equals(shell.LastShownPath, targetPath, StringComparison.OrdinalIgnoreCase);
+    }
+    finally
+    {
+        Directory.Delete(testDirectory, recursive: true);
+    }
+}
 
 static async Task<bool> AliasEditRefreshesSearchAsync()
 {
@@ -277,6 +349,8 @@ static async Task<bool> DropSaveFailureIsReportedAsync()
 
 sealed class TestWindowsShellService : IWindowsShellService
 {
+    public string? LastShownPath { get; private set; }
+
     public Task<ImageSource?> GetIconAsync(
         string targetPath,
         bool isFolder,
@@ -284,7 +358,7 @@ sealed class TestWindowsShellService : IWindowsShellService
 
     public void Open(string targetPath) { }
 
-    public void ShowInExplorer(string targetPath) { }
+    public void ShowInExplorer(string targetPath) => LastShownPath = targetPath;
 }
 
 sealed class BlockingWindowsShellService : IWindowsShellService

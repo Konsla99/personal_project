@@ -392,7 +392,7 @@ public sealed class MainViewModel : ObservableObject
 
     public void ShowItemLocation(LauncherItemViewModel? itemViewModel)
     {
-        if (itemViewModel is null || itemViewModel.Kind != LauncherItemKind.File)
+        if (itemViewModel is null || itemViewModel.Kind is not (LauncherItemKind.File or LauncherItemKind.Program))
         {
             return;
         }
@@ -400,11 +400,11 @@ public sealed class MainViewModel : ObservableObject
         try
         {
             _shell.ShowInExplorer(itemViewModel.TargetPath);
-            StatusMessage = "파일 위치를 탐색기에서 열었습니다.";
+            StatusMessage = "위치를 탐색기에서 열었습니다.";
         }
         catch (Exception ex) when (ex is ArgumentException or IOException or UnauthorizedAccessException or Win32Exception or InvalidOperationException)
         {
-            StatusMessage = $"파일 위치를 열지 못했습니다. {ex.Message}";
+            StatusMessage = $"위치를 열지 못했습니다. {ex.Message}";
         }
     }
 

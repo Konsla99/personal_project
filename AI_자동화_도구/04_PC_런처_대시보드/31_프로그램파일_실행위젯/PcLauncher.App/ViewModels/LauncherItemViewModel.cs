@@ -31,7 +31,9 @@ public sealed class LauncherItemViewModel : ObservableObject
         LauncherItemKind.Program => "프로그램",
         _ => "항목"
     };
-    public Visibility LocationActionVisibility => Kind == LauncherItemKind.File ? Visibility.Visible : Visibility.Collapsed;
+    public Visibility LocationActionVisibility => Kind is LauncherItemKind.File or LauncherItemKind.Program
+        ? Visibility.Visible
+        : Visibility.Collapsed;
     public bool IsAvailable { get => _isAvailable; private set => SetProperty(ref _isAvailable, value); }
     public ImageSource? Icon { get => _icon; set => SetProperty(ref _icon, value); }
 
