@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstate
+*.png
+
+## tistory 브랜치에서 무시
+blog/work/카테고리이미지.md
+APP/StockChart/
+AI_자동화_도구/
+개발일지/
