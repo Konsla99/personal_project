@@ -2,7 +2,7 @@
 
 작성일: 2026-10-25
 
-상태: 기존 Microsoft Store 제품의 Submission 2 업데이트 초안 저장 완료. 패키지 검증 및 한국어·영어 listing 완료. 인증 제출 및 게시 전.
+상태: 기존 Microsoft Store 제품의 Submission 2 업데이트를 2026-10-25 인증 제출했다. 현재 Partner Center 상태는 `인증 중`이며 인증 통과·게시 전이다. 공개 Store 버전은 Submission 1 `1.0.1.0`이다.
 
 ## 업데이트 요약
 
@@ -37,4 +37,4 @@
 - 합성 업무 데이터로 한국어·영어 화면을 각각 촬영해 두 listing에 새 이미지 1장씩 추가했다. 한국어 listing은 기존 이미지 7장을 포함해 8장, 영어 listing은 1장이다. 파일은 `docs/store-listing-assets/ko-KR/01-calendar.png`, `docs/store-listing-assets/en-US/01-calendar.png`에 보관한다.
 - 캡처 전 `%LOCALAPPDATA%\DeskFlow\workspace.json`과 `user-settings.json`을 백업하고 촬영 직후 바이트 단위로 복원했다. 복원 후 SHA-256은 각각 `19AE1854074726854E0014E95430AE2A0D09209A7C44CEDE03C315CFE3FB81B2`, `8C383C11F6CE550AE88C6CA7A240713098074BE20EB74D56EB0477EC634DD12B`로 촬영 전 값과 일치한다.
 - 기존 개인정보 처리방침 전문은 보존했다. 공개 지원 연락처는 제공되지 않아 선택 입력란에 추가하지 않았다.
-- Submission 2는 초안으로 저장된 상태다. 인증 제출과 게시 전까지 공개 Store 버전은 Submission 1을 유지한다.
+- 2026-10-25 Partner Center에서 Submission 2 (`1152921505702226735`)를 인증에 제출했고 상태가 `인증 중`으로 바뀐 것을 확인했다. 인증 통과나 Store 게시가 완료된 것은 아니다. 결과 확인 및 게시 전까지 공개 Store 버전은 Submission 1 `1.0.1.0`이다.
