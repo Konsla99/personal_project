@@ -41,6 +41,8 @@ describe('custom resume fields', () => {
       onSelectVariant={vi.fn()}
       onChangeVariant={onChangeVariant}
       onCreateVariant={vi.fn()}
+      onRenameVariant={vi.fn()}
+      onDeleteVariant={vi.fn()}
     />);
     await act(async () => render(initialVariant));
 

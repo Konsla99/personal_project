@@ -306,6 +306,39 @@ export default function ResumeWorkspacePage() {
     variants: current.variants.map((item) => item.id === variant.id ? variant : item),
   }));
 
+  const renameSectionVariant = (variantId: string, label: string) => {
+    const normalizedLabel = label.trim();
+    if (!normalizedLabel) return;
+    updateWorkspace((current) => ({
+      ...current,
+      variants: current.variants.map((variant) => variant.id === variantId ? { ...variant, label: normalizedLabel } : variant),
+    }));
+  };
+
+  const deleteSectionVariant = (variantId: string) => {
+    if (!workspace) return;
+    const target = workspace.variants.find((variant) => variant.id === variantId);
+    if (!target) return;
+    const referenceCount = workspace.presets.filter((preset) => preset.sectionVariantIds[target.sectionId] === variantId).length;
+    const sectionLabel = SECTION_DEFINITIONS.find((section) => section.id === target.sectionId)?.label ?? target.sectionId;
+    const effect = referenceCount > 0
+      ? `${referenceCount}개 프로필 선택안에서 ${sectionLabel} 섹션의 연결이 제거됩니다.`
+      : '이 대안을 참조하는 프로필 선택안은 없습니다.';
+    const confirmed = window.confirm(`“${target.label}” 대안을 삭제할까요? ${effect} 원본 문서와 출처는 보존됩니다.`);
+    if (!confirmed) return;
+
+    updateWorkspace((current) => ({
+      ...current,
+      variants: current.variants.filter((variant) => variant.id !== variantId),
+      presets: current.presets.map((preset) => {
+        if (preset.sectionVariantIds[target.sectionId] !== variantId) return preset;
+        const sectionVariantIds = { ...preset.sectionVariantIds };
+        delete sectionVariantIds[target.sectionId];
+        return { ...preset, sectionVariantIds };
+      }),
+    }));
+  };
+
   const createSectionVariant = (sectionId: ResumeSectionId) => {
     if (!workspace || !activePreset) return;
     const selectedId = activePreset.sectionVariantIds[sectionId];
@@ -484,10 +517,14 @@ export default function ResumeWorkspacePage() {
                       sectionId={section.id}
                       variants={workspace.variants.filter((variant) => variant.sectionId === section.id)}
                       selectedVariantId={activePreset.sectionVariantIds[section.id]}
-                      sharedPresetCount={workspace.presets.filter((preset) => preset.sectionVariantIds[section.id] === activePreset.sectionVariantIds[section.id]).length}
+                      sharedPresetCount={activePreset.sectionVariantIds[section.id]
+                        ? workspace.presets.filter((preset) => preset.sectionVariantIds[section.id] === activePreset.sectionVariantIds[section.id]).length
+                        : 0}
                       onSelectVariant={(variantId) => selectSectionVariant(section.id, variantId)}
                       onChangeVariant={changeVariant}
                       onCreateVariant={createSectionVariant}
+                      onRenameVariant={renameSectionVariant}
+                      onDeleteVariant={deleteSectionVariant}
                     />
                   ))}
                 </div>

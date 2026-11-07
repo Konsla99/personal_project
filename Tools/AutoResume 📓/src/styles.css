@@ -128,7 +128,10 @@ input:focus, textarea:focus, select:focus { border-color: #77a38a !important; bo
 .variant-controls { display: flex; align-items: flex-end; gap: 8px; }
 .variant-controls label { min-width: 230px; }
 .variant-controls .button { min-height: 35px; }
-.variant-meta { display: flex; align-items: center; gap: 9px; margin: 13px 0; color: #8a8e86; font-size: 10px; }
+.variant-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 13px 0; color: #8a8e86; font-size: 10px; }
+.variant-name-label { display: inline-flex; align-items: center; gap: 7px; color: #6f736b; }
+.variant-name-label input { width: min(230px, 34vw); min-width: 130px; padding: 6px 8px; font-size: 11px; }
+.variant-delete { margin-left: auto; white-space: nowrap; }
 .shared-variant-warning { margin: 0 0 13px; padding: 9px 11px; border: 1px solid #eddfc7; border-radius: 6px; background: #fffaf2; color: #795b34; font-size: 10px; line-height: 1.55; }
 .pill { display: inline-flex; align-items: center; padding: 5px 8px; border-radius: 20px; color: #6f736b; background: #f1f2ee; font-size: 10px; font-weight: 600; }
 .pill-accent { color: #41664f; background: var(--green-soft); }

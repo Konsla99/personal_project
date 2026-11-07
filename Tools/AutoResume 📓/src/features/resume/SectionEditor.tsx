@@ -1,4 +1,4 @@
-import type { ChangeEvent } from 'react';
+import { useEffect, useState, type ChangeEvent } from 'react';
 import { SECTION_DEFINITIONS, type ResumeEntry, type ResumeField, type ResumeSectionId, type SectionVariant } from '../profile/model';
 
 interface SectionEditorProps {
@@ -9,6 +9,8 @@ interface SectionEditorProps {
   onSelectVariant: (variantId: string) => void;
   onChangeVariant: (variant: SectionVariant) => void;
   onCreateVariant: (sectionId: ResumeSectionId) => void;
+  onRenameVariant: (variantId: string, label: string) => void;
+  onDeleteVariant: (variantId: string) => void;
 }
 
 function createId(prefix: string) {
@@ -23,9 +25,16 @@ export default function SectionEditor({
   onSelectVariant,
   onChangeVariant,
   onCreateVariant,
+  onRenameVariant,
+  onDeleteVariant,
 }: SectionEditorProps) {
   const definition = SECTION_DEFINITIONS.find((section) => section.id === sectionId)!;
-  const variant = variants.find((item) => item.id === selectedVariantId) ?? variants[0];
+  const variant = variants.find((item) => item.id === selectedVariantId);
+  const [labelDraft, setLabelDraft] = useState(variant?.label ?? '');
+
+  useEffect(() => {
+    setLabelDraft(variant?.label ?? '');
+  }, [variant?.id, variant?.label]);
 
   const replaceEntry = (entryId: string, update: (entry: ResumeEntry) => ResumeEntry) => {
     if (!variant) return;
@@ -110,9 +119,33 @@ export default function SectionEditor({
             <span className={`pill ${variant.origin === 'merged' ? 'pill-accent' : ''}`}>
               {variant.origin === 'merged' ? '우선순위 병합안' : variant.origin === 'imported' ? '원본 대안' : '직접 만든 대안'}
             </span>
+            <label className="variant-name-label">
+              <span>대안 이름</span>
+              <input
+                aria-label={`${definition.label} 대안 이름`}
+                value={labelDraft}
+                onChange={(event) => setLabelDraft(event.target.value)}
+                onBlur={() => {
+                  const normalizedLabel = labelDraft.trim();
+                  if (normalizedLabel) onRenameVariant(variant.id, normalizedLabel);
+                  else setLabelDraft(variant.label);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Escape') setLabelDraft(variant.label);
+                }}
+              />
+            </label>
             {variant.sourceRefs.length > 0 && (
               <span>출처 {variant.sourceRefs.map((source) => source.sourceLabel).filter((name, index, all) => all.indexOf(name) === index).join(' · ')}</span>
             )}
+            <button
+              className="icon-button danger-text variant-delete"
+              type="button"
+              aria-label={`${definition.label} 대안 삭제`}
+              onClick={() => onDeleteVariant(variant.id)}
+            >
+              대안 삭제
+            </button>
           </div>
           {sharedPresetCount > 1 && (
             <p className="shared-variant-warning">이 대안은 {sharedPresetCount}개 선택안에서 함께 사용 중입니다. 한 선택안만 바꾸려면 먼저 대안을 복제하세요.</p>

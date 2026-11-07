@@ -72,7 +72,7 @@ function makeWorkspace(): ResumeWorkspace {
     sites,
     extensionId: '',
     syncHistory: [],
-    sourceDocuments: [],
+    sourceDocuments: [{ sourceRef, rawMarkdown: 'Synthetic source document' }],
     importReview: { duplicateCandidates: [], conflicts: [], sourceOrder: [] },
   };
 }
@@ -254,6 +254,64 @@ describe('resume workspace page', () => {
     expect(saved?.presets.find((preset) => preset.id === 'preset-base')?.sectionVariantIds.career).toBe('career-alternative');
     expect(saved?.sites.jobkorea.presetId).toBe('preset-base');
     expect(saved?.sites.saramin.presetId).toBe('preset-base');
+  });
+
+  it('renames a section alternative and persists the new label', async () => {
+    await repository.saveWorkspace(makeWorkspace());
+    await renderPage();
+
+    const nameInput = container.querySelector<HTMLInputElement>('#section-career input[aria-label="경력 대안 이름"]');
+    expect(nameInput).toBeTruthy();
+    await act(async () => {
+      changeValue(nameInput!, '');
+      expect(nameInput!.value).toBe('');
+      changeValue(nameInput!, '경력 최종안');
+      nameInput!.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    });
+    await pause(350);
+
+    const saved = await repository.loadWorkspace();
+    expect(saved?.variants.find((variant) => variant.id === 'career-base')?.label).toBe('경력 최종안');
+    expect(saved?.variants.find((variant) => variant.id === 'career-alternative')?.label).toBe('경력 · career-alternative');
+  });
+
+  it('confirms section-alternative deletion, clears only references, and keeps source documents', async () => {
+    await repository.saveWorkspace(makeWorkspace());
+    const confirmation = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    await renderPage();
+
+    const deleteButton = container.querySelector<HTMLButtonElement>('#section-career button[aria-label="경력 대안 삭제"]');
+    expect(deleteButton).toBeTruthy();
+    await act(async () => deleteButton?.click());
+    await pause(350);
+
+    expect(confirmation).toHaveBeenCalledOnce();
+    const saved = await repository.loadWorkspace();
+    expect(saved?.variants.some((variant) => variant.id === 'career-base')).toBe(false);
+    expect(saved?.variants.some((variant) => variant.id === 'career-alternative')).toBe(true);
+    expect(saved?.presets.find((preset) => preset.id === 'preset-base')?.sectionVariantIds.career).toBeUndefined();
+    expect(saved?.presets.find((preset) => preset.id === 'preset-alternative')?.sectionVariantIds.career).toBe('career-alternative');
+    expect(saved?.sites.jobkorea.presetId).toBe('preset-base');
+    expect(saved?.sites.wanted.presetId).toBe('preset-alternative');
+    expect(saved?.sourceDocuments).toEqual([{ sourceRef, rawMarkdown: 'Synthetic source document' }]);
+    expect(container.querySelector<HTMLSelectElement>('#section-career select[aria-label="경력 적용할 대안"]')?.value).toBe('');
+    expect(container.querySelector('#section-career .empty-section')).toBeTruthy();
+  });
+
+  it('keeps a section alternative when the user cancels deletion', async () => {
+    await repository.saveWorkspace(makeWorkspace());
+    const confirmation = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await renderPage();
+
+    const deleteButton = container.querySelector<HTMLButtonElement>('#section-career button[aria-label="경력 대안 삭제"]');
+    expect(deleteButton).toBeTruthy();
+    await act(async () => deleteButton?.click());
+    await pause(350);
+
+    expect(confirmation).toHaveBeenCalledOnce();
+    const saved = await repository.loadWorkspace();
+    expect(saved?.variants.some((variant) => variant.id === 'career-base')).toBe(true);
+    expect(saved?.presets.find((preset) => preset.id === 'preset-base')?.sectionVariantIds.career).toBe('career-base');
   });
 
   it('previews all four source files and reports conflicts and duplicate candidates', async () => {
