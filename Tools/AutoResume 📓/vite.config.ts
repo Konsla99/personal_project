@@ -6,8 +6,8 @@ import { createLocalResumeSourcesPlugin } from './src/features/import/local-sour
 const localSources = [
   { sourceLabel: 'Konsla99 · 일반 이력서', filePath: 'D:\\git_hub_repository\\Konsla99.git.io\\portfolio_input.md' },
   { sourceLabel: 'Konsla99 · AI 특화 이력서', filePath: 'D:\\git_hub_repository\\Konsla99.git.io\\other_input.md' },
-  { sourceLabel: 'Gemini PPT · 일반 이력서', filePath: 'D:\\AI\\ppt\\input\\portfolio_input.md' },
-  { sourceLabel: 'Gemini PPT · AI 특화 이력서', filePath: 'D:\\AI\\ppt\\input\\portfolio_AI_input.md' },
+  { sourceLabel: 'AI PPT 로컬 대체본 · 일반 이력서', filePath: 'D:\\AI\\ppt\\input\\portfolio_input.md' },
+  { sourceLabel: 'AI PPT 로컬 대체본 · AI 특화 이력서', filePath: 'D:\\AI\\ppt\\input\\portfolio_AI_input.md' },
 ];
 const localSiteUrls = resolve(process.cwd(), 'site-urls.local.json');
 

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host localhost --port 4173 --strictPort",
-    "preview": "vite preview --host localhost --port 4173 --strictPort",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "build:web": "vite build",
     "package:extension": "node scripts/package-extension.mjs",
     "typecheck": "tsc --noEmit",

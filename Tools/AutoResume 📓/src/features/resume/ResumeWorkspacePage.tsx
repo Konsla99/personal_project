@@ -16,8 +16,8 @@ import SiteMappingPanel from './SiteMappingPanel';
 const SOURCE_SLOTS = [
   { label: '1순위 · Konsla99 일반 이력서', fileName: 'portfolio_input.md', path: 'Konsla99.git.io\\portfolio_input.md' },
   { label: '2순위 · Konsla99 AI 특화 이력서', fileName: 'other_input.md', path: 'Konsla99.git.io\\other_input.md' },
-  { label: '3순위 · Gemini PPT 일반 이력서', fileName: 'portfolio_input.md', path: 'ppt\\input\\portfolio_input.md' },
-  { label: '4순위 · Gemini PPT AI 특화 이력서', fileName: 'portfolio_AI_input.md', path: 'ppt\\input\\portfolio_AI_input.md' },
+  { label: '3순위 · AI PPT 로컬 대체본 일반 이력서', fileName: 'portfolio_input.md', path: 'ppt\\input\\portfolio_input.md' },
+  { label: '4순위 · AI PPT 로컬 대체본 AI 특화 이력서', fileName: 'portfolio_AI_input.md', path: 'ppt\\input\\portfolio_AI_input.md' },
 ];
 
 type SaveState = 'loading' | 'empty' | 'saving' | 'saved' | 'error';
@@ -70,8 +70,8 @@ function sourceLabels() {
   return [
     'Konsla99 · 일반 이력서',
     'Konsla99 · AI 특화 이력서',
-    'Gemini PPT · 일반 이력서',
-    'Gemini PPT · AI 특화 이력서',
+    'AI PPT 로컬 대체본 · 일반 이력서',
+    'AI PPT 로컬 대체본 · AI 특화 이력서',
   ];
 }
 
