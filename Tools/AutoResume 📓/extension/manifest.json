@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "AutoResume Local Connector",
+  "version": "0.1.0",
+  "description": "Connects the local AutoResume editor to supported resume pages.",
+  "background": {
+    "service_worker": "src/service-worker.js",
+    "type": "module"
+  },
+  "host_permissions": [
+    "https://www.jobkorea.co.kr/*",
+    "https://www.saramin.co.kr/*",
+    "https://www.catch.co.kr/*",
+    "https://profile.rememberapp.co.kr/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.jobkorea.co.kr/*"],
+      "js": ["src/adapters/common.js", "src/adapters/jobkorea.js", "src/content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.saramin.co.kr/*"],
+      "js": ["src/adapters/common.js", "src/adapters/saramin.js", "src/content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.catch.co.kr/*"],
+      "js": ["src/adapters/common.js", "src/adapters/catch.js", "src/content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://profile.rememberapp.co.kr/*"],
+      "js": ["src/adapters/common.js", "src/adapters/remember.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "externally_connectable": {
+    "matches": ["http://localhost:4173/*", "http://127.0.0.1:4173/*"]
+  }
+}
