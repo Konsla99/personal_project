@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstate
+*.png
+
+
+blog/work/카테고리이미지.md
+APP/StockChart/
+개발일지/개발일지/.obsidian/
