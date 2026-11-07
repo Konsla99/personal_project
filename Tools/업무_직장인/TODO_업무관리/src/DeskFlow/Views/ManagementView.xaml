@@ -1,0 +1,204 @@
+<UserControl xmlns:loc="clr-namespace:DeskFlow.Services" x:Class="DeskFlow.Views.ManagementView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:DeskFlow.Controls"
+             FontFamily="Segoe UI">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TabControl x:Name="ManagementTabs" Background="Transparent" BorderThickness="0"
+                    ItemContainerStyle="{StaticResource ManagementTabItemStyle}">
+            <TabItem Header="{loc:Translate L_업무_유형}">
+                <Grid Margin="4,14,4,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*" />
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource PanelSurfaceStyle}" Padding="14">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="{loc:Translate L_업무_유형_목록}" FontSize="14" FontWeight="Bold" Foreground="#26364D" />
+                            <Grid Grid.Row="2">
+                                <ListBox x:Name="TypeList" Style="{StaticResource ManagementListBoxStyle}"
+                                         SelectionChanged="TypeList_SelectionChanged" />
+                                <TextBlock x:Name="TypeEmptyHint" Text="{loc:Translate L_등록된_업무_유형이_없습니다}"
+                                           Foreground="#8A97A9" FontSize="13" TextAlignment="Center"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           IsHitTestVisible="False" Visibility="Collapsed" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource PanelSurfaceStyle}" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="{loc:Translate L_유형_편집}" FontSize="16" FontWeight="Bold" Foreground="#26364D" Margin="0,0,0,16" />
+                            <TextBlock Text="{loc:Translate L_이름}" FontWeight="SemiBold" Foreground="#52627A" />
+                            <TextBox x:Name="TypeNameBox" Height="40" Margin="0,7,0,14" />
+                            <Button x:Name="AddTypeButton" Content="{loc:Translate L_유형_추가}" Click="AddType_Click"
+                                    Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,8" />
+                            <Button x:Name="RenameTypeButton" Content="{loc:Translate L_선택_유형_이름_변경}" Click="RenameType_Click"
+                                    Style="{StaticResource ActionButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,8" IsEnabled="False" />
+                            <Button x:Name="DeleteTypeButton" Content="{loc:Translate L_선택_유형_삭제}" Click="DeleteType_Click"
+                                    Style="{StaticResource ActionButtonStyle}" HorizontalAlignment="Stretch" Margin="0" IsEnabled="False" />
+                            <TextBlock Text="{loc:Translate L_사용_중인_유형을_삭제하면_해당_업무는_남은_첫_번째_유형으로_변경됩니다_마지막_유형은_삭제할_수_없습니다}"
+                                       FontSize="11" Foreground="#718096" TextWrapping="Wrap" Margin="2,14,2,0" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+            <TabItem Header="{loc:Translate L_상태}">
+                <Grid Margin="4,14,4,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*" />
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource PanelSurfaceStyle}" Padding="14">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="{loc:Translate L_업무_상태_목록}" FontSize="14" FontWeight="Bold" Foreground="#26364D" />
+                            <Grid Grid.Row="2">
+                                <ListBox x:Name="StatusList" Style="{StaticResource ManagementListBoxStyle}"
+                                         SelectionChanged="StatusList_SelectionChanged">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="20" Height="20" Background="{Binding ColorBrush}"
+                                                        BorderBrush="#DCE3ED" BorderThickness="1" CornerRadius="6"
+                                                        Margin="0,0,10,0" />
+                                                <TextBlock Text="{Binding DisplayName}" VerticalAlignment="Center" />
+                                                <Border x:Name="CompletionBadge" Background="#EAF5EE" CornerRadius="9"
+                                                        Padding="7,2" Margin="9,0,0,0" Visibility="Collapsed">
+                                                    <TextBlock Text="{loc:Translate L_완료_처리}" FontSize="10" Foreground="#28734A" />
+                                                </Border>
+                                            </StackPanel>
+                                            <DataTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                                    <Setter TargetName="CompletionBadge" Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <TextBlock x:Name="StatusEmptyHint" Text="{loc:Translate L_등록된_업무_상태가_없습니다}"
+                                           Foreground="#8A97A9" FontSize="13" TextAlignment="Center"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           IsHitTestVisible="False" Visibility="Collapsed" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource PanelSurfaceStyle}" Padding="18">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Translate L_상태_편집}" FontSize="16" FontWeight="Bold" Foreground="#26364D" Margin="0,0,0,16" />
+                                <TextBlock Text="{loc:Translate L_이름}" FontWeight="SemiBold" Foreground="#52627A" />
+                                <TextBox x:Name="StatusNameBox" Height="40" Margin="0,7,0,14" />
+                                <TextBlock Text="{loc:Translate L_색상}" FontWeight="SemiBold" Foreground="#52627A" />
+                                <controls:ColorPickerControl x:Name="StatusColorPicker" Height="40" Margin="0,7,0,14" />
+                                <CheckBox x:Name="StatusIsCompletedCheckBox" Content="{loc:Translate L_이_상태를_완료로_처리}"
+                                          Foreground="#52627A" Margin="0,0,0,14" />
+                                <Button x:Name="AddStatusButton" Content="{loc:Translate L_상태_추가}" Click="AddStatus_Click"
+                                        Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,8" />
+                                <Button x:Name="UpdateStatusButton" Content="{loc:Translate L_선택_상태_수정}" Click="UpdateStatus_Click"
+                                        Style="{StaticResource ActionButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,8" IsEnabled="False" />
+                                <Button x:Name="DeleteStatusButton" Content="{loc:Translate L_선택_상태_삭제}" Click="DeleteStatus_Click"
+                                        Style="{StaticResource ActionButtonStyle}" HorizontalAlignment="Stretch" Margin="0" IsEnabled="False" />
+                                <StackPanel x:Name="StatusReplacementPanel" Visibility="Collapsed" Margin="0,14,0,0">
+                                    <TextBlock Text="{loc:Translate L_삭제_후_사용할_대체_상태}" FontWeight="SemiBold" Foreground="#52627A" />
+                                    <ComboBox x:Name="StatusReplacementCombo" Height="40" Margin="0,7,0,0"
+                                              Style="{StaticResource ModernComboBoxStyle}"
+                                              ItemTemplate="{StaticResource StatusDefinitionComboItemTemplate}"
+                                              SelectionChanged="StatusReplacementCombo_SelectionChanged" />
+                                </StackPanel>
+                                <TextBlock Text="{loc:Translate L_사용_중인_상태는_대체_상태를_골라야_삭제할_수_있습니다_완료_처리_상태는_최소_하나가_필요합니다}"
+                                           FontSize="11" Foreground="#718096" TextWrapping="Wrap" Margin="2,14,2,0" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+            <TabItem Header="{loc:Translate L_라벨}">
+                <Grid Margin="4,14,4,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.2*" />
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource PanelSurfaceStyle}" Padding="14">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="10" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="{loc:Translate L_라벨_목록}" FontSize="14" FontWeight="Bold" Foreground="#26364D" />
+                            <Grid Grid.Row="2">
+                                <ListBox x:Name="LabelList" Style="{StaticResource ManagementListBoxStyle}"
+                                         SelectionChanged="LabelList_SelectionChanged">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Width="20" Height="20" Background="{Binding Color}"
+                                                        BorderBrush="#DCE3ED" BorderThickness="1" CornerRadius="6"
+                                                        Margin="0,0,10,0" />
+                                                <TextBlock Text="{Binding Name, Converter={StaticResource WorkTypeDisplayConverter}}" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <TextBlock x:Name="LabelEmptyHint" Text="{loc:Translate L_등록된_라벨이_없습니다}"
+                                           Foreground="#8A97A9" FontSize="13" TextAlignment="Center"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           IsHitTestVisible="False" Visibility="Collapsed" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource PanelSurfaceStyle}" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="{loc:Translate L_라벨_편집}" FontSize="16" FontWeight="Bold" Foreground="#26364D" Margin="0,0,0,16" />
+                            <TextBlock Text="{loc:Translate L_이름}" FontWeight="SemiBold" Foreground="#52627A" />
+                            <TextBox x:Name="LabelNameBox" Height="40" Margin="0,7,0,14" />
+                            <TextBlock Text="{loc:Translate L_색상}" FontWeight="SemiBold" Foreground="#52627A" />
+                            <controls:ColorPickerControl x:Name="LabelColorPicker" Height="40" Margin="0,7,0,14" />
+                            <Button x:Name="AddLabelButton" Content="{loc:Translate L_라벨_추가}" Click="AddLabel_Click"
+                                    Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,8" />
+                            <Button x:Name="UpdateLabelButton" Content="{loc:Translate L_선택_라벨_수정}" Click="UpdateLabel_Click"
+                                    Style="{StaticResource ActionButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,8" IsEnabled="False" />
+                            <Button x:Name="DeleteLabelButton" Content="{loc:Translate L_선택_라벨_삭제}" Click="DeleteLabel_Click"
+                                    Style="{StaticResource ActionButtonStyle}" HorizontalAlignment="Stretch" Margin="0" IsEnabled="False" />
+                            <TextBlock Text="{loc:Translate L_라벨_이름_변경은_연결된_업무와_저장된_뷰에도_반영됩니다}"
+                                       FontSize="11" Foreground="#718096" TextWrapping="Wrap" Margin="2,14,2,0" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="DraftStatusText" Text="{loc:Translate L_모든_변경사항이_저장되어_있습니다}"
+                       Foreground="#718096" FontSize="12" VerticalAlignment="Center" Margin="4,0,0,0" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="ResetButton" Content="{loc:Translate L_변경_취소}" Click="CancelButton_Click" MinWidth="96"
+                        ToolTip="{loc:Translate L_저장하지_않은_변경을_되돌립니다}"
+                        Style="{StaticResource ActionButtonStyle}" />
+                <Button x:Name="SaveButton" Content="{loc:Translate L_저장}" Click="SaveButton_Click" MinWidth="104"
+                        Style="{StaticResource PrimaryButtonStyle}" IsEnabled="False" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

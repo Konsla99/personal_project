@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{31122569-FA85-4140-8531-08C703A08F64}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DeskFlow", "src\DeskFlow\DeskFlow.csproj", "{12BF902C-F9B7-40D4-A62B-9F77B1397A28}"
+EndProject
+Project("{C7167F0D-BC9F-4E6E-AC7E-7C793D6C0A1B}") = "DeskFlow.Package", "src\DeskFlow.Package\DeskFlow.Package.wapproj", "{B2BE6F54-3610-4CE7-80F8-8E3D229355C4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{12BF902C-F9B7-40D4-A62B-9F77B1397A28}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{12BF902C-F9B7-40D4-A62B-9F77B1397A28}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{12BF902C-F9B7-40D4-A62B-9F77B1397A28}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{12BF902C-F9B7-40D4-A62B-9F77B1397A28}.Release|Any CPU.Build.0 = Release|Any CPU
+		{12BF902C-F9B7-40D4-A62B-9F77B1397A28}.Release|x64.ActiveCfg = Release|Any CPU
+		{12BF902C-F9B7-40D4-A62B-9F77B1397A28}.Release|x64.Build.0 = Release|Any CPU
+		{B2BE6F54-3610-4CE7-80F8-8E3D229355C4}.Release|Any CPU.ActiveCfg = Release|x64
+		{B2BE6F54-3610-4CE7-80F8-8E3D229355C4}.Release|Any CPU.Build.0 = Release|x64
+		{B2BE6F54-3610-4CE7-80F8-8E3D229355C4}.Release|x64.ActiveCfg = Release|x64
+		{B2BE6F54-3610-4CE7-80F8-8E3D229355C4}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{12BF902C-F9B7-40D4-A62B-9F77B1397A28} = {31122569-FA85-4140-8531-08C703A08F64}
+	EndGlobalSection
+EndGlobal

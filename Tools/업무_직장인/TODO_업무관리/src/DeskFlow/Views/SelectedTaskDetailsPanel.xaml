@@ -1,0 +1,296 @@
+<UserControl xmlns:loc="clr-namespace:DeskFlow.Services" x:Class="DeskFlow.Views.SelectedTaskDetailsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:DeskFlow.Controls"
+             Background="Transparent">
+    <Border Style="{StaticResource PanelSurfaceStyle}" Padding="0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="18">
+                <DockPanel LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="›" Click="CollapseButton_Click"
+                            Style="{StaticResource ActionButtonStyle}" Width="28" Height="24" Padding="0"
+                            FontSize="14" ToolTip="{loc:Translate L_선택_업무_상세_패널_접기}"
+                            AutomationProperties.AutomationId="CollapseTaskDetailsPanelButton"
+                            AutomationProperties.Name="{loc:Translate L_선택_업무_상세_패널_접기}" />
+                    <TextBlock Text="{loc:Translate L_업무_상세}" Foreground="#718096" FontSize="11" FontWeight="Bold"
+                               VerticalAlignment="Center" />
+                </DockPanel>
+                <TextBlock x:Name="NoSelectionText" Text="{loc:Translate L_업무를_선택하면_상세_내용과_연결_항목이_표시됩니다}"
+                           Foreground="#8A97A9" FontSize="13" TextWrapping="Wrap" Margin="0,12,0,0" />
+
+                <StackPanel x:Name="TaskDetailsContent" Visibility="Collapsed">
+                    <StackPanel Margin="0,10,0,8">
+                        <StackPanel x:Name="MetadataDisplay">
+                            <Grid Margin="0,0,0,4">
+                                <TextBlock x:Name="TaskTitleText" Foreground="#17263C" FontSize="21" FontWeight="Bold"
+                                           TextWrapping="Wrap" Cursor="IBeam" ToolTip="{loc:Translate L_눌러서_제목_수정_Enter_또는_포커스_이동으로_저장_Esc로_취소}"
+                                           MouseLeftButtonDown="TaskTitleText_MouseLeftButtonDown" />
+                                <TextBox x:Name="MetadataTitleBox" Visibility="Collapsed" Padding="8,5"
+                                         FontSize="19" FontWeight="Bold" TextWrapping="Wrap"
+                                         KeyDown="InlineField_KeyDown" LostFocus="InlineField_LostFocus" />
+                            </Grid>
+                            <TextBlock x:Name="ParentPathText" Foreground="#718096" FontSize="11"
+                                       TextWrapping="Wrap" Margin="0,0,0,6" Visibility="Collapsed" />
+                            <WrapPanel>
+                                <Border Background="#EEF2FF" CornerRadius="8" Padding="8,4" Margin="0,0,6,5">
+                                    <Grid>
+                                        <TextBlock x:Name="TaskStatusText" FontSize="11" FontWeight="SemiBold" Cursor="Hand"
+                                                   ToolTip="{loc:Translate L_눌러서_상태_변경}" MouseLeftButtonDown="TaskStatusText_MouseLeftButtonDown" />
+                                        <ComboBox x:Name="MetadataStatusCombo" Visibility="Collapsed" DisplayMemberPath="Name"
+                                                  SelectedValuePath="Id" Style="{StaticResource ModernComboBoxStyle}"
+                                                  Padding="4,1" DropDownClosed="InlineCombo_DropDownClosed"
+                                                  KeyDown="InlineCombo_KeyDown" />
+                                    </Grid>
+                                </Border>
+                                <Border Background="#F1F4F8" CornerRadius="8" Padding="8,4" Margin="0,0,6,5">
+                                    <Grid>
+                                        <TextBlock x:Name="TaskTypeText" Foreground="#52627A" FontSize="11" Cursor="Hand"
+                                                   ToolTip="{loc:Translate L_눌러서_유형_변경_Enter_또는_포커스_이동으로_저장_Esc로_취소}"
+                                                   MouseLeftButtonDown="TaskTypeText_MouseLeftButtonDown" />
+                                        <ComboBox x:Name="MetadataTypeCombo" Visibility="Collapsed" IsEditable="True"
+                                                  Style="{StaticResource ModernComboBoxStyle}" Padding="3,0"
+                                                  DropDownClosed="InlineCombo_DropDownClosed" KeyDown="InlineCombo_KeyDown"
+                                                  LostFocus="InlineField_LostFocus" />
+                                    </Grid>
+                                </Border>
+                            </WrapPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border Background="#F8FAFC" BorderBrush="#E7ECF3" BorderThickness="1"
+                            CornerRadius="10" Padding="12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="{loc:Translate L_기간}" Foreground="#52627A" FontSize="12" FontWeight="SemiBold" />
+                            </DockPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                <TextBlock Text="{loc:Translate L_시작일}" Foreground="#718096" FontSize="11" Margin="0,0,12,7" />
+                                <Grid Grid.Column="1" Margin="0,0,0,7">
+                                    <TextBlock x:Name="TaskStartDateText" Foreground="#26364D" FontSize="11" Cursor="Hand"
+                                               ToolTip="{loc:Translate L_눌러서_시작일_수정}" MouseLeftButtonDown="TaskStartDateText_MouseLeftButtonDown" />
+                                    <controls:DateEntryControl x:Name="StartDateInlineInput" Visibility="Collapsed"
+                                                               CommitRequested="InlineDate_CommitRequested" />
+                                </Grid>
+                                <TextBlock Grid.Row="1" Text="{loc:Translate L_완료_기한}" Foreground="#718096" FontSize="11" />
+                                <Grid Grid.Row="1" Grid.Column="1">
+                                    <TextBlock x:Name="TaskDueDateText" Foreground="#26364D" FontSize="11" Cursor="Hand"
+                                               ToolTip="{loc:Translate L_눌러서_완료_기한_수정}" MouseLeftButtonDown="TaskDueDateText_MouseLeftButtonDown" />
+                                    <controls:DateEntryControl x:Name="DueDateInlineInput" Visibility="Collapsed"
+                                                               CommitRequested="InlineDate_CommitRequested" />
+                                </Grid>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#F8FAFC" BorderBrush="#E7ECF3" BorderThickness="1"
+                            CornerRadius="10" Padding="12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="{loc:Translate L_상세_메모}" Foreground="#52627A" FontSize="12" FontWeight="SemiBold" />
+                            </DockPanel>
+                            <controls:MarkdownLiveEditor x:Name="TaskDetailMarkdownEditor"
+                                                         MinHeight="24"
+                                                         ToolTip="{loc:Translate L_눌러서_상세_메모_수정}" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Margin="0,0,0,12">
+                        <DockPanel Margin="0,0,0,6">
+                            <TextBlock Text="{loc:Translate L_라벨}" Foreground="#52627A" FontSize="12" FontWeight="SemiBold" />
+                            <Button x:Name="LabelsEditButton" DockPanel.Dock="Right" Content="{loc:Translate L_수정}" Tag="labels" Click="EditSectionButton_Click"
+                                    Style="{StaticResource ActionButtonStyle}" Width="48" Height="24" Padding="4,2" FontSize="10" />
+                        </DockPanel>
+                        <ItemsControl x:Name="TaskLabels">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding ColorBrush}" CornerRadius="7" Padding="7,3" Margin="0,0,5,5">
+                                        <TextBlock Text="{Binding Name}" Foreground="White" FontSize="10" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="NoLabelsText" Text="{loc:Translate L_연결된_라벨이_없습니다}" Foreground="#8A97A9" FontSize="11" />
+                        <TextBox x:Name="LabelsBox" Visibility="Collapsed" Padding="9,7" ToolTip="{loc:Translate L_쉼표로_구분해_입력하세요}" />
+                        <StackPanel x:Name="LabelsActions" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0"
+                                    Visibility="Collapsed">
+                            <Button Content="{loc:Translate L_취소}" Tag="labels" Click="CancelSectionButton_Click"
+                                    Style="{StaticResource ActionButtonStyle}" Padding="10,5" Margin="0,0,6,0" />
+                            <Button Content="{loc:Translate L_저장}" Tag="labels" Click="SaveSectionButton_Click"
+                                    Style="{StaticResource PrimaryButtonStyle}" Padding="10,5" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Border Background="#F8FAFC" BorderBrush="#E7ECF3" BorderThickness="1"
+                            CornerRadius="10" Padding="12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,7">
+                                <TextBlock Text="{loc:Translate L_하위_업무}" Foreground="#52627A" FontSize="12" FontWeight="SemiBold" />
+                                <TextBlock x:Name="SubtaskCountText" DockPanel.Dock="Right" Foreground="#718096" FontSize="11" />
+                            </DockPanel>
+                            <ItemsControl x:Name="Subtasks">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="White" BorderBrush="#E7ECF3" BorderThickness="1"
+                                                CornerRadius="8" Padding="9" Margin="{Binding Indent}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Item.Title}" Foreground="#26364D" FontSize="11"
+                                                               FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <WrapPanel Margin="0,4,0,0">
+                                                        <TextBlock Text="{Binding Item.StatusLabel}" Foreground="{Binding Item.StatusColorBrush}"
+                                                                   FontSize="10" Margin="0,0,8,0" />
+                                                        <TextBlock Text="{Binding Item.DueLabel}" Foreground="#718096" FontSize="10" />
+                                                    </WrapPanel>
+                                                </StackPanel>
+                                                <Button Grid.Column="1" Content="{loc:Translate L_수정}" Tag="{Binding Item}" Click="EditSubtaskButton_Click"
+                                                        Style="{StaticResource ActionButtonStyle}" Padding="8,5" Margin="8,0,0,0"
+                                                        VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock x:Name="NoSubtasksText" Text="{loc:Translate L_연결된_하위_업무가_없습니다}"
+                                       Foreground="#8A97A9" FontSize="11" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#F8FAFC" BorderBrush="#E7ECF3" BorderThickness="1"
+                            CornerRadius="10" Padding="12" AllowDrop="True"
+                            PreviewDragOver="References_PreviewDragOver" Drop="References_Drop">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,7">
+                                <TextBlock Text="{loc:Translate L_연결_항목}" Foreground="#52627A" FontSize="12" FontWeight="SemiBold" />
+                                <TextBlock x:Name="ReferenceCountText" DockPanel.Dock="Right" Foreground="#718096" FontSize="11" />
+                                <Button x:Name="ReferencesEditButton" DockPanel.Dock="Right" Content="{loc:Translate L_수정}" Tag="references" Click="EditSectionButton_Click"
+                                        Style="{StaticResource ActionButtonStyle}" Padding="9,4" Margin="0,0,8,0" />
+                            </DockPanel>
+                            <ItemsControl x:Name="References">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="White" BorderBrush="#E7ECF3" BorderThickness="1"
+                                                CornerRadius="8" Padding="9" Margin="0,0,0,6">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                                <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                                    <TextBlock Text="{Binding Description}" Foreground="#26364D" FontSize="11"
+                                                               FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding KindLabel}" Foreground="#718096" FontSize="10" Margin="0,2,0,0" />
+                                                    <TextBlock Text="{Binding Location}" ToolTip="{Binding Location}"
+                                                               Foreground="#8A97A9" FontSize="9" TextTrimming="CharacterEllipsis"
+                                                               Margin="0,2,0,0" />
+                                                    <TextBlock Text="{Binding AvailabilityLabel}" Foreground="#718096" FontSize="9" Margin="0,2,0,0" />
+                                                </StackPanel>
+                                                <Button Grid.Column="1" Content="{loc:Translate L_열기}" Tag="{Binding}" Click="OpenReferenceButton_Click"
+                                                        Style="{StaticResource ActionButtonStyle}" Padding="9,6" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                                <Button Grid.Column="2" Content="{loc:Translate L_연결_해제}" Tag="{Binding}" Click="UnlinkReferenceButton_Click"
+                                                        ToolTip="{loc:Translate L_연결_해제}" Style="{StaticResource ActionButtonStyle}"
+                                                        Padding="9,6" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock x:Name="NoReferencesText" Text="{loc:Translate L_연결된_파일_폴더_웹_링크가_없습니다}"
+                                       Foreground="#8A97A9" FontSize="11" />
+                            <TextBlock Text="{loc:Translate L_파일_또는_폴더를_여기에_놓아_경로로_연결합니다}"
+                                       Foreground="#8A97A9" FontSize="10" Margin="0,5,0,0" />
+                            <ItemsControl x:Name="ReferenceEditorList" Visibility="Collapsed" Margin="0,0,0,4">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="White" BorderBrush="#E7ECF3" BorderThickness="1" CornerRadius="8"
+                                                Padding="8" Margin="0,4,0,2">
+                                            <StackPanel>
+                                                <TextBlock Text="{loc:Translate L_별칭}" Foreground="#718096" FontSize="10" Margin="0,0,0,3" />
+                                                <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" />
+                                                <TextBlock Text="{loc:Translate L_위치_또는_웹_주소}" Foreground="#718096" FontSize="10" Margin="0,6,0,3" />
+                                                <DockPanel>
+                                                    <Button DockPanel.Dock="Right" Content="{loc:Translate L_찾기}" Tag="{Binding}" Click="BrowseReferenceButton_Click"
+                                                            IsEnabled="{Binding CanBrowse}" Style="{StaticResource ActionButtonStyle}"
+                                                            Padding="8,5" Margin="6,0,0,0" />
+                                                    <TextBox Text="{Binding Location, UpdateSourceTrigger=PropertyChanged}" Padding="8,5"
+                                                             ToolTip="{loc:Translate L_파일_폴더_경로_또는_http_s_웹_주소}" />
+                                                </DockPanel>
+                                                <TextBlock Text="{Binding KindLabel}" Foreground="#8A97A9" FontSize="10" Margin="0,4,0,0" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <StackPanel x:Name="ReferenceActions" Orientation="Horizontal" HorizontalAlignment="Right"
+                                        Margin="0,8,0,0" Visibility="Collapsed">
+                                <Button Content="{loc:Translate L_취소}" Tag="references" Click="CancelSectionButton_Click"
+                                        Style="{StaticResource ActionButtonStyle}" Padding="10,5" Margin="0,0,6,0" />
+                                <Button Content="{loc:Translate L_저장}" Tag="references" Click="SaveSectionButton_Click"
+                                        Style="{StaticResource PrimaryButtonStyle}" Padding="10,5" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#F8FAFC" BorderBrush="#E7ECF3" BorderThickness="1"
+                            CornerRadius="10" Padding="12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,7">
+                                <TextBlock Text="{loc:Translate L_기한_단계}" Foreground="#52627A" FontSize="12" FontWeight="SemiBold" />
+                                <Button x:Name="PhasesEditButton" DockPanel.Dock="Right" Content="{loc:Translate L_수정}" Tag="phases" Click="EditSectionButton_Click"
+                                        Style="{StaticResource ActionButtonStyle}" Padding="9,4" />
+                            </DockPanel>
+                            <ItemsControl x:Name="DeadlinePhases">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,4,0,0">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Name}" Foreground="#26364D" FontSize="11" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="1" Text="{Binding StartDate, StringFormat={}{0:yyyy.MM.dd}}"
+                                                       Foreground="#718096" FontSize="10" Margin="6,0" />
+                                            <TextBlock Grid.Column="2" Text="{Binding EndDate, StringFormat={}{0:yyyy.MM.dd}}"
+                                                       Foreground="#718096" FontSize="10" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock x:Name="NoPhasesText" Text="{loc:Translate L_기한_단계가_없습니다}" Foreground="#8A97A9" FontSize="11" />
+                            <ItemsControl x:Name="PhaseEditorList" Visibility="Collapsed" Margin="0,0,0,4">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="White" BorderBrush="#E7ECF3" BorderThickness="1" CornerRadius="8"
+                                                Padding="8" Margin="0,4,0,2">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <Button DockPanel.Dock="Right" Content="{loc:Translate L_삭제}" Tag="{Binding}" Click="DeletePhaseButton_Click"
+                                                            Style="{StaticResource ActionButtonStyle}" Padding="8,4" />
+                                                    <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Padding="8,5"
+                                                             ToolTip="{loc:Translate L_단계_이름}" />
+                                                </DockPanel>
+                                                <TextBlock Text="{loc:Translate L_시작}" Foreground="#718096" FontSize="10" Margin="0,6,0,3" />
+                                                <controls:DateEntryControl SelectedDate="{Binding StartDate, Mode=TwoWay}" />
+                                                <TextBlock Text="{loc:Translate L_종료}" Foreground="#718096" FontSize="10" Margin="0,6,0,3" />
+                                                <controls:DateEntryControl SelectedDate="{Binding EndDate, Mode=TwoWay}" />
+                                                <TextBlock Text="{loc:Translate L_색상}" Foreground="#718096" FontSize="10" Margin="0,6,0,3" />
+                                                <controls:ColorPickerControl SelectedColor="{Binding Color, Mode=TwoWay}" Height="38" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <StackPanel x:Name="PhaseActions" Visibility="Collapsed">
+                                <Button Content="{loc:Translate L_Add_단계_추가}" Click="AddPhaseButton_Click" HorizontalAlignment="Left"
+                                        Style="{StaticResource ActionButtonStyle}" Padding="10,5" Margin="0,6,0,0" />
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                    <Button Content="{loc:Translate L_취소}" Tag="phases" Click="CancelSectionButton_Click"
+                                            Style="{StaticResource ActionButtonStyle}" Padding="10,5" Margin="0,0,6,0" />
+                                    <Button Content="{loc:Translate L_저장}" Tag="phases" Click="SaveSectionButton_Click"
+                                            Style="{StaticResource PrimaryButtonStyle}" Padding="10,5" />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

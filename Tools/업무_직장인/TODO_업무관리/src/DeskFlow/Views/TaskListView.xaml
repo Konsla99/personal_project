@@ -1,0 +1,113 @@
+<UserControl xmlns:loc="clr-namespace:DeskFlow.Services" x:Class="DeskFlow.Views.TaskListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="clr-namespace:DeskFlow.Models"
+             Background="Transparent">
+    <UserControl.Resources>
+        <Style x:Key="TaskTreeItemStyle" TargetType="TreeViewItem">
+            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+            <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TreeViewItem">
+                        <Grid SnapsToDevicePixels="True">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="18" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <ToggleButton x:Name="Expander" Grid.Column="0" Width="16" Height="20"
+                                          Background="Transparent" BorderThickness="0" Focusable="False"
+                                          IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <Path x:Name="ExpanderGlyph" Data="M 2,2 L 7,6 L 2,10"
+                                      Stroke="#718096" StrokeThickness="1.5" Stretch="None" />
+                            </ToggleButton>
+                            <ContentPresenter x:Name="Header" Grid.Column="1" ContentSource="Header"
+                                              HorizontalAlignment="Left" VerticalAlignment="Center" />
+                            <ItemsPresenter x:Name="ItemsHost" Grid.Row="1" Grid.Column="1" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="HasItems" Value="False">
+                                <Setter TargetName="Expander" Property="Visibility" Value="Hidden" />
+                            </Trigger>
+                            <Trigger Property="IsExpanded" Value="False">
+                                <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                            <Trigger Property="IsExpanded" Value="True">
+                                <Setter TargetName="ExpanderGlyph" Property="LayoutTransform">
+                                    <Setter.Value><RotateTransform Angle="90" /></Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <HierarchicalDataTemplate DataType="{x:Type models:WorkItemViewNode}" ItemsSource="{Binding Children}">
+            <Border x:Name="TaskCard" Background="#F7F9FD" BorderBrush="#D8E0EC" BorderThickness="1"
+                    CornerRadius="9" Padding="9,7" Margin="2,4" HorizontalAlignment="Left"
+                    ToolTip="{loc:Translate L_선택_후_선택_업무_수정_버튼으로_편집}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="130" />
+                        <ColumnDefinition Width="140" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock x:Name="TaskTitle" Text="{Binding Item.Title}" FontWeight="SemiBold" Foreground="#26364D" />
+                        <TextBlock Text="{Binding Item.TypeDisplay}" Foreground="#718096" FontSize="11" Margin="0,3,0,0" />
+                        <TextBlock x:Name="ChildProgressText" Text="{Binding Item.ProgressLabel}"
+                                   Foreground="#718096" FontSize="10" Margin="0,2,0,0" />
+                        <ItemsControl ItemsSource="{Binding Item.LabelBadges}" Margin="0,3,0,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{Binding ColorBrush}" CornerRadius="7" Padding="6,1" Margin="0,0,4,2">
+                                        <TextBlock Text="{Binding Name}" FontSize="10" Foreground="White" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding Item.StatusLabel}" Margin="12,0,0,0"
+                               VerticalAlignment="Center" Foreground="{Binding Item.StatusColorBrush}" />
+                    <TextBlock x:Name="DueText" Grid.Column="2" Text="{Binding Item.DueLabel}" VerticalAlignment="Center" Foreground="#52627A" />
+                </Grid>
+            </Border>
+            <HierarchicalDataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Children.Count}" Value="0">
+                    <Setter TargetName="ChildProgressText" Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=TreeViewItem}}" Value="True">
+                    <Setter TargetName="TaskCard" Property="Background" Value="#F0F4FC" />
+                    <Setter TargetName="TaskCard" Property="BorderBrush" Value="#B9C8E3" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=TreeViewItem}}" Value="True">
+                    <Setter TargetName="TaskCard" Property="Background" Value="#EEF3FF" />
+                    <Setter TargetName="TaskCard" Property="BorderBrush" Value="#4968E8" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Item.IsOverdueToday}" Value="True">
+                    <Setter TargetName="TaskTitle" Property="Foreground" Value="#C83C4B" />
+                    <Setter TargetName="DueText" Property="Foreground" Value="#C83C4B" />
+                    <Setter TargetName="DueText" Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+            </HierarchicalDataTemplate.Triggers>
+        </HierarchicalDataTemplate>
+    </UserControl.Resources>
+    <Border Background="White" BorderBrush="#E7ECF3" BorderThickness="1" CornerRadius="12" Padding="14">
+        <TreeView x:Name="TaskTree" BorderThickness="0" Background="Transparent"
+                  ItemContainerStyle="{StaticResource TaskTreeItemStyle}"
+                  SelectedItemChanged="TaskTree_SelectedItemChanged" />
+    </Border>
+</UserControl>

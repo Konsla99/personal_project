@@ -1,0 +1,46 @@
+<UserControl xmlns:loc="clr-namespace:DeskFlow.Services" x:Class="DeskFlow.Controls.DateEntryControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root" MinWidth="150">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="38" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Border x:Name="InputSurface" Grid.Row="0" Background="White" BorderBrush="#DCE3ED"
+                BorderThickness="1" CornerRadius="8" LostKeyboardFocus="InputSurface_LostKeyboardFocus">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="38" />
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0" Margin="10,0,0,0">
+                    <TextBlock x:Name="HintText" Text="{loc:Translate L_날짜_선택_또는_입력_예_2020_01_12}"
+                               Foreground="#8A97A9" FontSize="12" VerticalAlignment="Center"
+                               IsHitTestVisible="False" />
+                    <TextBox x:Name="InputBox" Background="Transparent" BorderThickness="0"
+                             Padding="0" VerticalContentAlignment="Center" FontSize="13"
+                             TextChanged="InputBox_TextChanged" LostFocus="InputBox_LostFocus"
+                             PreviewKeyDown="InputBox_PreviewKeyDown" />
+                </Grid>
+                <Button Grid.Column="1" Content="▦" FontSize="17" Foreground="#64748B"
+                        Background="Transparent" BorderThickness="0" Padding="0" Margin="0"
+                        Click="CalendarButton_Click" ToolTip="{loc:Translate L_달력에서_날짜_선택}" />
+            </Grid>
+        </Border>
+        <TextBlock x:Name="ValidationText" Grid.Row="1" Foreground="#C2413B" FontSize="11"
+                   Margin="3,4,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+        <Popup x:Name="CalendarPopup" PlacementTarget="{Binding ElementName=InputSurface}"
+               Placement="Bottom" AllowsTransparency="True" StaysOpen="False" Focusable="False"
+               Closed="CalendarPopup_Closed">
+            <Border Background="White" BorderBrush="#E1E7F0" BorderThickness="1"
+                    CornerRadius="10" Padding="8" Margin="0,5,0,0">
+                <Border.Effect>
+                    <DropShadowEffect Color="#24344D" BlurRadius="16" ShadowDepth="4" Opacity="0.14" />
+                </Border.Effect>
+                <Calendar x:Name="DateCalendar" SelectionMode="SingleDate"
+                          SelectedDatesChanged="DateCalendar_SelectedDatesChanged" />
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

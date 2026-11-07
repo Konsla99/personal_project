@@ -1,0 +1,82 @@
+<UserControl xmlns:loc="clr-namespace:DeskFlow.Services" x:Class="DeskFlow.Controls.ColorPickerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root" MinWidth="116" Height="38">
+    <Grid>
+        <Button x:Name="PickerButton" Padding="0" Background="Transparent" BorderThickness="0"
+                Click="TogglePalette_Click" ToolTip="{loc:Translate L_색상_선택}">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Surface" Background="White" BorderBrush="#DCE3ED" BorderThickness="1" CornerRadius="8">
+                        <Grid Margin="8,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="24" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Width="22" Height="22" CornerRadius="6"
+                                    BorderBrush="#DCE3ED" BorderThickness="1" Background="{Binding SelectedColor, ElementName=Root}"
+                                    VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="{loc:Translate L_색상_선택}" Foreground="#334155"
+                                       FontSize="13" VerticalAlignment="Center" />
+                            <Path Grid.Column="3" Data="M 0,0 L 4,4 L 8,0" Stroke="#718096" StrokeThickness="1.6"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="8" Height="4"
+                                  Stretch="Fill" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Opacity" Value="0.9" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Surface" Property="BorderBrush" Value="#4968E8" />
+                            <Setter TargetName="Surface" Property="BorderThickness" Value="1.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+        <Popup x:Name="PalettePopup" PlacementTarget="{Binding ElementName=PickerButton}"
+               Placement="Bottom" AllowsTransparency="True" StaysOpen="False" Focusable="False">
+            <Border Width="226" Background="White" BorderBrush="#E1E7F0" BorderThickness="1"
+                    CornerRadius="10" Padding="12" Margin="0,5,0,0">
+                <Border.Effect>
+                    <DropShadowEffect Color="#24344D" BlurRadius="16" ShadowDepth="4" Opacity="0.14" />
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="{loc:Translate L_색상_선택}" FontWeight="SemiBold" Foreground="#26364D" Margin="2,0,0,9" />
+                    <UniformGrid Columns="6" HorizontalAlignment="Left">
+                        <Button Tag="#4968E8" Background="#4968E8" ToolTip="{loc:Translate L_파랑}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#DCE3ED" BorderThickness="1" />
+                        <Button Tag="#35A66F" Background="#35A66F" ToolTip="{loc:Translate L_초록}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#DCE3ED" BorderThickness="1" />
+                        <Button Tag="#D97706" Background="#D97706" ToolTip="{loc:Translate L_주황}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#DCE3ED" BorderThickness="1" />
+                        <Button Tag="#DC3545" Background="#DC3545" ToolTip="{loc:Translate L_빨강}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#DCE3ED" BorderThickness="1" />
+                        <Button Tag="#0EA5E9" Background="#0EA5E9" ToolTip="{loc:Translate L_하늘색}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#DCE3ED" BorderThickness="1" />
+                        <Button Tag="#8B5CF6" Background="#8B5CF6" ToolTip="{loc:Translate L_보라}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#DCE3ED" BorderThickness="1" />
+                        <Button Tag="#F97316" Background="#F97316" ToolTip="{loc:Translate L_귤색}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#DCE3ED" BorderThickness="1" />
+                        <Button Tag="#EC4899" Background="#EC4899" ToolTip="{loc:Translate L_분홍}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#DCE3ED" BorderThickness="1" />
+                        <Button Tag="#64748B" Background="#64748B" ToolTip="{loc:Translate L_회색}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#DCE3ED" BorderThickness="1" />
+                        <Button Tag="#14B8A6" Background="#14B8A6" ToolTip="{loc:Translate L_청록}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#DCE3ED" BorderThickness="1" />
+                        <Button Tag="#334155" Background="#334155" ToolTip="{loc:Translate L_짙은_회색}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#DCE3ED" BorderThickness="1" />
+                        <Button Tag="#FFFFFF" Background="White" ToolTip="{loc:Translate L_흰색}" Click="PaletteColor_Click"
+                                Width="27" Height="27" Margin="3" Padding="0" BorderBrush="#CBD5E1" BorderThickness="1" />
+                    </UniformGrid>
+                    <Button Content="{loc:Translate L_사용자_지정_색상}" Click="ChooseCustomColor_Click"
+                            Style="{StaticResource ActionButtonStyle}" HorizontalAlignment="Stretch"
+                            Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

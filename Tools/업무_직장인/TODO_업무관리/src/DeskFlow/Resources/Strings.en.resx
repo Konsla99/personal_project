@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Ui_Language" xml:space="preserve"><value>language</value></data>
+  <data name="L_WORKSPACE" xml:space="preserve"><value>WORKSPACE</value></data>
+  <data name="L_언어" xml:space="preserve"><value>Language</value></data>
+  <data name="Status_NotStarted" xml:space="preserve"><value>Not started</value></data>
+  <data name="Status_InProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="Status_Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Status_Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="WorkType_Work" xml:space="preserve"><value>Work</value></data>
+  <data name="WorkType_Meeting" xml:space="preserve"><value>Meeting</value></data>
+  <data name="WorkType_DocumentWriting" xml:space="preserve"><value>Document writing</value></data>
+  <data name="WorkType_Review" xml:space="preserve"><value>Review</value></data>
+  <data name="WorkType_Learning" xml:space="preserve"><value>Learning</value></data>
+  <data name="WorkType_PersonalProject" xml:space="preserve"><value>Personal project</value></data>
+<data name="L_2026년_10월" xml:space="preserve"><value>October 2026</value></data><data name="L_7일_이내" xml:space="preserve"><value>Due in 7 days</value></data><data name="L_Add_단계_추가" xml:space="preserve"><value>＋ Add phase</value></data><data name="L_Add_뷰_추가" xml:space="preserve"><value>＋ Add view</value></data><data name="L_Add_새_업무" xml:space="preserve"><value>＋ New task</value></data><data name="L_CSV_내보내기" xml:space="preserve"><value>Export CSV</value></data><data name="L_JSON_백업" xml:space="preserve"><value>JSON backup</value></data><data name="L_JSON_복원" xml:space="preserve"><value>Restore JSON</value></data><data name="L_Tavlo_업무_관리" xml:space="preserve"><value>Tavlo · Task Manager</value></data><data name="L_http_또는_https_주소" xml:space="preserve"><value>HTTP or HTTPS address</value></data><data name="L_관리" xml:space="preserve"><value>Manage</value></data><data name="L_귤색" xml:space="preserve"><value>Tangerine</value></data><data name="L_금" xml:space="preserve"><value>Fri</value></data><data name="L_기간" xml:space="preserve"><value>Period</value></data><data name="L_기간_업무_0개" xml:space="preserve"><value>0 tasks in this period</value></data><data name="L_기본_정보" xml:space="preserve"><value>Basic information</value></data><data name="L_기한" xml:space="preserve"><value>Due date</value></data><data name="L_기한_단계" xml:space="preserve"><value>Deadline phases</value></data><data name="L_기한_단계가_없습니다" xml:space="preserve"><value>No deadline phases.</value></data><data name="L_기한_없음" xml:space="preserve"><value>No due date</value></data><data name="L_기한_초과" xml:space="preserve"><value>Overdue</value></data><data name="L_날짜_선택_또는_입력_예_2020_01_12" xml:space="preserve"><value>Select or enter a date (e.g., 2020.01.12)</value></data><data name="L_내_뷰" xml:space="preserve"><value>My views</value></data><data name="L_내_업무를_한눈에_정리하세요" xml:space="preserve"><value>Organize your work at a glance</value></data><data name="L_눌러서_상세_메모_수정" xml:space="preserve"><value>Click to edit details</value></data><data name="L_눌러서_상태_변경" xml:space="preserve"><value>Click to change status</value></data><data name="L_눌러서_시작일_수정" xml:space="preserve"><value>Click to edit the start date</value></data><data name="L_눌러서_완료_기한_수정" xml:space="preserve"><value>Click to edit the due date</value></data><data name="L_눌러서_유형_변경_Enter_또는_포커스_이동으로_저장_Esc로_취소" xml:space="preserve"><value>Click to change the type · press Enter or move focus to save · press Esc to cancel</value></data><data name="L_눌러서_제목_수정_Enter_또는_포커스_이동으로_저장_Esc로_취소" xml:space="preserve"><value>Click to edit the title · press Enter or move focus to save · press Esc to cancel</value></data><data name="L_다시_연결" xml:space="preserve"><value>Relink</value></data><data name="L_다음_기간" xml:space="preserve"><value>Next period</value></data><data name="L_단계" xml:space="preserve"><value>Phase</value></data><data name="L_단계_색상" xml:space="preserve"><value>Phase color</value></data><data name="L_단계_이름" xml:space="preserve"><value>Phase name</value></data><data name="L_단계_추가_수정" xml:space="preserve"><value>Add/Edit phase</value></data><data name="L_달력에서_날짜_선택" xml:space="preserve"><value>Choose a date from the calendar</value></data><data name="L_대시보드" xml:space="preserve"><value>Dashboard</value></data><data name="L_데이터_Down" xml:space="preserve"><value>Data ▾</value></data><data name="L_등록된_라벨이_없습니다" xml:space="preserve"><value>No labels yet.</value></data><data name="L_등록된_업무_상태가_없습니다" xml:space="preserve"><value>No task statuses yet.</value></data><data name="L_등록된_업무_유형이_없습니다" xml:space="preserve"><value>No task types yet.</value></data><data name="L_라벨" xml:space="preserve"><value>Label</value></data><data name="L_라벨_목록" xml:space="preserve"><value>Label list</value></data><data name="L_라벨_쉼표로_구분" xml:space="preserve"><value>Labels (comma-separated)</value></data><data name="L_라벨_이름_변경은_연결된_업무와_저장된_뷰에도_반영됩니다" xml:space="preserve"><value>Renaming a label also updates linked tasks and saved views.</value></data><data name="L_라벨_추가" xml:space="preserve"><value>Add label</value></data><data name="L_라벨_편집" xml:space="preserve"><value>Edit labels</value></data><data name="L_루트만" xml:space="preserve"><value>Root only</value></data><data name="L_링크_추가_수정" xml:space="preserve"><value>Add/Edit link</value></data><data name="L_모든_기한" xml:space="preserve"><value>All due dates</value></data><data name="L_모든_변경사항이_저장되어_있습니다" xml:space="preserve"><value>All changes are saved.</value></data><data name="L_목" xml:space="preserve"><value>Thu</value></data><data name="L_변경_취소" xml:space="preserve"><value>Discard changes</value></data><data name="L_별칭" xml:space="preserve"><value>Alias</value></data><data name="L_별칭_저장" xml:space="preserve"><value>Save alias</value></data><data name="L_보기_탭_추가" xml:space="preserve"><value>Add view tab</value></data><data name="L_보기_형식" xml:space="preserve"><value>View type</value></data><data name="L_보라" xml:space="preserve"><value>Purple</value></data><data name="L_분류와_일정" xml:space="preserve"><value>Categories and schedule</value></data><data name="L_분홍" xml:space="preserve"><value>Pink</value></data><data name="L_빨강" xml:space="preserve"><value>Red</value></data><data name="L_사용_중인_상태는_대체_상태를_골라야_삭제할_수_있습니다_완료_처리_상태는_최소_하나가_필요합니다" xml:space="preserve"><value>To delete a status in use, choose a replacement. At least one completed status is required.</value></data><data name="L_사용_중인_유형을_삭제하면_해당_업무는_남은_첫_번째_유형으로_변경됩니다_마지막_유형은_삭제할_수_없습니다" xml:space="preserve"><value>Deleting a type in use moves those tasks to the first remaining type. The last type cannot be deleted.</value></data><data name="L_사용자_보기_탭" xml:space="preserve"><value>Saved view tabs</value></data><data name="L_사용자_지정_색상" xml:space="preserve"><value>Custom color...</value></data><data name="L_삭제" xml:space="preserve"><value>Delete</value></data><data name="L_삭제_후_사용할_대체_상태" xml:space="preserve"><value>Replacement status</value></data><data name="L_상세_메모" xml:space="preserve"><value>Details</value></data><data name="L_상위_업무" xml:space="preserve"><value>Parent task</value></data><data name="L_상태" xml:space="preserve"><value>Status</value></data><data name="L_상태_추가" xml:space="preserve"><value>Add status</value></data><data name="L_상태_편집" xml:space="preserve"><value>Edit status</value></data><data name="L_새_업무" xml:space="preserve"><value>New task</value></data><data name="L_색상" xml:space="preserve"><value>Color</value></data><data name="L_색상_선택" xml:space="preserve"><value>Choose color</value></data><data name="L_선택_날짜_업무_0개" xml:space="preserve"><value>0 tasks on selected date</value></data><data name="L_선택_단계_삭제" xml:space="preserve"><value>Delete selected phase</value></data><data name="L_선택_라벨_삭제" xml:space="preserve"><value>Delete selected label</value></data><data name="L_선택_라벨_수정" xml:space="preserve"><value>Edit selected label</value></data><data name="L_선택_상태_삭제" xml:space="preserve"><value>Delete selected status</value></data><data name="L_선택_상태_수정" xml:space="preserve"><value>Edit selected status</value></data><data name="L_선택_업무_상세_패널_접기" xml:space="preserve"><value>Collapse task details panel</value></data><data name="L_선택_업무_상세_패널_펼치기" xml:space="preserve"><value>Expand task details panel</value></data><data name="L_선택_업무_수정" xml:space="preserve"><value>Edit selected task</value></data><data name="L_선택_업무_수정_버튼으로_편집_드래그하여_단계_이동" xml:space="preserve"><value>Select Edit task to edit · drag a card to change its status</value></data><data name="L_선택_유형_삭제" xml:space="preserve"><value>Delete selected type</value></data><data name="L_선택_유형_이름_변경" xml:space="preserve"><value>Rename selected type</value></data><data name="L_선택_항목_별칭" xml:space="preserve"><value>Selected item alias</value></data><data name="L_선택_항목의_별칭_또는_웹_링크_표시_이름" xml:space="preserve"><value>Alias or display name for the web link</value></data><data name="L_선택_후_선택_업무_수정_버튼으로_편집" xml:space="preserve"><value>Select an item, then choose Edit task</value></data><data name="L_선택한_사용자_뷰_닫기" xml:space="preserve"><value>Close the selected saved view</value></data><data name="L_선택한_연결_항목의_표시_이름을_저장합니다" xml:space="preserve"><value>Save the display name for the selected linked item.</value></data><data name="L_수" xml:space="preserve"><value>Wed</value></data><data name="L_수정" xml:space="preserve"><value>Edit</value></data><data name="L_쉼표로_구분해_입력하세요" xml:space="preserve"><value>Separate entries with commas.</value></data><data name="L_시작" xml:space="preserve"><value>Start</value></data><data name="L_시작일" xml:space="preserve"><value>Start date</value></data><data name="L_시작일_선택" xml:space="preserve"><value>Start date (optional)</value></data><data name="L_업무" xml:space="preserve"><value>Task</value></data><data name="L_업무_데이터는_이_PC에_저장됩니다" xml:space="preserve"><value>Your task data is stored on this PC.</value></data><data name="L_업무_목록" xml:space="preserve"><value>Task list</value></data><data name="L_업무_상세" xml:space="preserve"><value>Task details</value></data><data name="L_업무_상태_목록" xml:space="preserve"><value>Task status list</value></data><data name="L_업무_유형" xml:space="preserve"><value>Task type</value></data><data name="L_업무_유형_목록" xml:space="preserve"><value>Task type list</value></data><data name="L_업무_일정을_월간_주간으로_확인합니다" xml:space="preserve"><value>View your schedule by month or week.</value></data><data name="L_업무_제목" xml:space="preserve"><value>Task title</value></data><data name="L_업무_편집" xml:space="preserve"><value>Edit task</value></data><data name="L_업무를_선택하면_상세_내용과_연결_항목이_표시됩니다" xml:space="preserve"><value>Select a task to see its details and linked items.</value></data><data name="L_연결_항목" xml:space="preserve"><value>Linked items</value></data><data name="L_연결된_라벨이_없습니다" xml:space="preserve"><value>No linked labels.</value></data><data name="L_연결된_파일_폴더_웹_링크가_없습니다" xml:space="preserve"><value>No files, folders, or web links attached.</value></data><data name="L_연결된_하위_업무가_없습니다" xml:space="preserve"><value>No subtasks.</value></data><data name="L_열기" xml:space="preserve"><value>Open</value></data><data name="L_예_긴급_검토_필요" xml:space="preserve"><value>e.g., Urgent, Needs review</value></data><data name="L_오늘" xml:space="preserve"><value>Today</value></data><data name="L_오늘_마감" xml:space="preserve"><value>Due today</value></data><data name="L_완료_기한" xml:space="preserve"><value>Due date</value></data><data name="L_완료_기한_선택" xml:space="preserve"><value>Due date (optional)</value></data><data name="L_완료_처리" xml:space="preserve"><value>Completed status</value></data><data name="L_월" xml:space="preserve"><value>Mon</value></data><data name="L_월간" xml:space="preserve"><value>Month</value></data><data name="L_웹_주소" xml:space="preserve"><value>Web address</value></data><data name="L_위치" xml:space="preserve"><value>Location</value></data><data name="L_위치_또는_웹_주소" xml:space="preserve"><value>Location or web address</value></data><data name="L_유형_추가" xml:space="preserve"><value>Add type</value></data><data name="L_유형_편집" xml:space="preserve"><value>Edit type</value></data><data name="L_이_날짜에_표시할_업무가_없습니다" xml:space="preserve"><value>No tasks on this date.</value></data><data name="L_이_상태를_완료로_처리" xml:space="preserve"><value>Mark this status as completed</value></data><data name="L_이름" xml:space="preserve"><value>Name</value></data><data name="L_이전_기간" xml:space="preserve"><value>Previous period</value></data><data name="L_일" xml:space="preserve"><value>Sun</value></data><data name="L_작업_공간_패널_접기" xml:space="preserve"><value>Collapse workspace panel</value></data><data name="L_작업_공간_패널_펼치기" xml:space="preserve"><value>Expand workspace panel</value></data><data name="L_저장" xml:space="preserve"><value>Save</value></data><data name="L_저장하지_않은_변경을_되돌립니다" xml:space="preserve"><value>Discard unsaved changes.</value></data><data name="L_저장한_사용자_정의_뷰를_선택합니다" xml:space="preserve"><value>Select a saved custom view.</value></data><data name="L_전체" xml:space="preserve"><value>All</value></data><data name="L_제목과_진행_정보를_입력하세요" xml:space="preserve"><value>Enter a title and progress details.</value></data><data name="L_종료" xml:space="preserve"><value>End</value></data><data name="L_종료일" xml:space="preserve"><value>End date</value></data><data name="L_종류" xml:space="preserve"><value>Type</value></data><data name="L_주간" xml:space="preserve"><value>Week</value></data><data name="L_주황" xml:space="preserve"><value>Orange</value></data><data name="L_직접_연결된_하위_업무가_없습니다" xml:space="preserve"><value>No direct subtasks.</value></data><data name="L_짙은_회색" xml:space="preserve"><value>Dark gray</value></data><data name="L_찾기" xml:space="preserve"><value>Browse</value></data><data name="L_청록" xml:space="preserve"><value>Teal</value></data><data name="L_초록" xml:space="preserve"><value>Green</value></data><data name="L_최근_변경한_항목을_빠르게_다시_엽니다" xml:space="preserve"><value>Reopen recently changed items quickly.</value></data><data name="L_최근_수정한_업무" xml:space="preserve"><value>Recently updated tasks</value></data><data name="L_추가" xml:space="preserve"><value>Add</value></data><data name="L_취소" xml:space="preserve"><value>Cancel</value></data><data name="L_카드_보드" xml:space="preserve"><value>Card board</value></data><data name="L_캘린더" xml:space="preserve"><value>Calendar</value></data><data name="L_탭_이름" xml:space="preserve"><value>Tab name</value></data><data name="L_토" xml:space="preserve"><value>Sat</value></data><data name="L_파랑" xml:space="preserve"><value>Blue</value></data><data name="L_파일_추가" xml:space="preserve"><value>Add file</value></data><data name="L_파일_폴더_경로_또는_http_s_웹_주소" xml:space="preserve"><value>File or folder path, or an HTTP(S) web address</value></data><data name="L_파일_폴더_웹_링크_및_별칭" xml:space="preserve"><value>Files, folders, web links, and aliases</value></data><data name="L_폴더_추가" xml:space="preserve"><value>Add folder</value></data><data name="L_필터" xml:space="preserve"><value>Filters</value></data><data name="L_하늘색" xml:space="preserve"><value>Sky blue</value></data><data name="L_하위" xml:space="preserve"><value>Subtask </value></data><data name="L_하위_1단계" xml:space="preserve"><value>1 level of subtasks</value></data><data name="L_하위_2단계" xml:space="preserve"><value>2 levels of subtasks</value></data><data name="L_하위_업무" xml:space="preserve"><value>Subtasks</value></data><data name="L_하위_업무_추가" xml:space="preserve"><value>Add subtask</value></data><data name="L_현재_필터를_저장한_새_보기를_만듭니다" xml:space="preserve"><value>Create a view from the current filters.</value></data><data name="L_화" xml:space="preserve"><value>Tue</value></data><data name="L_화면에_표시할_하위_업무_단계" xml:space="preserve"><value>Subtask depth to show</value></data><data name="L_회색" xml:space="preserve"><value>Gray</value></data><data name="L_흰색" xml:space="preserve"><value>White</value></data><data name="General_None" xml:space="preserve"><value>None</value></data>
+<data name="General_NotSet" xml:space="preserve"><value>Not set</value></data>
+<data name="Calendar_PeriodTaskCount" xml:space="preserve"><value>{0} tasks in range</value></data>
+<data name="Calendar_DateRange" xml:space="preserve"><value>{0} - {1}</value></data>
+<data name="Calendar_PhasesSection" xml:space="preserve"><value>Deadline phases: {0}</value></data>
+<data name="Calendar_PhaseItem" xml:space="preserve"><value>{0}: {1} - {2}</value></data>
+<data name="Calendar_Overdue" xml:space="preserve"><value>Overdue</value></data>
+<data name="Calendar_ParentTask" xml:space="preserve"><value>Parent task: {0}</value></data>
+<data name="Calendar_TaskTooltip" xml:space="preserve"><value>{0}{1}
+Type: {2}
+Status: {3}
+Labels: {4}
+Dates: {5} - {6}{7}
+{8}</value></data>
+<data name="ReferenceKind_File" xml:space="preserve"><value>File</value></data>
+<data name="ReferenceKind_Folder" xml:space="preserve"><value>Folder</value></data>
+<data name="ReferenceKind_Web" xml:space="preserve"><value>Web link</value></data>
+<data name="Reference_Available" xml:space="preserve"><value>Available</value></data>
+<data name="Reference_Missing" xml:space="preserve"><value>Not found</value></data>
+<data name="L_언어_설정을_저장하지_못했습니다_현재_화면에는_적용했지만_다음_실행에는_유지되지_않습니다" xml:space="preserve"><value>Language could not be saved. It is applied to this session but will not persist after restart.</value></data>
+<data name="L_설정_저장_오류" xml:space="preserve"><value>Settings save error</value></data>
+<data name="L_패널_표시_상태를_저장하지_못했습니다_현재_화면에는_적용했지만_다음_실행에는_유지되지_않습니다" xml:space="preserve"><value>Panel settings could not be saved. The change is applied to this session but will not persist after restart.</value></data>
+<data name="L_0_업무를_삭제할까요" xml:space="preserve"><value>Delete the task &apos;{0}&apos;?</value></data>
+<data name="L_업무_삭제" xml:space="preserve"><value>Delete task</value></data>
+<data name="L_Tavlo_JSON_백업_저장" xml:space="preserve"><value>Save Tavlo JSON backup</value></data>
+<data name="L_업무_데이터를_JSON으로_백업했습니다" xml:space="preserve"><value>Task data was backed up to JSON.</value></data>
+<data name="L_백업_완료" xml:space="preserve"><value>Backup complete</value></data>
+<data name="L_Tavlo_JSON_백업_선택" xml:space="preserve"><value>Select Tavlo JSON backup</value></data>
+<data name="L_모든_파일" xml:space="preserve"><value>All files</value></data>
+<data name="L_선택한_백업으로_현재_업무_데이터를_바꿀까요_먼저_현재_데이터를_JSON_백업하는_것을_권장합니다" xml:space="preserve"><value>Replace the current task data with this backup? We recommend backing up the current data to JSON first.</value></data>
+<data name="L_업무_데이터_복원" xml:space="preserve"><value>Restore task data</value></data>
+<data name="L_JSON_백업을_복원했습니다" xml:space="preserve"><value>JSON backup restored.</value></data>
+<data name="L_복원_완료" xml:space="preserve"><value>Restore complete</value></data>
+<data name="L_업무_목록_CSV_저장" xml:space="preserve"><value>Save task list as CSV</value></data>
+<data name="L_CSV_파일" xml:space="preserve"><value>CSV files</value></data>
+<data name="L_업무_목록을_UTF_8_CSV로_내보냈습니다" xml:space="preserve"><value>Task list exported as UTF-8 CSV.</value></data>
+<data name="L_내보내기_완료" xml:space="preserve"><value>Export complete</value></data>
+<data name="L_데이터_이동_오류" xml:space="preserve"><value>Data transfer error</value></data>
+<data name="L_관리_페이지에_저장되지_않은_변경사항이_있습니다_예_저장_후_이동_아니요_변경사항을_버리고_이동_취소_관리_페이지에_머무르기" xml:space="preserve"><value>The management page has unsaved changes. Yes = save and continue; No = discard changes and continue; Cancel = stay on the management page.</value></data>
+<data name="L_저장되지_않은_변경사항" xml:space="preserve"><value>Unsaved changes</value></data>
+<data name="L_저장된_뷰_없음" xml:space="preserve"><value>No saved views</value></data>
+<data name="L_저장_뷰_선택" xml:space="preserve"><value>Select saved view</value></data>
+<data name="L_모든_상태" xml:space="preserve"><value>All statuses</value></data>
+<data name="L_모든_유형" xml:space="preserve"><value>All types</value></data>
+<data name="L_모든_라벨" xml:space="preserve"><value>All labels</value></data>
+<data name="L_수정할_업무를_찾을_수_없습니다_목록을_새로_고친_뒤_다시_시도해_주세요" xml:space="preserve"><value>Could not find the task to edit. Refresh the list and try again.</value></data>
+<data name="L_업무_저장_오류" xml:space="preserve"><value>Task save error</value></data>
+<data name="L_저장하지_못했습니다_다시_시도해_주세요" xml:space="preserve"><value>Could not save. Please try again.</value></data>
+<data name="L_저장_오류" xml:space="preserve"><value>Save error</value></data>
+<data name="L_날짜_형식이_올바르지_않습니다_예_2020_01_12" xml:space="preserve"><value>Invalid date format. Example: 2020.01.12</value></data>
+<data name="L_탭_이름을_입력해_주세요" xml:space="preserve"><value>Enter a tab name.</value></data>
+<data name="L_이름_확인" xml:space="preserve"><value>Name required</value></data>
+<data name="L_업무_제목을_입력해_주세요" xml:space="preserve"><value>Enter a task title.</value></data>
+<data name="L_제목_확인" xml:space="preserve"><value>Title required</value></data>
+<data name="L_완료_기한은_시작일보다_빠를_수_없습니다" xml:space="preserve"><value>The due date cannot be earlier than the start date.</value></data>
+<data name="L_날짜_확인" xml:space="preserve"><value>Check dates</value></data>
+<data name="L_업무_상태를_선택해_주세요" xml:space="preserve"><value>Select a task status.</value></data>
+<data name="L_상태_확인" xml:space="preserve"><value>Status required</value></data>
+<data name="L_상위_업무_없음" xml:space="preserve"><value>No parent task</value></data>
+<data name="L_기한_단계_확인" xml:space="preserve"><value>Check deadline phase</value></data>
+<data name="L_단계_이름을_입력해_주세요" xml:space="preserve"><value>Enter a phase name.</value></data>
+<data name="L_유효한_시작일_종료일을_입력해_주세요_종료일은_시작일보다_빠를_수_없습니다" xml:space="preserve"><value>Enter valid start and end dates. The end date cannot be earlier than the start date.</value></data>
+<data name="L_업무_파일_선택" xml:space="preserve"><value>Select task files</value></data>
+<data name="L_업무_폴더_선택" xml:space="preserve"><value>Select task folder</value></data>
+<data name="L_http_또는_https로_시작하는_웹_주소를_입력해_주세요" xml:space="preserve"><value>Enter a web address starting with http or https.</value></data>
+<data name="L_웹_링크_확인" xml:space="preserve"><value>Check web link</value></data>
+<data name="L_별칭을_저장할_연결_항목을_먼저_선택해_주세요" xml:space="preserve"><value>Select a linked item before saving an alias.</value></data>
+<data name="L_별칭을_입력해_주세요" xml:space="preserve"><value>Enter an alias.</value></data>
+<data name="L_참조_항목을_열_수_없습니다" xml:space="preserve"><value>Could not open reference</value></data>
+<data name="L_연결할_파일_선택" xml:space="preserve"><value>Select file to link</value></data>
+<data name="L_연결할_폴더_선택" xml:space="preserve"><value>Select folder to link</value></data>
+<data name="L_http_또는_https_주소를_입력해_주세요" xml:space="preserve"><value>Enter an http or https address.</value></data>
+<data name="L_시작일_없음" xml:space="preserve"><value>No start date</value></data>
+<data name="L_상세_메모가_없습니다" xml:space="preserve"><value>No detail notes.</value></data>
+<data name="L_상위_업무_0" xml:space="preserve"><value>Parent task · {0}</value></data>
+<data name="L_0_개" xml:space="preserve"><value>{0} items</value></data>
+<data name="L_단계_이름과_시작일_종료일을_확인해_주세요_종료일은_시작일보다_빠를_수_없습니다" xml:space="preserve"><value>Check the phase name and start/end dates. The end date cannot be earlier than the start date.</value></data>
+<data name="L_각_연결_항목의_별칭과_위치를_입력해_주세요" xml:space="preserve"><value>Enter an alias and location for each linked item.</value></data>
+<data name="L_웹_링크는_http_또는_https_주소를_입력해_주세요" xml:space="preserve"><value>Use an http or https address for web links.</value></data>
+<data name="L_연결_항목_확인" xml:space="preserve"><value>Check linked item</value></data>
+<data name="L_연결_항목을_열_수_없습니다" xml:space="preserve"><value>Could not open linked item</value></data>
+<data name="L_업무_상태를_추가했습니다" xml:space="preserve"><value>Status added.</value></data>
+<data name="L_완료_처리_상태는_최소_하나_유지해야_합니다" xml:space="preserve"><value>At least one status must count as completed.</value></data>
+<data name="L_상태_이름_색상_완료_처리를_수정했습니다" xml:space="preserve"><value>Status name, color, and completion setting updated.</value></data>
+<data name="L_업무나_저장_뷰에서_사용_중인_상태입니다_대체_상태를_선택해_주세요" xml:space="preserve"><value>This status is used by tasks or saved views. Select a replacement status.</value></data>
+<data name="L_사용_중이지_않은_업무_상태를_삭제했습니다" xml:space="preserve"><value>Unused status deleted.</value></data>
+<data name="L_업무와_저장_뷰의_상태를_0_로_변경하고_삭제했습니다" xml:space="preserve"><value>Tasks and saved views were moved to &quot;{0}&quot;, and the status was deleted.</value></data>
+<data name="L_상태_이름을_입력해_주세요" xml:space="preserve"><value>Enter a status name.</value></data>
+<data name="L_같은_이름의_상태가_이미_있습니다" xml:space="preserve"><value>A status with this name already exists.</value></data>
+<data name="L_유형_이름을_입력해_주세요" xml:space="preserve"><value>Enter a type name.</value></data>
+<data name="L_같은_이름의_유형이_이미_있습니다" xml:space="preserve"><value>A type with this name already exists.</value></data>
+<data name="L_변경할_유형_이름을_입력해_주세요" xml:space="preserve"><value>Enter a new type name.</value></data>
+<data name="L_유형_이름과_연결된_업무_저장_뷰를_변경했습니다" xml:space="preserve"><value>Type name and linked tasks/saved views updated.</value></data>
+<data name="L_사용_중인_업무_유형을_0_로_변경하고_저장_뷰_필터를_해제했습니다" xml:space="preserve"><value>Tasks using this type were changed to &quot;{0}&quot;, and saved view filters were cleared.</value></data>
+<data name="L_같은_이름의_라벨이_이미_있습니다" xml:space="preserve"><value>A label with this name already exists.</value></data>
+<data name="L_라벨을_목록에_추가했습니다" xml:space="preserve"><value>Label added to the list.</value></data>
+<data name="L_라벨_이름_색상과_연결된_업무_저장_뷰를_변경했습니다" xml:space="preserve"><value>Label name, color, linked tasks, and saved views updated.</value></data>
+<data name="L_라벨_연결을_업무에서_제거하고_저장_뷰_필터를_해제했습니다" xml:space="preserve"><value>Label links were removed from tasks and saved view filters were cleared.</value></data>
+<data name="L_라벨_이름을_입력해_주세요" xml:space="preserve"><value>Enter a label name.</value></data>
+<data name="L_저장되지_않은_변경사항이_있습니다" xml:space="preserve"><value>There are unsaved changes.</value></data>
+<data name="L_업무_파일을_읽을_수_없어_앱을_열지_않았습니다_원본_데이터는_변경하지_않았습니다" xml:space="preserve"><value>The app could not open because the task file could not be read. The original data was not changed.</value></data>
+<data name="L_Tavlo_데이터_오류" xml:space="preserve"><value>Tavlo data error</value></data>
+<data name="L_웹_링크에는_http_또는_https_주소만_사용할_수_있습니다" xml:space="preserve"><value>Web links must use an http or https address.</value></data>
+<data name="L_연결한_경로를_찾을_수_없습니다_다시_연결해_주세요" xml:space="preserve"><value>The linked path could not be found. Relink it and try again.</value></data>
+<data name="L_명령_스크립트_실행_파일은_Tavlo에서_열지_않습니다" xml:space="preserve"><value>Tavlo does not open commands, scripts, or executable files.</value></data>
+<data name="L_백업_파일에_업무_데이터가_없습니다" xml:space="preserve"><value>The backup does not contain task data.</value></data>
+<data name="L_저장_폴더를_확인할_수_없습니다" xml:space="preserve"><value>Could not find the save folder.</value></data>
+<data name="L_지원하지_않는_백업_버전입니다_0" xml:space="preserve"><value>Unsupported backup version: {0}</value></data>
+<data name="L_백업의_필수_목록이_비어_있거나_손상되었습니다" xml:space="preserve"><value>A required list in the backup is empty or damaged.</value></data>
+<data name="L_백업에_업무_상태_정의가_없습니다" xml:space="preserve"><value>The backup does not include task status definitions.</value></data>
+<data name="L_업무_상태_정의에_비어_있거나_중복된_ID_이름_또는_잘못된_색상이_있습니다" xml:space="preserve"><value>A status definition has a blank or duplicate ID/name, or an invalid color.</value></data>
+<data name="L_완료로_처리되는_업무_상태가_최소_하나_필요합니다" xml:space="preserve"><value>At least one task status must count as completed.</value></data>
+<data name="L_업무_항목에_필수_값이_없거나_ID가_중복되었습니다" xml:space="preserve"><value>A task is missing a required value or has a duplicate ID.</value></data>
+<data name="L_상위_업무_연결에_순환_참조가_있습니다" xml:space="preserve"><value>The parent task links contain a cycle.</value></data>
+<data name="L_업무_유형_목록이_비어_있거나_중복되었습니다" xml:space="preserve"><value>The task type list is empty or contains duplicates.</value></data>
+<data name="L_라벨_목록에_비어_있거나_중복된_이름이_있습니다" xml:space="preserve"><value>The label list contains a blank or duplicate name.</value></data>
+<data name="L_사용자_보기_탭_정보가_올바르지_않습니다" xml:space="preserve"><value>Saved view tab data is invalid.</value></data><data name="L_언어_선택" xml:space="preserve"><value>Choose language</value></data>
+<data name="L_선택_날짜_업무_0_개" xml:space="preserve"><value>{0} tasks on the selected date</value></data>
+<data name="L_상위_0" xml:space="preserve"><value>Parent: {0}</value></data>
+
+
+<data name="L_언어_설정을_저장하지_못했습니다_현재_화면에는_적용했지만_다음_실행에는_유지되지_않습니다_0" xml:space="preserve"><value>Could not save the language setting. It is applied to this session but will not persist after restart. {0}</value></data>
+<data name="L_패널_표시_상태를_저장하지_못했습니다_현재_화면에는_적용했지만_다음_실행에는_유지되지_않습니다_0" xml:space="preserve"><value>Could not save the panel setting. It is applied to this session but will not persist after restart. {0}</value></data>
+<data name="L_저장하지_못했습니다_다시_시도해_주세요_0" xml:space="preserve"><value>Could not save. Please try again. {0}</value></data>
+<data name="L_0_1_하위_업무_완료" xml:space="preserve"><value>{0}/{1} subtasks complete</value></data>
+<data name="Context_SelectedDateTaskCount" xml:space="preserve"><value>{0} tasks on the selected date</value></data>
+<data name="Context_ItemCount" xml:space="preserve"><value>{0} items</value></data><data name="Settings_LanguageSaveFailed" xml:space="preserve"><value>Could not save the language setting. It is applied to this session but will not persist after restart.
+
+{0}</value></data>
+<data name="Settings_PanelSaveFailed" xml:space="preserve"><value>Could not save the panel setting. It is applied to this session but will not persist after restart.
+
+{0}</value></data>
+<data name="Settings_SaveFailed" xml:space="preserve"><value>Could not save. Please try again.
+
+{0}</value></data>
+<data name="SavedViews_EmptyTooltip" xml:space="preserve"><value>No saved views. Use &apos;＋ Add view&apos; to create one.</value></data>
+<data name="Context_ParentTaskPath" xml:space="preserve"><value>Parent task · {0}</value></data>
+<data name="Management_StatusReplacementDeleted" xml:space="preserve"><value>Tasks and saved views were moved to &quot;{0}&quot;, and the status was deleted.</value></data>
+<data name="Management_TypeFallbackDeleted" xml:space="preserve"><value>Tasks using this type were changed to &quot;{0}&quot;, and saved view filters were cleared.</value></data><data name="L_분류_관리" xml:space="preserve"><value>Manage categories</value></data>
+<data name="L_업무_유형_상태_라벨을_추가하고_연결된_업무에_적용합니다" xml:space="preserve"><value>Manage task types, statuses, and labels and apply them to linked tasks.</value></data>
+<data name="L_오늘과_가까운_기한_최근_변경_업무를_확인합니다" xml:space="preserve"><value>View tasks due today, upcoming deadlines, and recently updated tasks.</value></data>
+<data name="L_기한_순서와_하위_업무_진행_상황을_확인합니다" xml:space="preserve"><value>Review tasks by due date and subtask progress.</value></data>
+<data name="L_상태별_카드로_업무를_확인합니다" xml:space="preserve"><value>View task cards grouped by status.</value></data>
+<data name="L_저장한_업무_보기입니다" xml:space="preserve"><value>Saved task view.</value></data><data name="Workspace_ReadFailure" xml:space="preserve"><value>Could not read the data file. Location: {0}</value></data>
+<data name="Transfer_UnsupportedVersion" xml:space="preserve"><value>Unsupported backup version: {0}</value></data>
+<data name="Transfer_TaskDueBeforeStart" xml:space="preserve"><value>The due date for task &apos;{0}&apos; is earlier than its start date.</value></data>
+<data name="Transfer_TaskDeadlinePhasesInvalid" xml:space="preserve"><value>The deadline phases for task &apos;{0}&apos; are invalid.</value></data>
+<data name="Transfer_TaskReferencesInvalid" xml:space="preserve"><value>The references for task &apos;{0}&apos; are invalid.</value></data>
+<data name="Transfer_ParentTaskMissing" xml:space="preserve"><value>The parent task for &apos;{0}&apos; could not be found.</value></data>
+<data name="Status_UnsupportedLegacyValue" xml:space="preserve"><value>Unsupported legacy status value: {0}</value></data>
+<data name="L_상태_ID가_비어_있습니다" xml:space="preserve"><value>The status ID is empty.</value></data>
+<data name="L_상태는_기존_숫자_0_3_또는_상태_ID_문자열이어야_합니다" xml:space="preserve"><value>Status must be a legacy number from 0 to 3 or a status ID string.</value></data>
+<data name="L_업무_데이터가_비어_있습니다" xml:space="preserve"><value>Task data is empty.</value></data>
+<data name="L_데이터_저장_폴더를_확인할_수_없습니다" xml:space="preserve"><value>Could not find the data folder.</value></data>
+<data name="L_설정_저장_폴더를_확인할_수_없습니다" xml:space="preserve"><value>Could not find the settings folder.</value></data><data name="L_연결_해제" xml:space="preserve"><value>Unlink</value></data>
+<data name="L_파일_또는_폴더를_여기에_놓아_경로로_연결합니다" xml:space="preserve"><value>Drop files or folders here to link their paths.</value></data></root>
