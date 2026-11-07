@@ -92,6 +92,7 @@ export default function ResumeWorkspacePage() {
   const [siteUrlOverrides, setSiteUrlOverrides] = useState<Partial<Record<SiteId, string>>>({});
   const autoImportAttempted = useRef(false);
   const savedSiteUrlsAttempted = useRef(false);
+  const saveGeneration = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -155,12 +156,15 @@ export default function ResumeWorkspacePage() {
 
   useEffect(() => {
     if (!ready || !workspace) return;
+    const generation = ++saveGeneration.current;
     setSaveState('saving');
     const timer = window.setTimeout(() => {
       saveWorkspace(workspace).then(() => {
+        if (generation !== saveGeneration.current) return;
         setSavedAt(Date.now());
         setSaveState('saved');
       }).catch((error: unknown) => {
+        if (generation !== saveGeneration.current) return;
         setLoadError(error instanceof Error ? error.message : '로컬 저장에 실패했습니다.');
         setSaveState('error');
       });
@@ -170,8 +174,10 @@ export default function ResumeWorkspacePage() {
 
   useEffect(() => {
     if (!workspace) return;
+    const generation = saveGeneration.current;
     const flushPendingSave = () => {
       void saveWorkspace(workspace).catch((error: unknown) => {
+        if (generation !== saveGeneration.current) return;
         setLoadError(error instanceof Error ? error.message : '로컬 저장에 실패했습니다.');
         setSaveState('error');
       });
