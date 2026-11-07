@@ -96,31 +96,46 @@
                         </StackPanel>
                     </Border>
 
-                    <StackPanel Margin="0,0,0,12">
+                    <StackPanel x:Name="LabelAssignmentPanel" Margin="0,0,0,12">
                         <DockPanel Margin="0,0,0,6">
                             <TextBlock Text="{loc:Translate L_라벨}" Foreground="#52627A" FontSize="12" FontWeight="SemiBold" />
-                            <Button x:Name="LabelsEditButton" DockPanel.Dock="Right" Content="{loc:Translate L_수정}" Tag="labels" Click="EditSectionButton_Click"
-                                    Style="{StaticResource ActionButtonStyle}" Width="48" Height="24" Padding="4,2" FontSize="10" />
                         </DockPanel>
                         <ItemsControl x:Name="TaskLabels">
                             <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border Background="{Binding ColorBrush}" CornerRadius="7" Padding="7,3" Margin="0,0,5,5">
-                                        <TextBlock Text="{Binding Name}" Foreground="White" FontSize="10" />
+                                        <DockPanel LastChildFill="True">
+                                            <Button DockPanel.Dock="Right" Content="×" Tag="{Binding}"
+                                                    Click="RemoveTaskLabelButton_Click"
+                                                    ToolTip="{loc:Translate L_라벨_연결_해제}"
+                                                    Foreground="White" Background="Transparent" BorderThickness="0"
+                                                    Padding="3,0" Margin="5,0,0,0" FontWeight="Bold" FontSize="10" />
+                                            <TextBlock Text="{Binding Name}" Foreground="White" FontSize="10" VerticalAlignment="Center" />
+                                        </DockPanel>
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                         <TextBlock x:Name="NoLabelsText" Text="{loc:Translate L_연결된_라벨이_없습니다}" Foreground="#8A97A9" FontSize="11" />
-                        <TextBox x:Name="LabelsBox" Visibility="Collapsed" Padding="9,7" ToolTip="{loc:Translate L_쉼표로_구분해_입력하세요}" />
-                        <StackPanel x:Name="LabelsActions" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0"
-                                    Visibility="Collapsed">
-                            <Button Content="{loc:Translate L_취소}" Tag="labels" Click="CancelSectionButton_Click"
-                                    Style="{StaticResource ActionButtonStyle}" Padding="10,5" Margin="0,0,6,0" />
-                            <Button Content="{loc:Translate L_저장}" Tag="labels" Click="SaveSectionButton_Click"
-                                    Style="{StaticResource PrimaryButtonStyle}" Padding="10,5" />
-                        </StackPanel>
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ComboBox x:Name="LabelPicker" Grid.Column="0" Height="34"
+                                      DisplayMemberPath="Name"
+                                      ToolTip="{loc:Translate L_추가할_라벨_선택}"
+                                      SelectionChanged="LabelPicker_SelectionChanged" />
+                            <Button x:Name="AddLabelButton" Grid.Column="2" Content="{loc:Translate L_라벨_추가}"
+                                    Click="AddLabelButton_Click" Style="{StaticResource ActionButtonStyle}"
+                                    Padding="8,4" />
+                        </Grid>
+                        <TextBlock x:Name="LabelCatalogEmptyText"
+                                   Text="{loc:Translate L_라벨_목록이_비어_있습니다_관리에서_추가하세요}"
+                                   Foreground="#8A97A9" FontSize="10" Margin="0,4,0,0"
+                                   Visibility="Collapsed" />
                     </StackPanel>
 
                     <Border Background="#F8FAFC" BorderBrush="#E7ECF3" BorderThickness="1"

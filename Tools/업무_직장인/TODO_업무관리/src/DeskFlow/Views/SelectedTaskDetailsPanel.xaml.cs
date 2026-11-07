@@ -123,6 +123,7 @@ public partial class SelectedTaskDetailsPanel : UserControl
     private WorkItem? _task;
     private IReadOnlyList<TaskStatusDefinition> _statuses = [];
     private IReadOnlyList<string> _workTypes = [];
+    private IReadOnlyCollection<TaskLabel> _labelCatalog = [];
     private string? _editingSection;
     private string? _editingInlineField;
     private ObservableCollection<DeadlinePhaseEditRow> _phaseDrafts = [];
@@ -154,6 +155,7 @@ public partial class SelectedTaskDetailsPanel : UserControl
         TaskDetailMarkdownEditor.EmptyMessage = LocalizationService.GetText("상세 메모가 없습니다.");
 
         MetadataStatusCombo.Items.Refresh();
+        LabelPicker.Items.Refresh();
         if (_editingInlineField == "type")
         {
             var selectedType = MetadataTypeCombo.SelectedItem as WorkTypeOption;
@@ -186,7 +188,8 @@ public partial class SelectedTaskDetailsPanel : UserControl
         WorkItem? item,
         IReadOnlyCollection<WorkItem> allItems,
         IReadOnlyList<TaskStatusDefinition> statuses,
-        IReadOnlyList<string> workTypes)
+        IReadOnlyList<string> workTypes,
+        IReadOnlyCollection<TaskLabel> labels)
     {
         var taskChanged = _task?.Id != item?.Id;
         if (taskChanged && !CommitPendingInlineField())
@@ -201,10 +204,15 @@ public partial class SelectedTaskDetailsPanel : UserControl
         _task = item;
         _statuses = statuses;
         _workTypes = workTypes;
+        _labelCatalog = labels;
+        LabelPicker.ItemsSource = _labelCatalog
+            .OrderBy(label => label.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
         NoSelectionText.Visibility = item is null ? Visibility.Visible : Visibility.Collapsed;
         TaskDetailsContent.Visibility = item is null ? Visibility.Collapsed : Visibility.Visible;
         if (item is null)
         {
+            UpdateLabelAssignmentControls();
             TaskDetailMarkdownEditor.SetMarkdown(null);
             return true;
         }
@@ -228,8 +236,15 @@ public partial class SelectedTaskDetailsPanel : UserControl
             : LocalizationService.Format("Context_ParentTaskPath", parentPath);
         ParentPathText.Visibility = string.IsNullOrWhiteSpace(parentPath) ? Visibility.Collapsed : Visibility.Visible;
 
-        TaskLabels.ItemsSource = item.LabelBadges;
-        NoLabelsText.Visibility = item.LabelBadges.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        var labelDisplays = item.Labels
+            .Where(name => !string.IsNullOrWhiteSpace(name))
+            .Distinct(StringComparer.CurrentCultureIgnoreCase)
+            .Select(name => _labelCatalog.FirstOrDefault(label =>
+                label.Name.Equals(name, StringComparison.CurrentCultureIgnoreCase))
+                ?? new TaskLabel { Name = name })
+            .ToList();
+        TaskLabels.ItemsSource = labelDisplays;
+        NoLabelsText.Visibility = labelDisplays.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 
         var phases = item.DeadlinePhases.OrderBy(phase => phase.StartDate).ToList();
         DeadlinePhases.ItemsSource = phases;
@@ -246,6 +261,7 @@ public partial class SelectedTaskDetailsPanel : UserControl
         NoReferencesText.Visibility = references.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         ApplyEditingState();
         ApplyInlineEditingState();
+        UpdateLabelAssignmentControls();
         return true;
     }
 
@@ -625,6 +641,56 @@ public partial class SelectedTaskDetailsPanel : UserControl
         TaskDueDateText.IsHitTestVisible = _editingSection is null;
     }
 
+    private void LabelPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        => UpdateLabelAssignmentControls();
+
+    private void AddLabelButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_task is null || LabelPicker.SelectedItem is not TaskLabel selectedLabel
+            || _task.Labels.Contains(selectedLabel.Name, StringComparer.CurrentCultureIgnoreCase))
+            return;
+
+        var labels = _task.Labels.Append(selectedLabel.Name);
+        if (SaveLabelAssignments(labels))
+            LabelPicker.SelectedItem = null;
+    }
+
+    private void RemoveTaskLabelButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_task is null || sender is not Button { Tag: TaskLabel selectedLabel })
+            return;
+
+        var labels = _task.Labels.Where(name =>
+            !name.Equals(selectedLabel.Name, StringComparison.CurrentCultureIgnoreCase));
+        SaveLabelAssignments(labels);
+    }
+
+    private bool SaveLabelAssignments(IEnumerable<string> labels)
+    {
+        if (_task is null)
+            return false;
+
+        var updated = _task.Copy();
+        updated.Labels = new ObservableCollection<string>(labels
+            .Where(name => !string.IsNullOrWhiteSpace(name))
+            .Distinct(StringComparer.CurrentCultureIgnoreCase));
+        updated.ModifiedAt = DateTime.Now;
+        return SaveRequested?.Invoke(updated) == true;
+    }
+
+    private void UpdateLabelAssignmentControls()
+    {
+        var hasCatalog = _labelCatalog.Count > 0;
+        var selectedLabel = LabelPicker.SelectedItem as TaskLabel;
+        var alreadyAssigned = selectedLabel is not null && _task?.Labels.Contains(
+            selectedLabel.Name, StringComparer.CurrentCultureIgnoreCase) == true;
+
+        LabelPicker.IsEnabled = hasCatalog && _editingSection is null;
+        AddLabelButton.IsEnabled = hasCatalog && selectedLabel is not null && !alreadyAssigned
+                                   && _editingSection is null;
+        LabelCatalogEmptyText.Visibility = hasCatalog ? Visibility.Collapsed : Visibility.Visible;
+    }
+
     private void EditSectionButton_Click(object sender, RoutedEventArgs e)
     {
         if (_task is null || sender is not Button { Tag: string section })
@@ -635,9 +701,6 @@ public partial class SelectedTaskDetailsPanel : UserControl
         _editingSection = section;
         switch (section)
         {
-            case "labels":
-                LabelsBox.Text = string.Join(", ", _task.Labels);
-                break;
             case "phases":
                 _phaseDrafts = new ObservableCollection<DeadlinePhaseEditRow>(
                     _task.DeadlinePhases.OrderBy(phase => phase.StartDate).Select(phase => new DeadlinePhaseEditRow(phase)));
@@ -660,11 +723,6 @@ public partial class SelectedTaskDetailsPanel : UserControl
         var updated = _task.Copy();
         switch (section)
         {
-            case "labels":
-                updated.Labels = new ObservableCollection<string>(LabelsBox.Text
-                    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                    .Distinct(StringComparer.CurrentCultureIgnoreCase));
-                break;
             case "phases":
                 PhaseEditorList.UpdateLayout();
                 foreach (var dateInput in FindVisualChildren<DateEntryControl>(PhaseEditorList))
@@ -778,15 +836,11 @@ public partial class SelectedTaskDetailsPanel : UserControl
     private void ApplyEditingState()
     {
         var isEditingSection = _editingSection is not null;
-        var labels = _editingSection == "labels";
         var phases = _editingSection == "phases";
         var references = _editingSection == "references";
 
-        TaskLabels.Visibility = labels ? Visibility.Collapsed : Visibility.Visible;
-        NoLabelsText.Visibility = labels || _task?.LabelBadges.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
-        LabelsBox.Visibility = labels ? Visibility.Visible : Visibility.Collapsed;
-        LabelsActions.Visibility = labels ? Visibility.Visible : Visibility.Collapsed;
-        LabelsEditButton.Visibility = isEditingSection ? Visibility.Collapsed : Visibility.Visible;
+        LabelAssignmentPanel.IsEnabled = !isEditingSection;
+        UpdateLabelAssignmentControls();
         DeadlinePhases.Visibility = phases ? Visibility.Collapsed : Visibility.Visible;
         NoPhasesText.Visibility = phases || _task?.DeadlinePhases.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
         PhaseEditorList.Visibility = phases ? Visibility.Visible : Visibility.Collapsed;

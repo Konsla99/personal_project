@@ -172,4 +172,10 @@ Dates: {5} - {6}{7}
 <data name="L_업무_데이터가_비어_있습니다" xml:space="preserve"><value>Task data is empty.</value></data>
 <data name="L_데이터_저장_폴더를_확인할_수_없습니다" xml:space="preserve"><value>Could not find the data folder.</value></data>
 <data name="L_설정_저장_폴더를_확인할_수_없습니다" xml:space="preserve"><value>Could not find the settings folder.</value></data><data name="L_연결_해제" xml:space="preserve"><value>Unlink</value></data>
-<data name="L_파일_또는_폴더를_여기에_놓아_경로로_연결합니다" xml:space="preserve"><value>Drop files or folders here to link their paths.</value></data></root>
+<data name="L_파일_또는_폴더를_여기에_놓아_경로로_연결합니다" xml:space="preserve"><value>Drop files or folders here to link their paths.</value></data><data name="L_라벨_목록이_비어_있습니다_관리에서_추가하세요" xml:space="preserve"><value>No labels are registered. Add labels in Manage.</value></data>
+<data name="L_추가할_라벨_선택" xml:space="preserve"><value>Select a label to add.</value></data>
+<data name="L_라벨_연결_해제" xml:space="preserve"><value>Remove this label from the task.</value></data><data name="L_보드_카드_드롭_안내" xml:space="preserve"><value>Drop a card onto another card to make it a subtask, or onto empty column space to change its status.</value></data>
+<data name="L_보드_카드_드롭_하위_업무_안내" xml:space="preserve"><value>Drop a card here to make it a subtask.</value></data><data name="Markdown_Bold" xml:space="preserve"><value>Bold</value></data>
+<data name="Markdown_Highlight" xml:space="preserve"><value>Highlight</value></data>
+<data name="Markdown_Checklist" xml:space="preserve"><value>Checklist</value></data>
+</root>

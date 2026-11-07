@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
 using Markdig;
+using Markdig.Extensions.EmphasisExtras;
 using Markdig.Extensions.TaskLists;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
@@ -17,6 +18,8 @@ public static class MarkdownFlowDocumentRenderer
 {
     private static readonly MarkdownPipeline Pipeline = new MarkdownPipelineBuilder()
         .UseTaskLists()
+        .UseEmphasisExtras(EmphasisExtraOptions.Marked)
+        .UseSoftlineBreakAsHardlineBreak()
         .DisableHtml()
         .UsePreciseSourceLocation()
         .Build();
@@ -254,12 +257,19 @@ public static class MarkdownFlowDocumentRenderer
                 break;
 
             case EmphasisInline emphasis:
+                var isMarkedText = emphasis.DelimiterChar == '=';
                 var span = new Span
                 {
-                    FontWeight = emphasis.DelimiterCount >= 2 ? FontWeights.Bold : FontWeights.Normal,
-                    FontStyle = emphasis.DelimiterCount == 1 || emphasis.DelimiterCount >= 3
+                    FontWeight = !isMarkedText && emphasis.DelimiterCount >= 2
+                        ? FontWeights.Bold
+                        : FontWeights.Normal,
+                    FontStyle = !isMarkedText
+                        && (emphasis.DelimiterCount == 1 || emphasis.DelimiterCount >= 3)
                         ? FontStyles.Italic
-                        : FontStyles.Normal
+                        : FontStyles.Normal,
+                    Background = isMarkedText
+                        ? new SolidColorBrush(Color.FromRgb(255, 239, 143))
+                        : null
                 };
                 AppendInlines(span.Inlines, emphasis, markdown, taskListToggled);
                 target.Add(span);

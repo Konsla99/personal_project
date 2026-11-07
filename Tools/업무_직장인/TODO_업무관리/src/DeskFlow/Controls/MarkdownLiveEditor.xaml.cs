@@ -24,7 +24,10 @@ public partial class MarkdownLiveEditor : UserControl
     private BlockUIContainer? _activeEditorContainer;
     private bool _isEditing;
     private bool _isSaving;
+    private bool _isRendering;
+    private bool _suppressTextChanged;
     private long _revision;
+    private long _caretRestoreRevision;
 
     public MarkdownLiveEditor()
     {
@@ -90,58 +93,111 @@ public partial class MarkdownLiveEditor : UserControl
 
     private void RenderMarkdown(int? caretIndex = null, int selectionLength = 0)
     {
-        if (_activeEditorContainer is not null)
-            RemoveBlock(_activeEditorContainer);
-
+        _isRendering = true;
         try
         {
-            _renderResult = MarkdownFlowDocumentRenderer.RenderWithSourceMap(_markdown, TaskListToggled);
-        }
-        catch (Exception exception) when (exception is not OutOfMemoryException
-                                          and not StackOverflowException
-                                          and not AccessViolationException)
-        {
-            Debug.WriteLine(exception);
-            RenderPlainMarkdownFallback(caretIndex, selectionLength);
-            return;
-        }
+            if (_activeEditorContainer is not null)
+                RemoveBlock(_activeEditorContainer);
 
-        var blocks = _renderResult.Blocks.ToList();
-        if (string.IsNullOrWhiteSpace(_markdown))
-        {
-            _renderResult.Document.Blocks.Clear();
-            var placeholder = new Paragraph(new Run(_emptyMessage))
+            try
             {
-                Foreground = new SolidColorBrush(Color.FromRgb(138, 151, 169)),
-                Margin = new Thickness(0, 0, 0, 7)
-            };
-            _renderResult.Document.Blocks.Add(placeholder);
-            blocks.Add(new MarkdownRenderedBlock(
-                placeholder,
-                new MarkdownSourceRange(0, _markdown.Length)));
-        }
+                _renderResult = _isEditing
+                    && _activeRange is MarkdownSourceRange activeRange
+                    && IsValidRange(activeRange, _markdown.Length)
+                    && _activeEditor is not null
+                    && _activeEditorContainer is not null
+                        ? RenderEditingMarkdown(activeRange, _activeEditorContainer)
+                        : MarkdownFlowDocumentRenderer.RenderWithSourceMap(_markdown, TaskListToggled);
+            }
+            catch (Exception exception) when (exception is not OutOfMemoryException
+                                              and not StackOverflowException
+                                              and not AccessViolationException)
+            {
+                Debug.WriteLine(exception);
+                RenderPlainMarkdownFallback(caretIndex, selectionLength);
+                return;
+            }
 
-        AttachMarkdownLinkHandlers(_renderResult.Document.Blocks);
-        if (_isEditing
-            && _activeRange is MarkdownSourceRange activeRange
-            && _activeEditor is not null
-            && _activeEditorContainer is not null)
+            var blocks = _renderResult.Blocks.ToList();
+            if (!_isEditing && string.IsNullOrWhiteSpace(_markdown))
+            {
+                _renderResult.Document.Blocks.Clear();
+                var placeholder = new Paragraph(new Run(_emptyMessage))
+                {
+                    Foreground = new SolidColorBrush(Color.FromRgb(138, 151, 169)),
+                    Margin = new Thickness(0, 0, 0, 7)
+                };
+                _renderResult.Document.Blocks.Add(placeholder);
+                blocks.Add(new MarkdownRenderedBlock(
+                    placeholder,
+                    new MarkdownSourceRange(0, _markdown.Length)));
+                _renderResult = new MarkdownRenderResult(_renderResult.Document, blocks);
+            }
+
+            AttachMarkdownLinkHandlers(_renderResult.Document.Blocks);
+            _renderedBlocks = blocks;
+            RenderedDocument.Document = _renderResult.Document;
+
+            if (!_isEditing)
+            {
+                _activeEditor = null;
+                _activeEditorContainer = null;
+            }
+        }
+        finally
         {
-            InsertEditor(_renderResult.Document, blocks, activeRange, _activeEditorContainer);
+            _isRendering = false;
         }
 
-        _renderedBlocks = blocks;
-        RenderedDocument.Document = _renderResult.Document;
-
-        if (!_isEditing)
-        {
-            _activeEditor = null;
-            _activeEditorContainer = null;
-            return;
-        }
-
-        if (caretIndex is int caret && _activeEditor is not null)
+        if (caretIndex is int caret && _isEditing && _activeEditor is not null)
             RestoreCaret(_activeEditor, caret, selectionLength);
+    }
+
+    private MarkdownRenderResult RenderEditingMarkdown(
+        MarkdownSourceRange editRange,
+        BlockUIContainer editorContainer)
+    {
+        var document = new FlowDocument
+        {
+            FontFamily = new FontFamily("Segoe UI"),
+            FontSize = 12,
+            PagePadding = new Thickness(0),
+            ColumnWidth = double.MaxValue
+        };
+        var blocks = new List<MarkdownRenderedBlock>();
+        AppendRenderedSegment(document.Blocks, blocks, _markdown[..editRange.Start], 0);
+        document.Blocks.Add(editorContainer);
+
+        var suffixStart = editRange.Start + editRange.Length;
+        AppendRenderedSegment(document.Blocks, blocks, _markdown[suffixStart..], suffixStart);
+        return new MarkdownRenderResult(document, blocks);
+    }
+
+    private void AppendRenderedSegment(
+        BlockCollection target,
+        ICollection<MarkdownRenderedBlock> renderedBlocks,
+        string source,
+        int sourceOffset)
+    {
+        if (source.Length == 0)
+            return;
+
+        var segment = MarkdownFlowDocumentRenderer.RenderWithSourceMap(
+            source,
+            marker => TaskListToggled(marker with { Start = marker.Start + sourceOffset }));
+        var documentBlocks = segment.Document.Blocks.ToList();
+        segment.Document.Blocks.Clear();
+        foreach (var block in documentBlocks)
+            target.Add(block);
+
+        foreach (var block in segment.Blocks)
+        {
+            renderedBlocks.Add(new MarkdownRenderedBlock(
+                block.Element,
+                new MarkdownSourceRange(
+                    block.SourceRange.Start + sourceOffset,
+                    block.SourceRange.Length)));
+        }
     }
 
     private void RenderedDocument_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -220,6 +276,199 @@ public partial class MarkdownLiveEditor : UserControl
         }
     }
 
+    private void Editor_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter
+            || Keyboard.Modifiers != ModifierKeys.None
+            || sender is not TextBox editor
+            || !ReferenceEquals(editor, _activeEditor))
+            return;
+
+        SplitActiveEditorAtSelection(editor);
+        e.Handled = true;
+    }
+
+    private void BoldButton_Click(object sender, RoutedEventArgs e) =>
+        ApplyInlineFormatting("**", "**");
+
+    private void HighlightButton_Click(object sender, RoutedEventArgs e) =>
+        ApplyInlineFormatting("==", "==");
+
+    private void ChecklistButton_Click(object sender, RoutedEventArgs e) =>
+        InsertChecklistForSelection();
+
+    private void ApplyInlineFormatting(string prefix, string suffix)
+    {
+        if (_activeEditor is not TextBox editor)
+            return;
+
+        var text = editor.Text;
+        var selectionStart = editor.SelectionStart;
+        var selectionLength = editor.SelectionLength;
+        var selectionEnd = selectionStart + selectionLength;
+        string updatedText;
+        int restoredSelectionStart;
+        int restoredSelectionLength;
+
+        if (selectionLength == 0)
+        {
+            updatedText = text.Insert(selectionStart, prefix + suffix);
+            restoredSelectionStart = selectionStart + prefix.Length;
+            restoredSelectionLength = 0;
+        }
+        else
+        {
+            updatedText = text.Insert(selectionEnd, suffix).Insert(selectionStart, prefix);
+            restoredSelectionStart = selectionStart + prefix.Length;
+            restoredSelectionLength = selectionLength;
+        }
+
+        ApplyEditorText(editor, updatedText, restoredSelectionStart, restoredSelectionLength);
+    }
+
+    private void InsertChecklistForSelection()
+    {
+        if (_activeEditor is not TextBox editor)
+            return;
+
+        var text = editor.Text;
+        var selectionStart = editor.SelectionStart;
+        var selectionEnd = selectionStart + editor.SelectionLength;
+        var firstLineStart = FindLineStart(text, selectionStart);
+        var lastSelectedPosition = editor.SelectionLength == 0
+            ? selectionStart
+            : Math.Max(selectionStart, selectionEnd - 1);
+        var lastLineStart = FindLineStart(text, lastSelectedPosition);
+        var edits = new List<(int Start, int Length, string Replacement)>();
+
+        for (var lineStart = firstLineStart; lineStart <= lastLineStart;)
+        {
+            var lineEnd = FindLineEnd(text, lineStart);
+            var indentationLength = 0;
+            while (lineStart + indentationLength < lineEnd
+                   && text[lineStart + indentationLength] is ' ' or '\t')
+                indentationLength++;
+
+            var contentStart = lineStart + indentationLength;
+            var contentLength = lineEnd - contentStart;
+            var lineContent = text.AsSpan(contentStart, contentLength);
+            if (!IsTaskListLine(lineContent))
+            {
+                var hasUnorderedPrefix = lineContent.Length >= 2
+                    && lineContent[0] is '-' or '*' or '+'
+                    && char.IsWhiteSpace(lineContent[1]);
+                edits.Add(hasUnorderedPrefix
+                    ? (contentStart, 2, "- [ ] ")
+                    : (contentStart, 0, "- [ ] "));
+            }
+
+            if (lineStart == lastLineStart)
+                break;
+
+            lineStart = lineEnd + GetLineBreakLength(text, lineEnd);
+        }
+
+        if (edits.Count == 0)
+            return;
+
+        var updatedText = text;
+        foreach (var edit in edits.OrderByDescending(edit => edit.Start))
+            updatedText = updatedText.Remove(edit.Start, edit.Length).Insert(edit.Start, edit.Replacement);
+
+        int MapOffset(int offset)
+        {
+            var delta = 0;
+            foreach (var edit in edits.OrderBy(edit => edit.Start))
+            {
+                if (offset < edit.Start)
+                    break;
+
+                var replacedEnd = edit.Start + edit.Length;
+                if (offset <= replacedEnd)
+                    return edit.Start + delta + edit.Replacement.Length;
+
+                delta += edit.Replacement.Length - edit.Length;
+            }
+
+            return offset + delta;
+        }
+
+        var mappedSelectionStart = MapOffset(selectionStart);
+        var mappedSelectionEnd = MapOffset(selectionEnd);
+        ApplyEditorText(
+            editor,
+            updatedText,
+            mappedSelectionStart,
+            mappedSelectionEnd - mappedSelectionStart);
+    }
+
+    private void SplitActiveEditorAtSelection(TextBox editor)
+    {
+        if (_activeRange is not MarkdownSourceRange range
+            || !IsValidRange(range, _markdown.Length))
+            return;
+
+        var editorText = editor.Text;
+        var sourceText = NormalizeEditorNewLines(editorText);
+        var selectionStart = GetNormalizedEditorOffset(editorText, editor.SelectionStart);
+        var selectionEnd = GetNormalizedEditorOffset(
+            editorText,
+            editor.SelectionStart + editor.SelectionLength);
+        var newLine = GetPreferredMarkdownNewLine();
+        var updatedSource = sourceText
+            .Remove(selectionStart, selectionEnd - selectionStart)
+            .Insert(selectionStart, newLine);
+        var suffixStart = selectionStart + newLine.Length;
+        var suffix = updatedSource[suffixStart..];
+
+        _markdown = _markdown.Remove(range.Start, range.Length).Insert(range.Start, updatedSource);
+        _activeRange = new MarkdownSourceRange(range.Start + suffixStart, suffix.Length);
+        _revision++;
+
+        _suppressTextChanged = true;
+        try
+        {
+            editor.Text = suffix;
+        }
+        finally
+        {
+            _suppressTextChanged = false;
+        }
+
+        RenderMarkdown(0, 0);
+    }
+
+    private void ApplyEditorText(TextBox editor, string text, int selectionStart, int selectionLength)
+    {
+        _suppressTextChanged = true;
+        try
+        {
+            editor.Text = text;
+        }
+        finally
+        {
+            _suppressTextChanged = false;
+        }
+
+        if (UpdateMarkdownFromEditor(editor))
+            RenderMarkdown(selectionStart, selectionLength);
+    }
+
+    private bool UpdateMarkdownFromEditor(TextBox editor)
+    {
+        if (!_isEditing
+            || !ReferenceEquals(editor, _activeEditor)
+            || _activeRange is not MarkdownSourceRange range
+            || !IsValidRange(range, _markdown.Length))
+            return false;
+
+        var editorText = NormalizeEditorNewLines(editor.Text);
+        _markdown = _markdown.Remove(range.Start, range.Length).Insert(range.Start, editorText);
+        _activeRange = new MarkdownSourceRange(range.Start, editorText.Length);
+        _revision++;
+        return true;
+    }
+
     private void BeginEditing(MarkdownSourceRange range)
     {
         if (!IsValidRange(range, _markdown.Length))
@@ -261,27 +510,29 @@ public partial class MarkdownLiveEditor : UserControl
         editor.TextChanged += Editor_TextChanged;
         editor.LostFocus += Editor_LostFocus;
         editor.PreviewKeyDown += Root_PreviewKeyDown;
+        editor.PreviewKeyDown += Editor_PreviewKeyDown;
         return editor;
     }
 
     private void Editor_TextChanged(object sender, TextChangedEventArgs e)
     {
-        if (!_isEditing
+        if (_suppressTextChanged
+            || !_isEditing
             || sender is not TextBox editor
             || !ReferenceEquals(editor, _activeEditor)
             || _activeRange is not MarkdownSourceRange range
             || !IsValidRange(range, _markdown.Length))
             return;
 
-        var editorText = NormalizeEditorNewLines(editor.Text);
-        _markdown = _markdown.Remove(range.Start, range.Length).Insert(range.Start, editorText);
-        _activeRange = new MarkdownSourceRange(range.Start, editorText.Length);
-        _revision++;
+        var selectionStart = editor.SelectionStart;
+        var selectionLength = editor.SelectionLength;
+        if (UpdateMarkdownFromEditor(editor))
+            RenderMarkdown(selectionStart, selectionLength);
     }
 
     private void Editor_LostFocus(object sender, RoutedEventArgs e)
     {
-        if (ReferenceEquals(sender, _activeEditor))
+        if (!_isRendering && ReferenceEquals(sender, _activeEditor))
             CommitPendingEdit();
     }
 
@@ -352,6 +603,10 @@ public partial class MarkdownLiveEditor : UserControl
             return;
 
         _isEditing = isEditing;
+        MarkdownToolbar.Visibility = isEditing && _activeEditor is not null
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+        _caretRestoreRevision++;
         EditingStateChanged?.Invoke(this, EventArgs.Empty);
     }
 
@@ -501,9 +756,12 @@ public partial class MarkdownLiveEditor : UserControl
 
     private void RestoreCaret(TextBox editor, int caretIndex, int selectionLength)
     {
+        var restoreRevision = ++_caretRestoreRevision;
         Dispatcher.BeginInvoke(new Action(() =>
         {
-            if (!ReferenceEquals(editor, _activeEditor) || !_isEditing)
+            if (restoreRevision != _caretRestoreRevision
+                || !ReferenceEquals(editor, _activeEditor)
+                || !_isEditing)
                 return;
 
             editor.Focus();
@@ -515,10 +773,18 @@ public partial class MarkdownLiveEditor : UserControl
 
     private string NormalizeEditorNewLines(string text)
     {
+        var newLine = GetPreferredMarkdownNewLine();
+        return text.Replace("\r\n", "\n", StringComparison.Ordinal)
+            .Replace('\r', '\n')
+            .Replace("\n", newLine, StringComparison.Ordinal);
+    }
+
+    private string GetPreferredMarkdownNewLine()
+    {
         var originalBlock = _activeRange is MarkdownSourceRange range && IsValidRange(range, _markdown.Length)
             ? _markdown.Substring(range.Start, range.Length)
             : _markdown;
-        var newLine = originalBlock.Contains("\r\n", StringComparison.Ordinal)
+        return originalBlock.Contains("\r\n", StringComparison.Ordinal)
             ? "\r\n"
             : originalBlock.Contains('\n') ? "\n"
             : originalBlock.Contains('\r') ? "\r"
@@ -526,9 +792,58 @@ public partial class MarkdownLiveEditor : UserControl
             : _markdown.Contains('\n') ? "\n"
             : _markdown.Contains('\r') ? "\r"
             : Environment.NewLine;
-        return text.Replace("\r\n", "\n", StringComparison.Ordinal)
-            .Replace('\r', '\n')
-            .Replace("\n", newLine, StringComparison.Ordinal);
+    }
+
+    private int GetNormalizedEditorOffset(string text, int editorOffset)
+    {
+        var safeOffset = Math.Clamp(editorOffset, 0, text.Length);
+        return NormalizeEditorNewLines(text[..safeOffset]).Length;
+    }
+
+    private static int FindLineStart(string text, int offset)
+    {
+        var lineStart = Math.Clamp(offset, 0, text.Length);
+        while (lineStart > 0 && text[lineStart - 1] is not ('\r' or '\n'))
+            lineStart--;
+        return lineStart;
+    }
+
+    private static int FindLineEnd(string text, int offset)
+    {
+        var lineEnd = Math.Clamp(offset, 0, text.Length);
+        while (lineEnd < text.Length && text[lineEnd] is not ('\r' or '\n'))
+            lineEnd++;
+        return lineEnd;
+    }
+
+    private static int GetLineBreakLength(string text, int offset)
+    {
+        if (offset >= text.Length || text[offset] is not ('\r' or '\n'))
+            return 0;
+
+        return text[offset] == '\r'
+            && offset + 1 < text.Length
+            && text[offset + 1] == '\n'
+                ? 2
+                : 1;
+    }
+
+    private static bool IsTaskListLine(ReadOnlySpan<char> line)
+    {
+        if (line.Length < 4
+            || line[0] is not ('-' or '*' or '+')
+            || !char.IsWhiteSpace(line[1]))
+            return false;
+
+        var markerStart = 1;
+        while (markerStart < line.Length && char.IsWhiteSpace(line[markerStart]))
+            markerStart++;
+
+        return markerStart + 2 < line.Length
+            && line[markerStart] == '['
+            && line[markerStart + 2] == ']'
+            && line[markerStart + 1] is (' ' or 'x' or 'X')
+            && (markerStart + 3 == line.Length || char.IsWhiteSpace(line[markerStart + 3]));
     }
 
     private void RenderPlainMarkdownFallback(int? caretIndex, int selectionLength)

@@ -163,6 +163,7 @@ public partial class MainWindow : Window
         if (view is BoardView boardView)
         {
             boardView.StatusChangeRequested += (item, statusId) => BoardStatusChangeRequested(view, item, statusId);
+            boardView.ParentChangeRequested += (item, parent) => BoardParentChangeRequested(view, item, parent);
             boardView.AddWorkItemRequested += statusId => BoardAddWorkItemRequested(view, statusId);
         }
         var entry = new ViewEntry(view, definition, isDefault);
@@ -223,6 +224,57 @@ public partial class MainWindow : Window
             return;
 
         Dispatcher.BeginInvoke(() => AddWorkItem(initialStatusId));
+    }
+
+    private void BoardParentChangeRequested(ITaskView source, WorkItem item, WorkItem parent)
+    {
+        if (IsManagementActive() || !ReferenceEquals(_activeEntry?.View, source))
+            return;
+
+        Dispatcher.BeginInvoke(() => MoveWorkItemUnderParent(source, item, parent));
+    }
+
+    private void MoveWorkItemUnderParent(ITaskView source, WorkItem item, WorkItem parent)
+    {
+        if (IsManagementActive() || !ReferenceEquals(_activeEntry?.View, source))
+            return;
+
+        var candidate = _workspace.Copy();
+        if (!WorkItemHierarchyService.CanReparent(candidate.WorkItems, item.Id, parent.Id))
+            return;
+
+        var movedItem = candidate.WorkItems.FirstOrDefault(existing => existing.Id == item.Id);
+        if (movedItem is null)
+            return;
+
+        movedItem.ParentId = parent.Id;
+        movedItem.ModifiedAt = DateTime.Now;
+        candidate.BindStatusDefinitions();
+        try
+        {
+            _store.Save(candidate);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this,
+                LocalizationService.Format("Settings_SaveFailed",
+                    LocalizationService.GetErrorText(ex.Message)),
+                LocalizationService.GetText("저장 오류"), MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+
+        _workspace.WorkItems = candidate.WorkItems;
+        _workspace.BindStatusDefinitions();
+        if (source is BoardView boardView)
+            boardView.ExpandItem(parent.Id);
+        RefreshFilterOptions();
+        RefreshViews();
+        if (source is BoardView refreshedBoard)
+        {
+            refreshedBoard.SetSelectedItem(item.Id);
+            UpdateSelectionButtons();
+            RefreshContextPanel();
+        }
     }
 
     private void MoveWorkItemToStatus(WorkItem item, string targetStatusId)
@@ -697,13 +749,13 @@ public partial class MainWindow : Window
         if (IsManagementActive())
         {
             ContextPanel.SetContext(LocalizationService.GetText("관리"), Array.Empty<WorkItem>(), null);
-            TaskDetailsPanel.SetTask(null, _workspace.WorkItems, _workspace.Statuses, _workspace.WorkTypes);
+            TaskDetailsPanel.SetTask(null, _workspace.WorkItems, _workspace.Statuses, _workspace.WorkTypes, _workspace.Labels);
             return;
         }
 
         if (_activeEntry is null)
         {
-            TaskDetailsPanel.SetTask(null, _workspace.WorkItems, _workspace.Statuses, _workspace.WorkTypes);
+            TaskDetailsPanel.SetTask(null, _workspace.WorkItems, _workspace.Statuses, _workspace.WorkTypes, _workspace.Labels);
             return;
         }
 
@@ -712,7 +764,7 @@ public partial class MainWindow : Window
             selectedDate);
         var selectedItem = _activeEntry.View.SelectedItem;
         var previousTaskId = TaskDetailsPanel.SelectedTaskId;
-        if (!TaskDetailsPanel.SetTask(selectedItem, _workspace.WorkItems, _workspace.Statuses, _workspace.WorkTypes)
+        if (!TaskDetailsPanel.SetTask(selectedItem, _workspace.WorkItems, _workspace.Statuses, _workspace.WorkTypes, _workspace.Labels)
             && previousTaskId is Guid previousId
             && selectedItem?.Id != previousId)
         {

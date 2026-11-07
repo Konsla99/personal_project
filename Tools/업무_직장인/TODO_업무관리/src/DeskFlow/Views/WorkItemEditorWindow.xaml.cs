@@ -15,6 +15,7 @@ public partial class WorkItemEditorWindow : Window
     private readonly WorkspaceData _draftWorkspace;
     private readonly ObservableCollection<DeadlinePhase> _phases;
     private readonly ObservableCollection<TaskReference> _references;
+    private readonly ObservableCollection<TaskLabel> _selectedLabels = [];
     private readonly IReadOnlyList<TaskStatusDefinition> _statuses;
     private readonly Dictionary<Guid, WorkItem> _subtaskChanges = [];
     private readonly Guid? _fixedParentId;
@@ -52,7 +53,19 @@ public partial class WorkItemEditorWindow : Window
         TypeBox.SelectedValue = Result.Type;
         if (TypeBox.SelectedItem is null)
             TypeBox.Text = Result.Type;
-        LabelsBox.Text = string.Join(", ", Result.Labels);
+        SelectedLabelsList.ItemsSource = _selectedLabels;
+        LabelPicker.ItemsSource = _draftWorkspace.Labels
+            .OrderBy(label => label.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+        foreach (var name in Result.Labels
+                     .Where(name => !string.IsNullOrWhiteSpace(name))
+                     .Distinct(StringComparer.CurrentCultureIgnoreCase))
+        {
+            _selectedLabels.Add(_draftWorkspace.Labels.FirstOrDefault(label =>
+                label.Name.Equals(name, StringComparison.CurrentCultureIgnoreCase))
+                ?? new TaskLabel { Name = name });
+        }
+        UpdateLabelAssignmentControls();
         StartDateInput.SelectedDate = Result.StartDate;
         DueDateInput.SelectedDate = Result.DueDate;
         StatusCombo.ItemsSource = _statuses;
@@ -96,7 +109,9 @@ public partial class WorkItemEditorWindow : Window
             : selectedType is not null && typeText == selectedType.DisplayName
                 ? selectedType.Value
                 : typeText;
-        Result.Labels = new ObservableCollection<string>(LabelsBox.Text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        Result.Labels = new ObservableCollection<string>(_selectedLabels
+            .Select(label => label.Name.Trim())
+            .Where(name => name.Length > 0)
             .Distinct(StringComparer.CurrentCultureIgnoreCase));
         Result.StartDate = startDate?.Date;
         Result.DueDate = dueDate?.Date;
@@ -120,6 +135,44 @@ public partial class WorkItemEditorWindow : Window
         Result.ModifiedAt = DateTime.Now;
         UpsertDraftWorkItem(Result);
         DialogResult = true;
+    }
+
+    private void LabelPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        => UpdateLabelAssignmentControls();
+
+    private void AddLabelButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (LabelPicker.SelectedItem is not TaskLabel selectedLabel
+            || _selectedLabels.Any(label => label.Name.Equals(selectedLabel.Name, StringComparison.CurrentCultureIgnoreCase)))
+            return;
+
+        _selectedLabels.Add(selectedLabel);
+        LabelPicker.SelectedItem = null;
+        UpdateLabelAssignmentControls();
+    }
+
+    private void RemoveSelectedLabelButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: TaskLabel label })
+            return;
+
+        var selected = _selectedLabels.FirstOrDefault(item =>
+            item.Name.Equals(label.Name, StringComparison.CurrentCultureIgnoreCase));
+        if (selected is not null)
+            _selectedLabels.Remove(selected);
+        UpdateLabelAssignmentControls();
+    }
+
+    private void UpdateLabelAssignmentControls()
+    {
+        var hasCatalog = _draftWorkspace.Labels.Count > 0;
+        var selectedLabel = LabelPicker.SelectedItem as TaskLabel;
+        var alreadySelected = selectedLabel is not null && _selectedLabels.Any(label =>
+            label.Name.Equals(selectedLabel.Name, StringComparison.CurrentCultureIgnoreCase));
+
+        LabelPicker.IsEnabled = hasCatalog;
+        AddLabelButton.IsEnabled = hasCatalog && selectedLabel is not null && !alreadySelected;
+        LabelCatalogEmptyText.Visibility = hasCatalog ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void PopulateParents(IEnumerable<WorkItem> items, Guid? currentId, Guid? selectedParentId)

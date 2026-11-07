@@ -68,9 +68,42 @@
                                     <controls:DateEntryControl x:Name="DueDateInput" />
                                 </StackPanel>
                             </Grid>
-                            <TextBlock Text="{loc:Translate L_라벨_쉼표로_구분}" FontWeight="SemiBold" Foreground="#26364D" Margin="0,14,0,0" />
-                            <TextBox x:Name="LabelsBox" Height="40" Margin="0,6,0,0"
-                                     ToolTip="{loc:Translate L_예_긴급_검토_필요}" />
+                            <TextBlock Text="{loc:Translate L_라벨}" FontWeight="SemiBold" Foreground="#26364D" Margin="0,14,0,0" />
+                            <ItemsControl x:Name="SelectedLabelsList" Margin="0,6,0,0">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding ColorBrush}" CornerRadius="7" Padding="8,4" Margin="0,0,6,6">
+                                            <DockPanel LastChildFill="True">
+                                                <Button DockPanel.Dock="Right" Content="×" Tag="{Binding}"
+                                                        Click="RemoveSelectedLabelButton_Click"
+                                                        ToolTip="{loc:Translate L_라벨_연결_해제}"
+                                                        Foreground="White" Background="Transparent" BorderThickness="0"
+                                                        Padding="4,0" Margin="6,0,0,0" FontWeight="Bold" />
+                                                <TextBlock Text="{Binding Name}" Foreground="White" VerticalAlignment="Center" />
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Grid Margin="0,2,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="8" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="LabelPicker" Grid.Column="0" Height="36"
+                                          DisplayMemberPath="Name"
+                                          ToolTip="{loc:Translate L_추가할_라벨_선택}"
+                                          SelectionChanged="LabelPicker_SelectionChanged" />
+                                <Button x:Name="AddLabelButton" Grid.Column="2" Content="{loc:Translate L_라벨_추가}"
+                                        Click="AddLabelButton_Click" Style="{StaticResource ActionButtonStyle}"
+                                        Padding="10,5" />
+                            </Grid>
+                            <TextBlock x:Name="LabelCatalogEmptyText"
+                                       Text="{loc:Translate L_라벨_목록이_비어_있습니다_관리에서_추가하세요}"
+                                       Foreground="#8A97A9" FontSize="11" Margin="0,5,0,0"
+                                       Visibility="Collapsed" />
                             <TextBlock Text="{loc:Translate L_상위_업무}" FontWeight="SemiBold" Foreground="#26364D" Margin="0,14,0,0" />
                             <ComboBox x:Name="ParentCombo" Height="40" Margin="0,6,0,0" />
                         </StackPanel>

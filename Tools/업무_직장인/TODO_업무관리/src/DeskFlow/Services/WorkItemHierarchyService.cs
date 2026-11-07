@@ -4,6 +4,46 @@ namespace DeskFlow.Services;
 
 public static class WorkItemHierarchyService
 {
+    public static bool CanReparent(IReadOnlyCollection<WorkItem> items, Guid itemId, Guid parentId)
+    {
+        ArgumentNullException.ThrowIfNull(items);
+
+        var item = items.FirstOrDefault(candidate => candidate.Id == itemId);
+        if (item is null || itemId == parentId || item.ParentId == parentId
+            || items.All(candidate => candidate.Id != parentId))
+            return false;
+
+        var childrenByParent = new Dictionary<Guid, List<Guid>>();
+        foreach (var candidate in items)
+        {
+            if (candidate.ParentId is not Guid existingParentId)
+                continue;
+
+            if (!childrenByParent.TryGetValue(existingParentId, out var children))
+                childrenByParent[existingParentId] = children = [];
+            children.Add(candidate.Id);
+        }
+
+        var visited = new HashSet<Guid> { itemId };
+        var pending = new Stack<Guid>();
+        pending.Push(itemId);
+        while (pending.TryPop(out var currentId))
+        {
+            if (!childrenByParent.TryGetValue(currentId, out var children))
+                continue;
+
+            foreach (var childId in children)
+            {
+                if (childId == parentId)
+                    return false;
+                if (visited.Add(childId))
+                    pending.Push(childId);
+            }
+        }
+
+        return true;
+    }
+
     public static IReadOnlyList<WorkItem> GetDepthEligibleItems(
         IReadOnlyCollection<WorkItem> allItems,
         IReadOnlyCollection<WorkItem> filteredItems,

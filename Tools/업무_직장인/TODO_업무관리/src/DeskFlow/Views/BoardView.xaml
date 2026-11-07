@@ -17,7 +17,7 @@
                 </ToggleButton>
                 <Border x:Name="TaskCard" Grid.Column="1" Background="White" BorderBrush="#D0D9E7" BorderThickness="1"
                         CornerRadius="9" Padding="11" Margin="0,4,0,7" HorizontalAlignment="Left"
-                        MaxWidth="210" ToolTip="{loc:Translate L_선택_업무_수정_버튼으로_편집_드래그하여_단계_이동}">
+                        MaxWidth="210" ToolTip="{loc:Translate L_보드_카드_드롭_하위_업무_안내}">
                     <StackPanel>
                         <TextBlock x:Name="CardTitle" Text="{Binding Node.Item.Title}" FontWeight="SemiBold"
                                    TextWrapping="Wrap" Foreground="#26364D" />
@@ -73,7 +73,14 @@
             </DataTemplate.Triggers>
         </DataTemplate>
     </UserControl.Resources>
-    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="{loc:Translate L_보드_카드_드롭_안내}"
+                   Foreground="#718096" FontSize="11" Margin="8,2,8,8" />
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
         <ItemsControl x:Name="StatusColumns" HorizontalAlignment="Left" Margin="0,0,0,8">
             <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
@@ -125,5 +132,6 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
-    </ScrollViewer>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

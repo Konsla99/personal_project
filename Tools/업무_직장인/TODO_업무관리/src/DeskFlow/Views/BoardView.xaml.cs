@@ -30,6 +30,8 @@ public partial class BoardView : UserControl, ITaskView
     private Point _dragStartPoint;
     private WorkItem? _dragCandidate;
     private ListBox? _dragSource;
+    private ListBox? _dropFeedbackList;
+    private Border? _dropFeedbackCard;
     private readonly HashSet<Guid> _expandedItemIds = [];
     private IReadOnlyCollection<WorkItem> _allItems = [];
     private IReadOnlyCollection<WorkItem> _filteredItems = [];
@@ -41,6 +43,7 @@ public partial class BoardView : UserControl, ITaskView
     public IReadOnlySet<Guid> ExpandedItemIds => _expandedItemIds;
     public event Action? SelectionChanged;
     public event Action<WorkItem, string>? StatusChangeRequested;
+    public event Action<WorkItem, WorkItem>? ParentChangeRequested;
     public event Action<string>? AddWorkItemRequested;
 
     public BoardView()
@@ -86,6 +89,8 @@ public partial class BoardView : UserControl, ITaskView
         RestoreSelection();
         _updatingSelection = false;
     }
+
+    public void ExpandItem(Guid itemId) => _expandedItemIds.Add(itemId);
 
     private void RefreshBoard()
     {
@@ -212,9 +217,6 @@ public partial class BoardView : UserControl, ITaskView
             return;
         }
 
-        if (card.Node.Item.ParentId is not null)
-            return;
-
         _dragCandidate = card.Node.Item;
         _dragSource = list;
         _dragStartPoint = e.GetPosition(list);
@@ -260,45 +262,116 @@ public partial class BoardView : UserControl, ITaskView
     {
         if (sender is not ListBox list || !e.Data.GetDataPresent(DragDataFormat)
             || e.Data.GetData(DragDataFormat) is not WorkItem item
-            || item.ParentId is not null
-            || list.DataContext is not StatusColumn target
-            || item.Status.Equals(target.Status.Id, StringComparison.OrdinalIgnoreCase))
+            || list.DataContext is not StatusColumn target)
         {
-            if (sender is ListBox invalidList)
-                invalidList.Background = Brushes.Transparent;
+            ClearDropFeedback();
             e.Effects = DragDropEffects.None;
             e.Handled = true;
             return;
         }
 
-        list.Background = new SolidColorBrush(Color.FromArgb(90, 73, 104, 232));
-        e.Effects = DragDropEffects.Move;
+        var targetContainer = GetCardDropTarget(list, e);
+        if (targetContainer?.DataContext is BoardCard targetCard)
+        {
+            if (WorkItemHierarchyService.CanReparent(_allItems, item.Id, targetCard.Node.Item.Id))
+            {
+                SetDropFeedback(list, targetContainer);
+                e.Effects = DragDropEffects.Move;
+            }
+            else
+            {
+                ClearDropFeedback();
+                e.Effects = DragDropEffects.None;
+            }
+        }
+        else if (item.ParentId is null
+                 && !item.Status.Equals(target.Status.Id, StringComparison.OrdinalIgnoreCase))
+        {
+            SetDropFeedback(list, null);
+            e.Effects = DragDropEffects.Move;
+        }
+        else
+        {
+            ClearDropFeedback();
+            e.Effects = DragDropEffects.None;
+        }
+
         e.Handled = true;
     }
 
     private void TaskList_DragLeave(object sender, DragEventArgs e)
-    {
-        if (sender is ListBox list)
-            list.Background = Brushes.Transparent;
-    }
+        => ClearDropFeedback();
 
     private void TaskList_Drop(object sender, DragEventArgs e)
     {
         var moved = false;
         if (sender is ListBox list && list.DataContext is StatusColumn target
             && e.Data.GetDataPresent(DragDataFormat)
-            && e.Data.GetData(DragDataFormat) is WorkItem item
-            && item.ParentId is null
-            && !item.Status.Equals(target.Status.Id, StringComparison.OrdinalIgnoreCase))
+            && e.Data.GetData(DragDataFormat) is WorkItem item)
         {
-            StatusChangeRequested?.Invoke(item, target.Status.Id);
-            moved = true;
+            var targetContainer = GetCardDropTarget(list, e);
+            if (targetContainer?.DataContext is BoardCard targetCard
+                && WorkItemHierarchyService.CanReparent(_allItems, item.Id, targetCard.Node.Item.Id))
+            {
+                ParentChangeRequested?.Invoke(item, targetCard.Node.Item);
+                moved = true;
+            }
+            else if (targetContainer is null && item.ParentId is null
+                     && !item.Status.Equals(target.Status.Id, StringComparison.OrdinalIgnoreCase))
+            {
+                StatusChangeRequested?.Invoke(item, target.Status.Id);
+                moved = true;
+            }
         }
 
-        if (sender is ListBox dropList)
-            dropList.Background = Brushes.Transparent;
+        ClearDropFeedback();
         e.Effects = moved ? DragDropEffects.Move : DragDropEffects.None;
         e.Handled = true;
+    }
+
+    private static ListBoxItem? GetCardDropTarget(ListBox list, DragEventArgs e)
+        => e.OriginalSource is DependencyObject source
+            ? ItemsControl.ContainerFromElement(list, source) as ListBoxItem
+            : null;
+
+    private void SetDropFeedback(ListBox list, ListBoxItem? targetContainer)
+    {
+        var targetBorder = targetContainer is null
+            ? null
+            : FindVisualChildren<Border>(targetContainer).FirstOrDefault(border => border.Name == "TaskCard");
+        if (ReferenceEquals(_dropFeedbackList, list)
+            && ReferenceEquals(_dropFeedbackCard, targetBorder))
+            return;
+
+        ClearDropFeedback();
+        _dropFeedbackList = list;
+        _dropFeedbackCard = targetBorder;
+        if (targetBorder is not null)
+        {
+            targetBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(73, 104, 232));
+            targetBorder.BorderThickness = new Thickness(2);
+            targetBorder.Background = new SolidColorBrush(Color.FromRgb(238, 243, 255));
+        }
+        else
+        {
+            list.Background = new SolidColorBrush(Color.FromArgb(90, 73, 104, 232));
+        }
+    }
+
+    private void ClearDropFeedback()
+    {
+        if (_dropFeedbackCard is Border card)
+        {
+            card.ClearValue(Border.BorderBrushProperty);
+            card.ClearValue(Border.BorderThicknessProperty);
+            card.ClearValue(Border.BackgroundProperty);
+        }
+
+        if (_dropFeedbackList is ListBox list)
+            list.Background = Brushes.Transparent;
+
+        _dropFeedbackCard = null;
+        _dropFeedbackList = null;
     }
 
     private static Brush CreateTintBrush(string colorText, double amount)
