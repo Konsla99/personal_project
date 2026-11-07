@@ -7,7 +7,7 @@
 *.sln.docstate
 *.png
 
-
+**/.build/
 blog/work/카테고리이미지.md
 APP/StockChart/
 개발일지/개발일지/.obsidian/
@@ -15,3 +15,4 @@ APP/StockChart/
 images/psk/work5_llm_harness_architecture.svg
 AI_자동화_도구/05_웹앱_수익화_후보/
 AI_자동화_도구/01_업무_직장인/11_TODO_업무관리/artifacts/
+Tools/업무_직장인/TODO_업무관리/artifacts/microsoft-store/
