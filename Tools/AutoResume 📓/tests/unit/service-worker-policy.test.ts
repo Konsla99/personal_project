@@ -8,12 +8,33 @@ type ResponseCallback = (response: unknown) => void;
 describe('extension service worker request boundary', () => {
   let listener: ExternalMessageListener | undefined;
   let tabsCreate: ReturnType<typeof vi.fn>;
+  let tabsSendMessage: ReturnType<typeof vi.fn>;
   let sendResponse: ReturnType<typeof vi.fn<ResponseCallback>>;
+  let activeTab: { id: number; url: string; status: string };
 
   beforeEach(async () => {
     vi.resetModules();
     listener = undefined;
-    tabsCreate = vi.fn(async () => ({ id: 1, url: 'https://www.jobkorea.co.kr/' }));
+    activeTab = { id: 1, url: 'https://www.jobkorea.co.kr/', status: 'complete' };
+    tabsCreate = vi.fn(async ({ url }: { url: string }) => {
+      activeTab = { id: 1, url, status: 'complete' };
+      return activeTab;
+    });
+    const tabsGet = vi.fn((tabId: number, callback?: (tab: typeof activeTab | undefined) => void) => {
+      const tab = activeTab.id === tabId ? activeTab : undefined;
+      callback?.(tab);
+      return Promise.resolve(tab);
+    });
+    tabsSendMessage = vi.fn((_tabId: number, request: Record<string, unknown>, callback: (response: unknown) => void) => {
+      callback({
+        type: 'autoresume.content-result',
+        requestId: request.requestId,
+        siteId: request.siteId,
+        status: 'ready',
+        fieldResults: [],
+        message: 'Synthetic editor inspected.',
+      });
+    });
     sendResponse = vi.fn<ResponseCallback>();
     vi.stubGlobal('chrome', {
       runtime: {
@@ -24,8 +45,8 @@ describe('extension service worker request boundary', () => {
       },
       tabs: {
         create: tabsCreate,
-        get: vi.fn(),
-        sendMessage: vi.fn(),
+        get: tabsGet,
+        sendMessage: tabsSendMessage,
         onUpdated: { addListener: vi.fn(), removeListener: vi.fn() },
       },
     });
@@ -78,5 +99,41 @@ describe('extension service worker request boundary', () => {
     expect(returnValue).toBe(true);
     expect(sendResponse).toHaveBeenCalledWith(expect.objectContaining({ status: 'policy-blocked' }));
     expect(tabsCreate).not.toHaveBeenCalled();
+  });
+
+  it('requires an inspection session and rejects apply after the tab moves to another resume', async () => {
+    const inspection = {
+      type: 'autoresume.sync',
+      requestId: 'request-inspect',
+      mode: 'inspect',
+      siteId: 'jobkorea',
+      editUrl: 'https://www.jobkorea.co.kr/User/Resume/Edit?RNo=resume-A',
+      sections: [{
+        sectionId: 'career',
+        variantId: 'career-v1',
+        sectionLabel: '경력',
+        entries: [{
+          id: 'career-entry',
+          title: 'Synthetic Company',
+          fields: [{ id: 'period-field', key: 'period', label: '기간', targetLabel: '근무 기간', value: '2020.01 - 2021.01' }],
+        }],
+      }],
+    };
+    const inspectionResponse = vi.fn<ResponseCallback>();
+    listener?.(inspection, { url: 'http://localhost:4173/' }, inspectionResponse);
+    await vi.waitFor(() => expect(inspectionResponse).toHaveBeenCalledOnce());
+    const inspected = inspectionResponse.mock.calls[0][0] as { status: string; tabId?: number; inspectionId?: string };
+    expect(inspected.status).toBe('ready');
+    expect(inspected.inspectionId).toBeTruthy();
+
+    activeTab = { ...activeTab, url: 'https://www.jobkorea.co.kr/User/Resume/Edit?RNo=resume-B' };
+    tabsSendMessage.mockClear();
+    const applyResponse = vi.fn<ResponseCallback>();
+    listener?.({ ...inspection, requestId: 'request-apply', mode: 'apply', tabId: inspected.tabId, inspectionId: inspected.inspectionId },
+      { url: 'http://localhost:4173/' }, applyResponse);
+    await vi.waitFor(() => expect(applyResponse).toHaveBeenCalledOnce());
+
+    expect(applyResponse).toHaveBeenCalledWith(expect.objectContaining({ status: 'manual-step' }));
+    expect(tabsSendMessage).not.toHaveBeenCalled();
   });
 });

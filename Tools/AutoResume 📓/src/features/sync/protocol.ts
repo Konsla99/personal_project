@@ -1,5 +1,6 @@
 import type { ResumeSectionId, ResumeWorkspace, SiteId, SyncHistoryEntry } from '../profile/model';
 import { SECTION_DEFINITIONS } from '../profile/model';
+import { siteFieldLabel } from '../sites/catalog';
 
 export type SyncMode = 'inspect' | 'apply';
 export type SyncStatus = SyncHistoryEntry['status'];
@@ -35,6 +36,7 @@ export interface SyncRequest {
   siteId: SiteId;
   editUrl: string;
   tabId?: number;
+  inspectionId?: string;
   sections: SectionPayload[];
 }
 
@@ -58,6 +60,7 @@ export interface SyncResult {
   fieldResults: FieldResult[];
   message: string;
   tabId?: number;
+  inspectionId?: string;
   completedAt: number;
 }
 
@@ -81,7 +84,7 @@ export function createSyncRequest(workspace: ResumeWorkspace, siteId: SiteId, mo
           id: field.id,
           key: field.key,
           label: field.label,
-          targetLabel: config.fieldMappings[field.key] ?? '',
+          targetLabel: siteFieldLabel(config, sectionId, field.key),
           value: field.value,
         })).filter((field) => Boolean(field.value.trim())),
       })).filter((entry) => entry.fields.length > 0),
@@ -98,9 +101,18 @@ export function createSyncRequest(workspace: ResumeWorkspace, siteId: SiteId, mo
     }
   }
   for (const fields of fieldsByLabel.values()) {
+    const usedOccurrences = new Set<number>();
     fields.forEach(({ field, mappingKey }, index) => {
-      field.targetOccurrence = config.fieldOccurrences?.[mappingKey] ?? index + 1;
+      const configuredOccurrence = config.fieldOccurrences?.[mappingKey];
+      const isConfiguredOccurrenceAvailable = configuredOccurrence !== undefined && Number.isInteger(configuredOccurrence) &&
+        configuredOccurrence >= 1 && configuredOccurrence <= fields.length && !usedOccurrences.has(configuredOccurrence);
+      const preferredOccurrence = isConfiguredOccurrenceAvailable ? configuredOccurrence : index + 1;
+      const occurrence = usedOccurrences.has(preferredOccurrence)
+        ? Array.from({ length: fields.length }, (_, position) => position + 1).find((candidate) => !usedOccurrences.has(candidate)) ?? index + 1
+        : preferredOccurrence;
+      field.targetOccurrence = occurrence;
       field.targetCount = fields.length;
+      usedOccurrences.add(occurrence);
     });
   }
   return {
@@ -112,6 +124,11 @@ export function createSyncRequest(workspace: ResumeWorkspace, siteId: SiteId, mo
     ...(tabId === undefined ? {} : { tabId }),
     sections,
   };
+}
+
+export function syncPayloadMatches(left: SyncRequest, right: SyncRequest): boolean {
+  return left.siteId === right.siteId && left.editUrl === right.editUrl &&
+    JSON.stringify(left.sections) === JSON.stringify(right.sections);
 }
 
 export function fieldsFromRequest(request: SyncRequest): FieldResult[] {

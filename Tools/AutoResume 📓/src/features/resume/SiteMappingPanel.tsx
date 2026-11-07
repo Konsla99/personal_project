@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { SECTION_DEFINITIONS, type ResumeField, type ResumeSectionId, type ResumeWorkspace, type SiteConfig, type SiteId } from '../profile/model';
-import { SITE_CATALOG } from '../sites/catalog';
+import { SITE_CATALOG, sectionFieldMappingKey, siteFieldLabel } from '../sites/catalog';
 
 interface SiteMappingPanelProps {
   workspace: ResumeWorkspace;
@@ -39,7 +39,7 @@ function fieldsFor(workspace: ResumeWorkspace, config: SiteConfig): MappedField[
         entryTitle: entry.title,
         entryContext: [entry.title, entry.fields.find((item) => item.key === 'period')?.value].filter(Boolean).join(' · '),
         field,
-        targetLabel: config.fieldMappings[field.key] ?? '',
+        targetLabel: siteFieldLabel(config, sectionId, field.key),
         targetOccurrence: 1,
         targetCount: 1,
         mappingKey: `${entry.id}:${field.id}`,
@@ -107,7 +107,7 @@ export default function SiteMappingPanel({ workspace, onConfigChange, onExtensio
         {SITE_CATALOG.map((site) => {
           const config = workspace.sites[site.id];
           const mappedFields = fieldsFor(workspace, config);
-          const fieldKeys = [...new Set(mappedFields.map(({ field }) => field.key))];
+          const fieldKeys = [...new Set(mappedFields.map(({ sectionId, field }) => sectionFieldMappingKey(sectionId, field.key)))];
           const occurrenceGroups = new Map<string, MappedField[]>();
           for (const field of mappedFields) {
             const labelKey = normalizeTargetLabel(field.targetLabel);
@@ -168,12 +168,14 @@ export default function SiteMappingPanel({ workspace, onConfigChange, onExtensio
                 <summary>필드 매핑 편집 · {mappedFields.length}개 값{unmappedCount > 0 ? ` · 대상 미설정 ${unmappedCount}` : ''}</summary>
                 <div className="mapping-fields">
                   {fieldKeys.map((fieldKey) => {
-                    const sample = mappedFields.find(({ field }) => field.key === fieldKey)!;
+                    const sample = mappedFields.find(({ sectionId, field }) => sectionFieldMappingKey(sectionId, field.key) === fieldKey)!;
+                    const legacyKey = sample.field.key;
+                    const displaySection = site.sectionLabels[sample.sectionId] || SECTION_DEFINITIONS.find((section) => section.id === sample.sectionId)?.label || sample.sectionId;
                     return (
                       <label key={fieldKey}>
-                        <span>{sample.field.label} <small>{fieldKey}</small></span>
+                        <span>{displaySection} · {sample.field.label} <small>{legacyKey}</small></span>
                         <input
-                          value={config.fieldMappings[fieldKey] ?? ''}
+                          value={config.fieldMappings[fieldKey] ?? config.fieldMappings[legacyKey] ?? ''}
                           onChange={(event) => updateConfig(site.id, { fieldMappings: { ...config.fieldMappings, [fieldKey]: event.target.value } })}
                           placeholder="대상 사이트의 필드명"
                         />

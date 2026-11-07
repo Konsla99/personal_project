@@ -61,6 +61,18 @@
     return mostSpecific.length === 1 ? mostSpecific[0] : null;
   }
 
+  function editorFingerprint(root) {
+    if (!(root instanceof Element) || !document.contains(root)) return '';
+    return JSON.stringify(visibleControls(root).map((control) => ({
+      tag: control.tagName,
+      type: control instanceof HTMLInputElement ? control.type : '',
+      name: control.getAttribute('name') ?? '',
+      id: control.id,
+      labels: labelsFor(control, root).sort(),
+      value: control.value,
+    })));
+  }
+
   function findControl(targetLabel, targetOccurrence, targetCount, root) {
     const aliases = String(targetLabel ?? '').split('|').map(normalize).filter(Boolean);
     if (!aliases.length) return { control: null, reason: '대상 필드명이 비어 있습니다.' };
@@ -202,11 +214,30 @@
 
   function createResults(fields, mode, root) {
     const invalidOccurrences = invalidOccurrenceFields(fields);
-    const fieldResults = fields.map((field) => {
-      if (!String(field.proposedValue ?? '').trim()) return { ...field, status: 'skipped', message: '빈 값은 건너뛰었습니다.' };
-      if (invalidOccurrences.has(field.fieldId)) return { ...field, status: 'unsupported', message: '반복 입력란의 순서 매핑이 겹치거나 개수와 맞지 않습니다.' };
+    const resolvedFields = fields.map((field, index) => {
+      if (!String(field.proposedValue ?? '').trim()) return { field, index, status: 'skipped', message: '빈 값은 건너뛰었습니다.' };
+      if (invalidOccurrences.has(field.fieldId)) return { field, index, status: 'unsupported', message: '반복 입력란의 순서 매핑이 겹치거나 개수와 맞지 않습니다.' };
       const { control, reason } = findControl(field.targetLabel, field.targetOccurrence, field.targetCount, root);
-      if (!control) return { ...field, status: 'unsupported', message: reason };
+      return control
+        ? { field, index, control, status: '', message: '' }
+        : { field, index, status: 'unsupported', message: reason };
+    });
+    const fieldsByControl = new Map();
+    for (const resolved of resolvedFields) {
+      if (!resolved.control) continue;
+      fieldsByControl.set(resolved.control, [...(fieldsByControl.get(resolved.control) ?? []), resolved]);
+    }
+    const duplicateTargets = new Set();
+    for (const group of fieldsByControl.values()) {
+      if (group.length > 1) group.forEach((resolved) => duplicateTargets.add(resolved.index));
+    }
+
+    return resolvedFields.map((resolved) => {
+      const { field, index, control } = resolved;
+      if (resolved.status) return { ...field, status: resolved.status, message: resolved.message };
+      if (duplicateTargets.has(index)) {
+        return { ...field, status: 'unsupported', message: '서로 다른 이력서 값이 같은 입력란에 연결되어 있습니다. 필드 별칭을 정리하세요.' };
+      }
       const validationMessage = validateValue(control, String(field.proposedValue));
       if (validationMessage) return { ...field, status: 'validation-error', message: validationMessage };
       if (mode === 'inspect') return { ...field, status: 'ready' };
@@ -215,7 +246,6 @@
         ? { ...field, status: 'ready', message: '페이지 입력란에 값을 넣었습니다.' }
         : { ...field, status: 'unsupported', message: '값을 입력하지 못했습니다.' };
     });
-    return fieldResults;
   }
 
   function run(request, adapter) {
@@ -254,5 +284,5 @@
     return { status, fieldResults, message };
   }
 
-  globalThis.AutoResumeCommon = { run, hasVisibleLabeledControl, findResumeEditorRoot };
+  globalThis.AutoResumeCommon = { run, hasVisibleLabeledControl, findResumeEditorRoot, editorFingerprint };
 })();

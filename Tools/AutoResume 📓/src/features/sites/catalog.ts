@@ -10,6 +10,14 @@ export interface SiteCatalogEntry {
   policyNote: string;
 }
 
+export function sectionFieldMappingKey(sectionId: ResumeSectionId, fieldKey: string): string {
+  return `${sectionId}:${fieldKey}`;
+}
+
+export function siteFieldLabel(config: SiteConfig, sectionId: ResumeSectionId, fieldKey: string): string {
+  return config.fieldMappings[sectionFieldMappingKey(sectionId, fieldKey)] ?? config.fieldMappings[fieldKey] ?? '';
+}
+
 const emptySectionLabels: Record<ResumeSectionId, string> = {
   profile: '프로필',
   selfIntroduction: '자기소개',
@@ -127,7 +135,7 @@ export function createDefaultSiteConfigs(
       editUrl: override && isSiteUrlForSite(site.id, override) ? override : site.defaultUrl,
       presetId,
       enabledSections: [...sectionIds],
-      fieldMappings: { ...site.fieldMappings },
+      fieldMappings: { ...site.fieldMappings, [sectionFieldMappingKey('education', 'period')]: '' },
       fieldOccurrences: {},
     }];
   })) as Record<SiteId, SiteConfig>;

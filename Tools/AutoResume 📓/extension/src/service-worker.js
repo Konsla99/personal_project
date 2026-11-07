@@ -2,8 +2,9 @@ import { allowedSiteUrl, POLICY_STATUS } from './policy-registry.js';
 
 const APP_ORIGINS = new Set(['http://localhost:4173', 'http://127.0.0.1:4173']);
 const MAX_FIELDS = 500;
+const inspectionSessions = new Map();
 
-function resultFor(request, status, message, fieldResults = [], tabId) {
+function resultFor(request, status, message, fieldResults = [], tabId, inspectionId) {
   return {
     type: 'autoresume.result',
     requestId: request?.requestId ?? 'invalid-request',
@@ -12,9 +13,23 @@ function resultFor(request, status, message, fieldResults = [], tabId) {
     fieldResults,
     message,
     ...(tabId === undefined ? {} : { tabId }),
+    ...(inspectionId === undefined ? {} : { inspectionId }),
     completedAt: Date.now(),
   };
 }
+
+function requestFingerprint(request) {
+  return JSON.stringify({ siteId: request.siteId, editUrl: request.editUrl, sections: request.sections });
+}
+
+function createInspectionId() {
+  return globalThis.crypto?.randomUUID?.() ?? `inspect-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+chrome.tabs.onUpdated?.addListener((tabId, changeInfo) => {
+  if (changeInfo.status === 'loading' || changeInfo.url) inspectionSessions.delete(tabId);
+});
+chrome.tabs.onRemoved?.addListener((tabId) => inspectionSessions.delete(tabId));
 
 function countFields(sections) {
   if (!Array.isArray(sections)) return 0;
@@ -101,20 +116,48 @@ async function handleRequest(request) {
 
   try {
     let tab;
+    let contentRequest = request;
+    let inspectionId;
     if (request.mode === 'inspect') {
+      inspectionId = createInspectionId();
+      contentRequest = { ...request, inspectionId };
       tab = await chrome.tabs.create({ url: request.editUrl, active: true });
       if (!Number.isInteger(tab.id)) throw new Error('사이트 탭을 만들지 못했습니다.');
       tab = await waitUntilComplete(tab.id);
     } else {
       if (!Number.isInteger(request.tabId)) return resultFor(request, 'validation-error', '먼저 사이트 화면을 확인해 주세요.');
+      const session = inspectionSessions.get(request.tabId);
+      if (!session || !request.inspectionId || session.inspectionId !== request.inspectionId ||
+        session.siteId !== request.siteId || session.editUrl !== request.editUrl ||
+        session.requestFingerprint !== requestFingerprint(request)) {
+        return resultFor(request, 'validation-error', '검사한 내용과 적용 요청이 다릅니다. 대상 이력서를 다시 확인해 주세요.');
+      }
       tab = await chrome.tabs.get(request.tabId);
+      if (!tab?.url || tab.url !== session.tabUrl) {
+        inspectionSessions.delete(request.tabId);
+        return resultFor(request, 'manual-step', '검사 후 대상 탭이 다른 페이지나 이력서로 이동했습니다. 다시 확인해 주세요.', [], tab?.id);
+      }
     }
 
     if (!tab?.id || !allowedSiteUrl(request.siteId, tab.url ?? '')) {
       return resultFor(request, 'manual-step', '사이트가 로그인 또는 추가 인증 화면으로 이동했습니다. 지원되는 본인 이력서 편집 링크에서 다시 확인하세요.', [], tab?.id);
     }
 
-    const contentResult = await sendToContent(tab.id, request);
+    const contentResult = await sendToContent(tab.id, contentRequest);
+    if (request.mode === 'inspect') {
+      if (contentResult.status === 'ready' && inspectionId) {
+        inspectionSessions.set(tab.id, {
+          inspectionId,
+          siteId: request.siteId,
+          editUrl: request.editUrl,
+          tabUrl: tab.url,
+          requestFingerprint: requestFingerprint(request),
+        });
+      }
+      return resultFor(request, contentResult.status, contentResult.message, contentResult.fieldResults ?? [], tab.id,
+        contentResult.status === 'ready' ? inspectionId : undefined);
+    }
+    inspectionSessions.delete(tab.id);
     return resultFor(request, contentResult.status, contentResult.message, contentResult.fieldResults ?? [], tab.id);
   } catch (error) {
     return resultFor(request, 'failed', error instanceof Error ? error.message : '사이트 연결 중 오류가 발생했습니다.');

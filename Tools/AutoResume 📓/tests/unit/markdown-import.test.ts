@@ -47,6 +47,40 @@ describe('Markdown resume import', () => {
       .toEqual(['Intern', 'Contractor']);
   });
 
+  it('matches repeated company records by period instead of source order', async () => {
+    const preview = await importMarkdownFiles([
+      markdownFile('career-primary.md', [
+        '# Sample Resume',
+        '## Career',
+        '### Acme',
+        '- 기간: 2020.01 - 2021.01',
+        '- 직급/역할: Engineer',
+        '### Acme',
+        '- 기간: 2023.01 - 2024.01',
+        '- 직급/역할: Senior Engineer',
+      ].join('\n')),
+      markdownFile('career-secondary.md', [
+        '# Sample Resume',
+        '## Career',
+        '### Acme',
+        '- 기간: 2023.01 - 2024.01',
+        '- 부서: Research',
+      ].join('\n')),
+    ], ['Primary source', 'Secondary source']);
+
+    const workspace = createInitialPreset(preview);
+    const career = workspace.variants.find((variant) => variant.id === workspace.presets[0].sectionVariantIds.career);
+    const records = career?.entries.map((entry) => ({
+      period: entry.fields.find((field) => field.key === 'period')?.value,
+      department: entry.fields.find((field) => field.key === 'department')?.value,
+    }));
+
+    expect(records).toEqual([
+      { period: '2020.01 - 2021.01', department: undefined },
+      { period: '2023.01 - 2024.01', department: 'Research' },
+    ]);
+  });
+
   it('merges school entries from both supported education layouts without duplicating schools', async () => {
     const preview = await importMarkdownFiles([
       markdownFile('portfolio.md', [
@@ -100,6 +134,78 @@ describe('Markdown resume import', () => {
     expect(career?.entries.some((entry) => entry.title === 'Hobbies')).toBe(false);
     expect(unclassified?.entries.some((entry) => entry.title === 'Hobbies' && entry.rawMarkdown.includes('Gardening'))).toBe(true);
     expect(unclassified?.entries.flatMap((entry) => entry.fields).map((field) => field.value)).toContain('Gardening');
+  });
+
+  it('ends the previous section when an unexpected level-one heading appears', async () => {
+    const preview = await importMarkdownFiles([
+      markdownFile('resume-with-unknown-h1.md', [
+        '# Sample Resume',
+        '## Career',
+        '### Acme',
+        '- 기간: 2022.01 - 2023.01',
+        '# Hobbies',
+        'Gardening',
+      ].join('\n')),
+    ], ['Synthetic source']);
+
+    const workspace = createInitialPreset(preview);
+    const preset = workspace.presets[0];
+    const career = workspace.variants.find((variant) => variant.id === preset.sectionVariantIds.career);
+    const unclassified = workspace.variants.find((variant) => variant.id === preset.sectionVariantIds.unclassified);
+
+    expect(career?.entries.flatMap((entry) => entry.fields).some((field) => field.value === 'Gardening')).toBe(false);
+    expect(unclassified?.entries.some((entry) => entry.rawMarkdown.includes('Gardening'))).toBe(true);
+  });
+
+  it('retains Markdown link destinations for URL fields', async () => {
+    const url = 'https://github.com/synthetic-profile';
+    const preview = await importMarkdownFiles([
+      markdownFile('profile-with-link.md', [
+        '# Sample Resume',
+        '## Profile',
+        '- GitHub: [GitHub](' + url + ')',
+      ].join('\n')),
+    ], ['Synthetic source']);
+    const github = preview.variants.flatMap((variant) => variant.entries)
+      .flatMap((entry) => entry.fields)
+      .find((field) => field.key === 'github');
+
+    expect(github?.value).toBe(url);
+  });
+
+  it('retains Markdown link destinations when the GitHub label is Korean', async () => {
+    const url = 'https://github.com/synthetic-profile';
+    const preview = await importMarkdownFiles([
+      markdownFile('profile-with-korean-link.md', [
+        '# Sample Resume',
+        '## Profile',
+        '- 깃허브: [프로필](' + url + ')',
+      ].join('\n')),
+    ], ['Synthetic source']);
+    const github = preview.variants.flatMap((variant) => variant.entries)
+      .flatMap((entry) => entry.fields)
+      .find((field) => field.key === 'github');
+
+    expect(github?.value).toBe(url);
+  });
+
+  it('excludes structured education template prompts from fields while retaining their raw lines', async () => {
+    const templateLine = '- 학교명을 입력해 주세요 / 전공을 입력해 주세요 (상태) | 기간을 입력해 주세요';
+    const detailPrompt = '  - 전공을 입력해 주세요';
+    const preview = await importMarkdownFiles([
+      markdownFile('education-template.md', [
+        '# Sample Resume',
+        '## Education',
+        templateLine,
+        '- North University / Computer Engineering (Bachelor) | 2020.03 - 2024.02',
+        detailPrompt,
+      ].join('\n')),
+    ], ['Synthetic source']);
+    const education = preview.variants.find((variant) => variant.sectionId === 'education');
+    const values = education?.entries.flatMap((entry) => entry.fields.map((field) => field.value)) ?? [];
+
+    expect(values.some((value) => value.includes('입력해 주세요'))).toBe(false);
+    expect(education?.entries.some((entry) => entry.rawMarkdown.includes('전공을 입력해 주세요'))).toBe(true);
   });
 
   it('keeps conflicting source alternatives and raw template text while excluding placeholders from fields', async () => {

@@ -5,6 +5,13 @@ const DATABASE_VERSION = 1;
 const STORE_NAME = 'workspace';
 const WORKSPACE_KEY = 'main';
 
+export class WorkspaceConflictError extends Error {
+  constructor() {
+    super('다른 AutoResume 탭에서 최신 이력서를 저장했습니다. 현재 편집은 덮어쓰지 않았습니다. JSON 백업 후 새로고침해 주세요.');
+    this.name = 'WorkspaceConflictError';
+  }
+}
+
 function openDatabase(): Promise<IDBDatabase> {
   if (!globalThis.indexedDB) return Promise.reject(new Error('이 브라우저에서는 IndexedDB를 사용할 수 없습니다.'));
   return new Promise((resolve, reject) => {
@@ -36,15 +43,32 @@ export async function loadWorkspace(): Promise<ResumeWorkspace | null> {
   }
 }
 
-export async function saveWorkspace(workspace: ResumeWorkspace): Promise<void> {
+export async function saveWorkspace(workspace: ResumeWorkspace, expectedUpdatedAt: number): Promise<void> {
   const database = await openDatabase();
   try {
     await new Promise<void>((resolve, reject) => {
       const transaction = database.transaction(STORE_NAME, 'readwrite');
-      transaction.objectStore(STORE_NAME).put(workspace, WORKSPACE_KEY);
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get(WORKSPACE_KEY);
+      let conflict = false;
+      request.onsuccess = () => {
+        const stored = request.result as ResumeWorkspace | undefined;
+        const currentUpdatedAt = typeof stored?.updatedAt === 'number' ? stored.updatedAt : 0;
+        if (currentUpdatedAt !== expectedUpdatedAt) {
+          conflict = true;
+          transaction.abort();
+          return;
+        }
+        store.put(workspace, WORKSPACE_KEY);
+      };
+      request.onerror = () => reject(request.error ?? new Error('저장된 이력서를 확인하지 못했습니다.'));
       transaction.oncomplete = () => resolve();
-      transaction.onerror = () => reject(transaction.error ?? new Error('이력서를 저장하지 못했습니다.'));
-      transaction.onabort = () => reject(transaction.error ?? new Error('저장 작업이 중단되었습니다.'));
+      transaction.onerror = () => reject(conflict
+        ? new WorkspaceConflictError()
+        : transaction.error ?? new Error('이력서를 저장하지 못했습니다.'));
+      transaction.onabort = () => reject(conflict
+        ? new WorkspaceConflictError()
+        : transaction.error ?? new Error('저장 작업이 중단되었습니다.'));
     });
   } finally {
     database.close();

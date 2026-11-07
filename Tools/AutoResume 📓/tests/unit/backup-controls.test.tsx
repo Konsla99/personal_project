@@ -80,7 +80,7 @@ describe('backup controls with empty browser storage', () => {
 
   it('restores a valid JSON backup without asking to replace a workspace that does not exist', async () => {
     const workspace = backupFixture();
-    const onReplace = vi.fn(async (imported: ResumeWorkspace) => saveWorkspace(imported));
+    const onReplace = vi.fn(async (imported: ResumeWorkspace) => saveWorkspace(imported, 0));
     await act(async () => root.render(<BackupControls workspace={null} onReplace={onReplace} />));
 
     const input = container.querySelector<HTMLInputElement>('input[type="file"][accept="application/json,.json"]');
@@ -103,7 +103,7 @@ describe('backup controls with empty browser storage', () => {
 
   it('keeps the existing workspace when the selected backup is invalid JSON', async () => {
     const workspace = backupFixture();
-    await saveWorkspace(workspace);
+    await saveWorkspace(workspace, 0);
     const onReplace = vi.fn();
     await act(async () => root.render(<BackupControls workspace={workspace} onReplace={onReplace} />));
 

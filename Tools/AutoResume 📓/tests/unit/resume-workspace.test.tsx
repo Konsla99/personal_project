@@ -135,7 +135,7 @@ describe('resume workspace page', () => {
   }
 
   it('saves edited career period and role and restores them after the editor is reopened', async () => {
-    await repository.saveWorkspace(makeWorkspace());
+    await repository.saveWorkspace(makeWorkspace(), 0);
     await renderPage();
 
     const periodField = fieldTextarea(container, 'career', '기간')!;
@@ -163,15 +163,16 @@ describe('resume workspace page', () => {
   });
 
   it('keeps the save indicator pending when an older save finishes after a newer edit', async () => {
-    await repository.saveWorkspace(makeWorkspace());
+    await repository.saveWorkspace(makeWorkspace(), 0);
     const saveImmediately = repository.saveWorkspace.bind(repository);
-    const pendingWrites: Array<{ workspace: ResumeWorkspace; finish: () => Promise<void> }> = [];
-    vi.spyOn(repository, 'saveWorkspace').mockImplementation((workspace) => new Promise<void>((resolve, reject) => {
+    const pendingWrites: Array<{ workspace: ResumeWorkspace; expectedUpdatedAt: number; finish: () => Promise<void> }> = [];
+    vi.spyOn(repository, 'saveWorkspace').mockImplementation((workspace, expectedUpdatedAt) => new Promise<void>((resolve, reject) => {
       pendingWrites.push({
         workspace,
+        expectedUpdatedAt,
         finish: async () => {
           try {
-            await saveImmediately(workspace);
+            await saveImmediately(workspace, expectedUpdatedAt);
             resolve();
           } catch (error) {
             reject(error);
@@ -180,23 +181,46 @@ describe('resume workspace page', () => {
       });
     }));
     await renderPage();
-    await pause(350);
-
     const valueField = container.querySelector<HTMLTextAreaElement>('#section-profile .field-row textarea')!;
+    await act(async () => changeValue(valueField, 'Older Pending Edit'));
+    await pause(350);
+    expect(pendingWrites).toHaveLength(1);
+
     await act(async () => changeValue(valueField, 'Newer Pending Edit'));
     await pause(350);
-    expect(pendingWrites).toHaveLength(2);
+    expect(pendingWrites).toHaveLength(1);
 
     await act(async () => pendingWrites[0].finish());
     expect(container.querySelector('.save-indicator')?.textContent).toContain('저장 중');
+
+    await vi.waitFor(() => expect(pendingWrites).toHaveLength(2));
 
     await act(async () => pendingWrites[1].finish());
     expect(container.querySelector('.save-indicator')?.textContent).toContain('저장됨');
     expect(fieldValue((await repository.loadWorkspace())!, 'profile-base')).toBe('Newer Pending Edit');
   });
 
+  it('does not flush an unedited stale tab over a newer cross-tab save on pagehide', async () => {
+    await repository.saveWorkspace(makeWorkspace(), 0);
+    await renderPage();
+    const staleWorkspace = (await repository.loadWorkspace())!;
+    const latestWorkspace: ResumeWorkspace = {
+      ...staleWorkspace,
+      updatedAt: staleWorkspace.updatedAt + 1,
+      variants: staleWorkspace.variants.map((variant) => variant.id === 'profile-base'
+        ? { ...variant, entries: variant.entries.map((entry) => ({ ...entry, fields: entry.fields.map((field) => ({ ...field, value: 'Saved from another tab' })) })) }
+        : variant),
+    };
+    await repository.saveWorkspace(latestWorkspace, staleWorkspace.updatedAt);
+
+    await act(async () => window.dispatchEvent(new Event('pagehide')));
+    await pause(350);
+
+    expect(fieldValue((await repository.loadWorkspace())!, 'profile-base')).toBe('Saved from another tab');
+  });
+
   it('duplicates the selected alternative so edits do not change the original', async () => {
-    await repository.saveWorkspace(makeWorkspace());
+    await repository.saveWorkspace(makeWorkspace(), 0);
     await renderPage();
 
     const nameInput = container.querySelector<HTMLInputElement>('input[aria-label="새 선택안 이름"]')!;
@@ -224,7 +248,7 @@ describe('resume workspace page', () => {
   });
 
   it('persists a different profile choice for one site among all five site cards', async () => {
-    await repository.saveWorkspace(makeWorkspace());
+    await repository.saveWorkspace(makeWorkspace(), 0);
     await renderPage();
 
     const cards = [...container.querySelectorAll<HTMLElement>('.site-card')];
@@ -243,7 +267,7 @@ describe('resume workspace page', () => {
   });
 
   it('persists the selected career alternative in the active profile preset', async () => {
-    await repository.saveWorkspace(makeWorkspace());
+    await repository.saveWorkspace(makeWorkspace(), 0);
     await renderPage();
 
     const careerAlternative = container.querySelector<HTMLSelectElement>('#section-career select[aria-label="경력 적용할 대안"]')!;
@@ -257,7 +281,7 @@ describe('resume workspace page', () => {
   });
 
   it('renames a section alternative and persists the new label', async () => {
-    await repository.saveWorkspace(makeWorkspace());
+    await repository.saveWorkspace(makeWorkspace(), 0);
     await renderPage();
 
     const nameInput = container.querySelector<HTMLInputElement>('#section-career input[aria-label="경력 대안 이름"]');
@@ -276,7 +300,7 @@ describe('resume workspace page', () => {
   });
 
   it('confirms section-alternative deletion, clears only references, and keeps source documents', async () => {
-    await repository.saveWorkspace(makeWorkspace());
+    await repository.saveWorkspace(makeWorkspace(), 0);
     const confirmation = vi.spyOn(window, 'confirm').mockReturnValue(true);
     await renderPage();
 
@@ -299,7 +323,7 @@ describe('resume workspace page', () => {
   });
 
   it('keeps a section alternative when the user cancels deletion', async () => {
-    await repository.saveWorkspace(makeWorkspace());
+    await repository.saveWorkspace(makeWorkspace(), 0);
     const confirmation = vi.spyOn(window, 'confirm').mockReturnValue(false);
     await renderPage();
 

@@ -74,12 +74,28 @@ afterEach(async () => clearWorkspace());
 describe('resume workspace IndexedDB repository', () => {
   it('preserves alternatives and per-site mappings after closing and reopening the database', async () => {
     const workspace = makeWorkspace();
-    await saveWorkspace(workspace);
+    await saveWorkspace(workspace, 0);
 
     const loadedWorkspace = await loadWorkspace();
 
     expect(loadedWorkspace).toEqual(workspace);
     expect(loadedWorkspace?.activePresetId).toBe('preset-alternative');
     expect(loadedWorkspace?.sites.wanted.presetId).toBe('preset-alternative');
+  });
+
+  it('rejects an older cross-tab snapshot instead of replacing a newer workspace', async () => {
+    const original = makeWorkspace();
+    await saveWorkspace(original, 0);
+    const latest = {
+      ...original,
+      updatedAt: original.updatedAt + 1,
+      variants: original.variants.map((variant) => variant.id === 'profile-base'
+        ? { ...variant, entries: variant.entries.map((entry) => ({ ...entry, fields: entry.fields.map((field) => ({ ...field, value: 'Latest saved value' })) })) }
+        : variant),
+    };
+    await saveWorkspace(latest, original.updatedAt);
+
+    await expect(saveWorkspace(original, original.updatedAt)).rejects.toThrow(/다른 AutoResume 탭/);
+    expect(await loadWorkspace()).toEqual(latest);
   });
 });

@@ -58,6 +58,7 @@ function isTemplate(value: string): boolean {
   const normalized = value.normalize('NFC').trim().toLocaleLowerCase('ko-KR');
   return !normalized ||
     /정보를\s*입력|내용을\s*입력|입력해\s*주세요|작성해\s*주세요|입력\s*양식|예시\s*문구|(?:작성|입력)?\s*형식\s*[:：]|sample\s*text|placeholder|\{\{[^}]+\}\}|<[^>]*placeholder/i.test(normalized) ||
+    /^(?:상태|status|졸업\s*여부)$/.test(normalized) ||
     /^\s*(?:todo|tbd|n\/a)\s*$/i.test(normalized);
 }
 
@@ -88,7 +89,7 @@ function parseKeyValue(line: string): { label: string; value: string } | null {
   if (!match) return null;
   const label = cleanLabel(match[1]);
   if (!label || label.startsWith('<!--') || /layout|형식|예시\s*문구/i.test(label)) return null;
-  return { label, value: plainText(match[2]) };
+  return { label, value: match[2].trim() };
 }
 
 function uniqueRefs(refs: SourceRef[]): SourceRef[] {
@@ -102,7 +103,13 @@ function uniqueRefs(refs: SourceRef[]): SourceRef[] {
 }
 
 function fieldWithSource(label: string, value: string, ref: SourceRef): ResumeField | null {
-  const cleaned = plainText(value);
+  const normalizedLabel = label.toLocaleLowerCase('ko-KR');
+  const isLinkField = ['github', '깃허브', '블로그', 'blog', '포트폴리오', '웹사이트', '홈페이지', '링크드인', 'website', 'portfolio', 'linkedin']
+    .some((candidate) => normalizedLabel.includes(candidate));
+  const markdownLinks = isLinkField
+    ? [...value.matchAll(/\[[^\]]*\]\((https?:\/\/[^)\s]+)(?:\s+[^)]*)?\)/gi)].map((match) => match[1])
+    : [];
+  const cleaned = markdownLinks.length > 0 ? markdownLinks.join('\n') : plainText(value);
   if (isTemplate(cleaned)) return null;
   return newField(label, cleaned, ref);
 }
@@ -115,6 +122,7 @@ async function parseFile(file: File, sourceLabel: string): Promise<SectionVarian
   let currentSection: ResumeSectionId = 'unclassified';
   let currentSectionTitle = '가져온 원문';
   let currentEntryTitle = '가져온 원문';
+  let hasSeenDocumentTitle = false;
   let currentEntry: MutableEntry | null = null;
   let currentEducationEntry: ResumeEntry | null = null;
 
@@ -175,11 +183,17 @@ async function parseFile(file: File, sourceLabel: string): Promise<SectionVarian
     const major = majorAndStatus.replace(/\s*\([^)]*\)\s*$/, '').trim();
     if (!institution) return null;
     const ref = sourceRef(file, sourceLabel, headingStack);
-    const fields = [newField('학교명', institution, ref)];
-    if (major) fields.push(newField('전공', major, ref));
-    if (statusMatch?.[1]) fields.push(newField('학위', statusMatch[1].trim(), ref));
+    const fields: ResumeField[] = [];
+    const addField = (label: string, value: string) => {
+      const field = fieldWithSource(label, value, ref);
+      if (field) fields.push(field);
+    };
+    addField('학교명', institution);
+    if (major) addField('전공', major);
+    if (statusMatch?.[1]) addField('학위', statusMatch[1].trim());
     const period = parts[1] ?? datedSchool?.[1];
-    if (period) fields.push(newField('기간', period.trim(), ref));
+    if (period) addField('기간', period.trim());
+    if (fields.length === 0) return null;
     return {
       id: createId('entry'),
       title: institution,
@@ -195,18 +209,22 @@ async function parseFile(file: File, sourceLabel: string): Promise<SectionVarian
     const statusMatch = content.match(/\(([^)]+)\)\s*$/);
     const prefix = content.replace(/\s*\([^)]*\)\s*$/, '').trim();
     const statusPattern = /졸업|중퇴|수료|재학|휴학|편입|졸업\s*예정|graduat|withdraw|complet/i;
-    if (prefix && !statusPattern.test(prefix)) currentEducationEntry.fields.push(newField('전공', prefix, ref));
+    const addField = (label: string, value: string) => {
+      const field = fieldWithSource(label, value, ref);
+      if (field) currentEducationEntry!.fields.push(field);
+    };
+    if (prefix && !statusPattern.test(prefix)) addField('전공', prefix);
     if (statusMatch?.[1]) {
       const status = statusPattern.test(statusMatch[1])
         ? statusMatch[1].trim()
         : statusPattern.test(prefix)
           ? content
           : statusMatch[1].trim();
-      currentEducationEntry.fields.push(newField('학위', status, ref));
+      addField('학위', status);
     } else if (statusPattern.test(content)) {
-      currentEducationEntry.fields.push(newField('학위', content, ref));
+      addField('학위', content);
     } else {
-      currentEducationEntry.fields.push(newField('학력 상세', content, ref));
+      addField('학력 상세', content);
     }
     currentEducationEntry.rawMarkdown = [currentEducationEntry.rawMarkdown, rawLine.trim()].filter(Boolean).join('\n');
     currentEducationEntry.sourceRefs = uniqueRefs([...currentEducationEntry.sourceRefs, ref]);
@@ -239,7 +257,15 @@ async function parseFile(file: File, sourceLabel: string): Promise<SectionVarian
       headingStack.length = level - 1;
       headingStack[level - 1] = heading;
 
-      if (level === 1) continue;
+      if (level === 1) {
+        if (hasSeenDocumentTitle) {
+          currentSection = 'unclassified';
+          currentSectionTitle = heading;
+          currentEntryTitle = heading;
+        }
+        hasSeenDocumentTitle = true;
+        continue;
+      }
 
       const mappedSection = sectionForHeading(heading);
       if (level === 2 && !mappedSection) {
@@ -353,14 +379,42 @@ function sourceIdentityForEntry(entry: ResumeEntry): string {
 }
 
 function mergeEntryFields(entries: ResumeEntry[], sectionId: ResumeSectionId, conflicts: FieldConflict[]): ResumeEntry[] {
-  const occurrenceBySourceAndTitle = new Map<string, number>();
-  const prepared = entries.map((entry) => {
+  const sourceTitleCounts = new Map<string, number>();
+  const sourceTitlePeriodCounts = new Map<string, number>();
+  const preparedBase = entries.map((entry) => {
     const titleKey = normEntryTitle(entry.title);
     const sourceIdentity = sourceIdentityForEntry(entry);
+    const period = sectionId === 'career' ? entry.fields.find((field) => field.key === 'period')?.value.trim() ?? '' : '';
     const sourceTitleKey = `${sourceIdentity}\u0000${titleKey}`;
-    const occurrence = occurrenceBySourceAndTitle.get(sourceTitleKey) ?? 0;
-    occurrenceBySourceAndTitle.set(sourceTitleKey, occurrence + 1);
-    return { entry, titleKey, occurrence, slotKey: `${titleKey}\u0000${occurrence}` };
+    const sourceTitlePeriodKey = `${sourceTitleKey}\u0000${normForCompare(period)}`;
+    sourceTitleCounts.set(sourceTitleKey, (sourceTitleCounts.get(sourceTitleKey) ?? 0) + 1);
+    if (period) sourceTitlePeriodCounts.set(sourceTitlePeriodKey, (sourceTitlePeriodCounts.get(sourceTitlePeriodKey) ?? 0) + 1);
+    return { entry, titleKey, sourceIdentity, period, sourceTitleKey, sourceTitlePeriodKey };
+  });
+  const repeatedTitles = new Set(preparedBase.filter((item) => sourceTitleCounts.get(item.sourceTitleKey)! > 1).map((item) => item.titleKey));
+  const ambiguousCareerPeriods = new Set(preparedBase
+    .filter((item) => item.period && sourceTitlePeriodCounts.get(item.sourceTitlePeriodKey)! > 1)
+    .map((item) => `${item.titleKey}\u0000${normForCompare(item.period)}`));
+  const occurrenceBySourceAndTitle = new Map<string, number>();
+  const prepared = preparedBase.map((item) => {
+    const { entry, titleKey, sourceIdentity, period, sourceTitleKey, sourceTitlePeriodKey } = item;
+    const occurrenceKey = sectionId === 'career' && period ? sourceTitlePeriodKey : sourceTitleKey;
+    const occurrence = occurrenceBySourceAndTitle.get(occurrenceKey) ?? 0;
+    occurrenceBySourceAndTitle.set(occurrenceKey, occurrence + 1);
+    let slotIdentity = `${titleKey}\u0000${occurrence}`;
+    if (sectionId === 'career') {
+      if (period) {
+        const normalizedPeriod = normForCompare(period);
+        slotIdentity = ambiguousCareerPeriods.has(`${titleKey}\u0000${normalizedPeriod}`)
+          ? `${titleKey}\u0000period:${normalizedPeriod}\u0000${sourceIdentity}\u0000${occurrence}`
+          : `${titleKey}\u0000period:${normalizedPeriod}`;
+      } else {
+        slotIdentity = repeatedTitles.has(titleKey)
+          ? `${titleKey}\u0000no-period:${sourceIdentity}\u0000${entry.id}`
+          : `${titleKey}\u0000no-period`;
+      }
+    }
+    return { ...item, occurrence, slotKey: slotIdentity };
   });
   const maxOccurrenceByTitle = new Map<string, number>();
   for (const item of prepared) {
@@ -398,9 +452,12 @@ function mergeEntryFields(entries: ResumeEntry[], sectionId: ResumeSectionId, co
         const previousRefs = [...targetField.sourceRefs];
         targetField.sourceRefs = uniqueRefs([...targetField.sourceRefs, ...field.sourceRefs]);
         if (targetField.value !== field.value) {
-          const conflictTitle = (maxOccurrenceByTitle.get(titleKey) ?? 0) > 1
-            ? `${entry.title} · ${entryOccurrence + 1}번째`
-            : entry.title;
+          const careerPeriod = sectionId === 'career' ? entry.fields.find((field) => field.key === 'period')?.value.trim() : undefined;
+          const conflictTitle = careerPeriod
+            ? `${entry.title} · ${careerPeriod}`
+            : (maxOccurrenceByTitle.get(titleKey) ?? 0) > 1
+              ? `${entry.title} · ${entryOccurrence + 1}번째`
+              : entry.title;
           const existingConflict = conflicts.find((conflict) => conflict.sectionId === sectionId &&
             conflict.entryTitle === conflictTitle && conflict.fieldKey === field.key);
           const distinct = existingConflict?.values.some((item) => normForCompare(item.value) === normalizedValue);

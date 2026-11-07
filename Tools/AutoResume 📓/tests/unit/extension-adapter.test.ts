@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, expect, it, beforeEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const commonSource = readFileSync(resolve(process.cwd(), 'extension/src/adapters/common.js'), 'utf8');
 const rememberSource = readFileSync(resolve(process.cwd(), 'extension/src/adapters/remember.js'), 'utf8');
+const contentSource = readFileSync(resolve(process.cwd(), 'extension/src/content.js'), 'utf8');
 
 interface AdapterResult {
   status: string;
@@ -61,6 +62,8 @@ describe('browser extension field adapter', () => {
     loadScript(commonSource);
   });
 
+  afterEach(() => vi.unstubAllGlobals());
+
   it('ignores hidden controls when matching a visible field label', () => {
     document.body.innerHTML = `<form id="resume-editor">${[
       '<div hidden><label for="hidden-company">Company</label><input id="hidden-company"></div>',
@@ -110,6 +113,49 @@ describe('browser extension field adapter', () => {
 
     expect(result.fieldResults.map((field) => field.status)).toEqual(['unsupported', 'unsupported']);
     expect(controls.map((control) => (control as HTMLInputElement).value)).toEqual(['', '']);
+  });
+
+  it('blocks alias mappings that resolve two fields to the same input', () => {
+    document.body.innerHTML = '<form id="resume-editor"><label for="email">이메일</label><input id="email" value="keep-existing"></form>';
+    const control = document.querySelector('#email') as HTMLInputElement;
+    makeVisible(control);
+
+    const result = common().run(request([
+      { id: 'field-korean-email', key: 'email', label: '이메일', targetLabel: '이메일', targetOccurrence: 1, targetCount: 1, value: 'first@example.test' },
+      { id: 'field-english-email', key: 'custom:contact-email', label: 'Contact email', targetLabel: '이메일|Email', targetOccurrence: 1, targetCount: 1, value: 'second@example.test' },
+    ], 'apply'), testAdapter());
+
+    expect(result.fieldResults.map((field) => field.status)).toEqual(['unsupported', 'unsupported']);
+    expect(control.value).toBe('keep-existing');
+  });
+
+  it('requires the inspected form fingerprint to remain unchanged before applying', () => {
+    document.body.innerHTML = '<form id="resume-editor"><label for="resume-company">Company</label><input id="resume-company" value="Resume A"></form>';
+    const control = document.querySelector('#resume-company') as HTMLInputElement;
+    makeVisible(control);
+    let messageListener: ((request: Record<string, unknown>, sender: unknown, sendResponse: (response: unknown) => void) => boolean) | undefined;
+    vi.stubGlobal('chrome', { runtime: { onMessage: { addListener(callback: typeof messageListener) { messageListener = callback; } } } });
+    vi.stubGlobal('AutoResumeSiteAdapters', {
+      jobkorea: { policy: 'user-directed', matchesPage: () => true, findEditorRoot: () => document.querySelector('#resume-editor') },
+    });
+    loadScript(contentSource);
+
+    const inspectionRequest = {
+      ...request([{ id: 'field-company', key: 'organization', label: 'Company', targetLabel: 'Company', targetOccurrence: 1, targetCount: 1, value: 'Proposed Company' }]),
+      type: 'autoresume.sync',
+      inspectionId: 'inspection-a',
+      siteId: 'jobkorea',
+    };
+    let inspectionResponse: { status?: string } = {};
+    messageListener?.(inspectionRequest, {}, (response) => { inspectionResponse = response as { status?: string }; });
+    expect(inspectionResponse.status).toBe('ready');
+
+    control.value = 'Resume B';
+    let applyResponse: { status?: string } = {};
+    messageListener?.({ ...inspectionRequest, mode: 'apply' }, {}, (response) => { applyResponse = response as { status?: string }; });
+
+    expect(applyResponse.status).toBe('manual-step');
+    expect(control.value).toBe('Resume B');
   });
 
   it('accepts only Remember root profile pages with a visible resume-field fingerprint', () => {

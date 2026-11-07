@@ -4,9 +4,9 @@ import BackupControls from '../backup/BackupControls';
 import { importMarkdownFiles, createInitialPreset } from '../import/markdown-import';
 import { shouldAutoImportLocalSources } from '../import/local-source-import';
 import { SECTION_DEFINITIONS, type ImportPreview, type ProfilePreset, type ResumeEntry, type ResumeField, type ResumeSectionId, type ResumeWorkspace, type SectionVariant, type SiteConfig, type SiteId } from '../profile/model';
-import { loadWorkspace, saveWorkspace } from '../profile/repository';
+import { loadWorkspace, saveWorkspace, WorkspaceConflictError } from '../profile/repository';
 import { applyDefaultSiteUrlOverrides, normalizeSiteUrlOverrides } from '../sites/catalog';
-import { createSyncRequest, type SyncRequest, type SyncResult } from '../sync/protocol';
+import { createSyncRequest, syncPayloadMatches, type SyncRequest, type SyncResult } from '../sync/protocol';
 import { sendSyncRequest } from '../sync/extension-client';
 import SyncReviewPanel from '../sync/SyncReviewPanel';
 import PresetEditor from './PresetEditor';
@@ -24,6 +24,10 @@ type SaveState = 'loading' | 'empty' | 'saving' | 'saved' | 'error';
 
 function createId(prefix: string) {
   return `${prefix}-${globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
+}
+
+function nextUpdatedAt(previous: number) {
+  return Math.max(Date.now(), previous + 1);
 }
 
 function copyRef(ref: ResumeField['sourceRefs'][number]) {
@@ -93,11 +97,35 @@ export default function ResumeWorkspacePage() {
   const autoImportAttempted = useRef(false);
   const savedSiteUrlsAttempted = useRef(false);
   const saveGeneration = useRef(0);
+  const persistedUpdatedAt = useRef(0);
+  const saveQueue = useRef(Promise.resolve());
+  const workspaceChannel = useRef<BroadcastChannel | null>(null);
+  const tabInstanceId = useRef(createId('tab'));
+
+  const persistWorkspace = (candidate: ResumeWorkspace, generation: number) => {
+    const write = saveQueue.current.catch(() => undefined).then(async () => {
+      if (candidate.updatedAt <= persistedUpdatedAt.current) return;
+      await saveWorkspace(candidate, persistedUpdatedAt.current);
+      persistedUpdatedAt.current = candidate.updatedAt;
+      workspaceChannel.current?.postMessage({
+        type: 'workspace-saved',
+        sourceTabId: tabInstanceId.current,
+        updatedAt: candidate.updatedAt,
+      });
+    });
+    saveQueue.current = write.then(() => undefined, () => undefined);
+    return write.then(() => {
+      if (generation !== saveGeneration.current) return;
+      setSavedAt(candidate.updatedAt);
+      setSaveState('saved');
+    });
+  };
 
   useEffect(() => {
     let cancelled = false;
     loadWorkspace().then((stored) => {
       if (cancelled) return;
+      persistedUpdatedAt.current = stored?.updatedAt ?? 0;
       setWorkspace(stored);
       setSaveState(stored ? 'saved' : 'empty');
       setSavedAt(stored?.updatedAt ?? null);
@@ -113,6 +141,23 @@ export default function ResumeWorkspacePage() {
   }, []);
 
   useEffect(() => {
+    if (!ready || typeof BroadcastChannel === 'undefined') return;
+    const channel = new BroadcastChannel('autoresume-workspace-updates');
+    workspaceChannel.current = channel;
+    channel.onmessage = (event: MessageEvent<{ type?: string; sourceTabId?: string; updatedAt?: number }>) => {
+      const message = event.data;
+      if (message?.type !== 'workspace-saved' || message.sourceTabId === tabInstanceId.current ||
+        typeof message.updatedAt !== 'number' || message.updatedAt <= persistedUpdatedAt.current) return;
+      setLoadError('다른 AutoResume 탭에서 최신 이력서를 저장했습니다. 현재 편집을 덮어쓰지 않도록 자동 저장이 차단됩니다. JSON 백업 후 새로고침하세요.');
+      setSaveState('error');
+    };
+    return () => {
+      channel.close();
+      workspaceChannel.current = null;
+    };
+  }, [ready]);
+
+  useEffect(() => {
     if (!ready || !workspace || !shouldAutoImportLocalSources(window.location.hostname, window.location.port) || savedSiteUrlsAttempted.current) return;
     savedSiteUrlsAttempted.current = true;
     fetch('/__autoresume/site-urls', { cache: 'no-store' }).then(async (response) => {
@@ -124,7 +169,7 @@ export default function ResumeWorkspacePage() {
         const sites = applyDefaultSiteUrlOverrides(current.sites, overrides);
         const changed = Object.keys(sites).some((siteId) =>
           sites[siteId as SiteId].editUrl !== current.sites[siteId as SiteId].editUrl);
-        return changed ? { ...current, sites, updatedAt: Date.now() } : current;
+        return changed ? { ...current, sites, updatedAt: nextUpdatedAt(current.updatedAt) } : current;
       });
     }).catch(() => {
       // Local URL defaults are optional; saved workspace values remain usable.
@@ -157,15 +202,14 @@ export default function ResumeWorkspacePage() {
   useEffect(() => {
     if (!ready || !workspace) return;
     const generation = ++saveGeneration.current;
+    if (workspace.updatedAt <= persistedUpdatedAt.current) return;
     setSaveState('saving');
     const timer = window.setTimeout(() => {
-      saveWorkspace(workspace).then(() => {
+      persistWorkspace(workspace, generation).catch((error: unknown) => {
         if (generation !== saveGeneration.current) return;
-        setSavedAt(Date.now());
-        setSaveState('saved');
-      }).catch((error: unknown) => {
-        if (generation !== saveGeneration.current) return;
-        setLoadError(error instanceof Error ? error.message : '로컬 저장에 실패했습니다.');
+        setLoadError(error instanceof WorkspaceConflictError
+          ? error.message
+          : error instanceof Error ? error.message : '로컬 저장에 실패했습니다.');
         setSaveState('error');
       });
     }, 300);
@@ -174,11 +218,14 @@ export default function ResumeWorkspacePage() {
 
   useEffect(() => {
     if (!workspace) return;
-    const generation = saveGeneration.current;
     const flushPendingSave = () => {
-      void saveWorkspace(workspace).catch((error: unknown) => {
+      if (workspace.updatedAt <= persistedUpdatedAt.current) return;
+      const generation = ++saveGeneration.current;
+      void persistWorkspace(workspace, generation).catch((error: unknown) => {
         if (generation !== saveGeneration.current) return;
-        setLoadError(error instanceof Error ? error.message : '로컬 저장에 실패했습니다.');
+        setLoadError(error instanceof WorkspaceConflictError
+          ? error.message
+          : error instanceof Error ? error.message : '로컬 저장에 실패했습니다.');
         setSaveState('error');
       });
     };
@@ -224,7 +271,8 @@ export default function ResumeWorkspacePage() {
   const saveInitialWorkspace = () => {
     if (!preview) return;
     if (workspace && !window.confirm('현재 저장된 이력서와 선택안을 새로 가져온 내용으로 교체할까요? JSON 백업을 먼저 만들 수 있습니다.')) return;
-    setWorkspace(createInitialPreset(preview, siteUrlOverrides));
+    const initialWorkspace = createInitialPreset(preview, siteUrlOverrides);
+    setWorkspace({ ...initialWorkspace, updatedAt: nextUpdatedAt(workspace?.updatedAt ?? 0) });
     setPreview(null);
     setShowImporter(false);
     setSyncMessage('첫 기본안과 출처별 대안을 만들었습니다. 변경 내용은 이 브라우저에 자동 저장됩니다.');
@@ -251,7 +299,7 @@ export default function ResumeWorkspacePage() {
   };
 
   const updateWorkspace = (update: (current: ResumeWorkspace) => ResumeWorkspace) => {
-    setWorkspace((current) => current ? { ...update(current), updatedAt: Date.now() } : current);
+    setWorkspace((current) => current ? { ...update(current), updatedAt: nextUpdatedAt(current.updatedAt) } : current);
   };
 
   const selectPreset = (presetId: string) => updateWorkspace((current) => ({ ...current, activePresetId: presetId }));
@@ -369,7 +417,11 @@ export default function ResumeWorkspacePage() {
     try {
       const request = createSyncRequest(workspace, siteId, 'inspect');
       const result = await sendSyncRequest(workspace.extensionId, request);
-      const reviewRequest = { ...request, ...(result.tabId === undefined ? {} : { tabId: result.tabId }) };
+      const reviewRequest = {
+        ...request,
+        ...(result.tabId === undefined ? {} : { tabId: result.tabId }),
+        ...(result.inspectionId === undefined ? {} : { inspectionId: result.inspectionId }),
+      };
       setSyncReview({ request: reviewRequest, result });
       setSyncMessage('사이트 화면 확인이 끝났습니다. 입력 가능한 필드를 확인해 주세요.');
       updateWorkspace((current) => ({
@@ -385,6 +437,12 @@ export default function ResumeWorkspacePage() {
 
   const handleApplySync = async () => {
     if (!workspace || !syncReview?.result.tabId || syncReview.result.status !== 'ready') return;
+    const currentRequest = createSyncRequest(workspace, syncReview.request.siteId, 'inspect');
+    if (!syncPayloadMatches(syncReview.request, currentRequest)) {
+      setSyncReview(null);
+      setSyncMessage('검사 후 이력서 내용, 선택안, 사이트 매핑 또는 편집 링크가 변경되었습니다. 해당 사이트를 다시 확인하세요.');
+      return;
+    }
     setSyncingSiteId(syncReview.request.siteId);
     setSyncMessage('확인한 값만 사이트의 대상 입력란에 넣고 있습니다.');
     try {
@@ -566,7 +624,7 @@ export default function ResumeWorkspacePage() {
         <BackupControls
           workspace={workspace}
           onReplace={(imported) => {
-            setWorkspace({ ...imported, updatedAt: Date.now() });
+            setWorkspace({ ...imported, updatedAt: nextUpdatedAt(workspace?.updatedAt ?? 0) });
             setShowImporter(false);
             setPreview(null);
             setSyncMessage('');
