@@ -44,6 +44,7 @@ public partial class BoardView : UserControl, ITaskView
     public event Action? SelectionChanged;
     public event Action<WorkItem, string>? StatusChangeRequested;
     public event Action<WorkItem, WorkItem>? ParentChangeRequested;
+    public event Action<WorkItem, string>? ParentRemovalRequested;
     public event Action<string>? AddWorkItemRequested;
 
     public BoardView()
@@ -284,8 +285,8 @@ public partial class BoardView : UserControl, ITaskView
                 e.Effects = DragDropEffects.None;
             }
         }
-        else if (item.ParentId is null
-                 && !item.Status.Equals(target.Status.Id, StringComparison.OrdinalIgnoreCase))
+        else if (item.ParentId is not null
+                 || !item.Status.Equals(target.Status.Id, StringComparison.OrdinalIgnoreCase))
         {
             SetDropFeedback(list, null);
             e.Effects = DragDropEffects.Move;
@@ -314,6 +315,11 @@ public partial class BoardView : UserControl, ITaskView
                 && WorkItemHierarchyService.CanReparent(_allItems, item.Id, targetCard.Node.Item.Id))
             {
                 ParentChangeRequested?.Invoke(item, targetCard.Node.Item);
+                moved = true;
+            }
+            else if (targetContainer is null && item.ParentId is not null)
+            {
+                ParentRemovalRequested?.Invoke(item, target.Status.Id);
                 moved = true;
             }
             else if (targetContainer is null && item.ParentId is null

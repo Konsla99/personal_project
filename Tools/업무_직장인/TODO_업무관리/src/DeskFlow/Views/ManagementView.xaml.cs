@@ -28,6 +28,9 @@ public partial class ManagementView : UserControl
         TypeList.Items.Refresh();
         StatusList.Items.Refresh();
         StatusReplacementCombo.Items.Refresh();
+        UpdateTypeControls();
+        UpdateStatusControls();
+        UpdateLabelControls();
         UpdateDraftStatus();
     }
 
@@ -49,7 +52,9 @@ public partial class ManagementView : UserControl
         LabelNameBox.Clear();
         LabelColorPicker.SelectedColor = "#4968E8";
         UpdateTypeControls();
+        UpdateStatusControls();
         UpdateLabelControls();
+        RefreshStatusReplacementOptions();
         UpdateEmptyHints();
         UpdateDraftStatus();
     }
@@ -101,6 +106,18 @@ public partial class ManagementView : UserControl
         UpdateStatusEmptyHint();
         ShowFeedback("업무 상태를 추가했습니다.");
         UpdateDraftStatus();
+    }
+
+    private void NewStatus_Click(object sender, RoutedEventArgs e)
+    {
+        StatusList.SelectedItem = null;
+        StatusNameBox.Clear();
+        StatusColorPicker.SelectedColor = "#4968E8";
+        StatusIsCompletedCheckBox.IsChecked = false;
+        RefreshStatusReplacementOptions();
+        UpdateStatusControls();
+        ClearFeedback();
+        StatusNameBox.Focus();
     }
 
     private void UpdateStatus_Click(object sender, RoutedEventArgs e)
@@ -252,7 +269,14 @@ public partial class ManagementView : UserControl
     private void UpdateStatusControls()
     {
         var selected = StatusList.SelectedItem as TaskStatusDefinition;
-        UpdateStatusButton.IsEnabled = selected is not null;
+        var hasSelection = selected is not null;
+        StatusEditorTitle.Text = LocalizationService.GetText(hasSelection ? "상태 편집" : "상태 추가");
+        NewStatusButton.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
+        AddStatusButton.Visibility = hasSelection ? Visibility.Collapsed : Visibility.Visible;
+        UpdateStatusButton.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
+        DeleteStatusButton.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
+        StatusManagementHint.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
+        UpdateStatusButton.IsEnabled = hasSelection;
         if (selected is null)
         {
             DeleteStatusButton.IsEnabled = false;
@@ -287,9 +311,17 @@ public partial class ManagementView : UserControl
 
         DraftWorkspace.WorkTypes.Add(name);
         TypeList.SelectedItem = name;
-        TypeNameBox.Clear();
         UpdateEmptyHints();
         UpdateDraftStatus();
+    }
+
+    private void NewType_Click(object sender, RoutedEventArgs e)
+    {
+        TypeList.SelectedItem = null;
+        TypeNameBox.Clear();
+        UpdateTypeControls();
+        ClearFeedback();
+        TypeNameBox.Focus();
     }
 
     private void RenameType_Click(object sender, RoutedEventArgs e)
@@ -337,6 +369,7 @@ public partial class ManagementView : UserControl
         foreach (var tab in DraftWorkspace.ViewTabs.Where(tab => tab.TypeFilter?.Equals(name, StringComparison.CurrentCultureIgnoreCase) == true))
             tab.TypeFilter = null;
 
+        TypeList.SelectedItem = null;
         TypeNameBox.Clear();
         UpdateTypeControls();
         UpdateEmptyHints();
@@ -365,10 +398,19 @@ public partial class ManagementView : UserControl
         var label = new TaskLabel { Name = name, Color = LabelColorPicker.SelectedColor };
         DraftWorkspace.Labels.Add(label);
         LabelList.SelectedItem = label;
-        LabelNameBox.Clear();
         UpdateEmptyHints();
         ShowFeedback("라벨을 목록에 추가했습니다.");
         UpdateDraftStatus();
+    }
+
+    private void NewLabel_Click(object sender, RoutedEventArgs e)
+    {
+        LabelList.SelectedItem = null;
+        LabelNameBox.Clear();
+        LabelColorPicker.SelectedColor = "#4968E8";
+        UpdateLabelControls();
+        ClearFeedback();
+        LabelNameBox.Focus();
     }
 
     private void UpdateLabel_Click(object sender, RoutedEventArgs e)
@@ -418,6 +460,7 @@ public partial class ManagementView : UserControl
         foreach (var tab in DraftWorkspace.ViewTabs.Where(tab => tab.LabelFilter?.Equals(name, StringComparison.CurrentCultureIgnoreCase) == true))
             tab.LabelFilter = null;
 
+        LabelList.SelectedItem = null;
         LabelNameBox.Clear();
         LabelColorPicker.SelectedColor = "#4968E8";
         UpdateLabelControls();
@@ -457,6 +500,12 @@ public partial class ManagementView : UserControl
     private void UpdateTypeControls()
     {
         var hasSelection = TypeList.SelectedItem is string;
+        TypeEditorTitle.Text = LocalizationService.GetText(hasSelection ? "유형 편집" : "유형 추가");
+        NewTypeButton.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
+        AddTypeButton.Visibility = hasSelection ? Visibility.Collapsed : Visibility.Visible;
+        RenameTypeButton.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
+        DeleteTypeButton.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
+        TypeManagementHint.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
         RenameTypeButton.IsEnabled = hasSelection;
         DeleteTypeButton.IsEnabled = hasSelection && DraftWorkspace.WorkTypes.Count > 1;
     }
@@ -464,6 +513,12 @@ public partial class ManagementView : UserControl
     private void UpdateLabelControls()
     {
         var hasSelection = LabelList.SelectedItem is TaskLabel;
+        LabelEditorTitle.Text = LocalizationService.GetText(hasSelection ? "라벨 편집" : "라벨 추가");
+        NewLabelButton.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
+        AddLabelButton.Visibility = hasSelection ? Visibility.Collapsed : Visibility.Visible;
+        UpdateLabelButton.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
+        DeleteLabelButton.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
+        LabelManagementHint.Visibility = hasSelection ? Visibility.Visible : Visibility.Collapsed;
         UpdateLabelButton.IsEnabled = hasSelection;
         DeleteLabelButton.IsEnabled = hasSelection;
     }

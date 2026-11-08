@@ -178,4 +178,4 @@ Dates: {5} - {6}{7}
 <data name="L_보드_카드_드롭_하위_업무_안내" xml:space="preserve"><value>Drop a card here to make it a subtask.</value></data><data name="Markdown_Bold" xml:space="preserve"><value>Bold</value></data>
 <data name="Markdown_Highlight" xml:space="preserve"><value>Highlight</value></data>
 <data name="Markdown_Checklist" xml:space="preserve"><value>Checklist</value></data>
-</root>
+<data name="L_새_유형" xml:space="preserve"><value>New type</value></data><data name="L_새_상태" xml:space="preserve"><value>New status</value></data><data name="L_새_라벨" xml:space="preserve"><value>New label</value></data></root>

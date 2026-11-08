@@ -164,6 +164,7 @@ public partial class MainWindow : Window
         {
             boardView.StatusChangeRequested += (item, statusId) => BoardStatusChangeRequested(view, item, statusId);
             boardView.ParentChangeRequested += (item, parent) => BoardParentChangeRequested(view, item, parent);
+            boardView.ParentRemovalRequested += (item, statusId) => BoardParentRemovalRequested(view, item, statusId);
             boardView.AddWorkItemRequested += statusId => BoardAddWorkItemRequested(view, statusId);
         }
         var entry = new ViewEntry(view, definition, isDefault);
@@ -234,6 +235,14 @@ public partial class MainWindow : Window
         Dispatcher.BeginInvoke(() => MoveWorkItemUnderParent(source, item, parent));
     }
 
+    private void BoardParentRemovalRequested(ITaskView source, WorkItem item, string targetStatusId)
+    {
+        if (IsManagementActive() || !ReferenceEquals(_activeEntry?.View, source))
+            return;
+
+        Dispatcher.BeginInvoke(() => RemoveWorkItemParentAndMoveToStatus(source, item, targetStatusId));
+    }
+
     private void MoveWorkItemUnderParent(ITaskView source, WorkItem item, WorkItem parent)
     {
         if (IsManagementActive() || !ReferenceEquals(_activeEntry?.View, source))
@@ -272,6 +281,54 @@ public partial class MainWindow : Window
         if (source is BoardView refreshedBoard)
         {
             refreshedBoard.SetSelectedItem(item.Id);
+            UpdateSelectionButtons();
+            RefreshContextPanel();
+        }
+    }
+
+    private void RemoveWorkItemParentAndMoveToStatus(ITaskView source, WorkItem item, string targetStatusId)
+    {
+        if (IsManagementActive() || !ReferenceEquals(_activeEntry?.View, source))
+            return;
+
+        var candidate = _workspace.Copy();
+        candidate.BindStatusDefinitions();
+        var movedItem = candidate.WorkItems.FirstOrDefault(existing => existing.Id == item.Id);
+        var targetStatus = candidate.Statuses.FirstOrDefault(status =>
+            status.Id.Equals(targetStatusId, StringComparison.OrdinalIgnoreCase));
+        if (movedItem is null || movedItem.ParentId is null || targetStatus is null)
+            return;
+
+        var wasCompleted = movedItem.IsCompleted;
+        movedItem.ParentId = null;
+        movedItem.Status = targetStatus.Id;
+        if (!wasCompleted && targetStatus.IsCompleted)
+            movedItem.CompletedAt = DateTime.Now;
+        else if (wasCompleted && !targetStatus.IsCompleted)
+            movedItem.CompletedAt = null;
+        movedItem.ModifiedAt = DateTime.Now;
+        movedItem.BindStatusDefinition(candidate.Statuses);
+
+        try
+        {
+            _store.Save(candidate);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this,
+                LocalizationService.Format("Settings_SaveFailed",
+                    LocalizationService.GetErrorText(ex.Message)),
+                LocalizationService.GetText("저장 오류"), MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+
+        _workspace.WorkItems = candidate.WorkItems;
+        _workspace.BindStatusDefinitions();
+        RefreshFilterOptions();
+        RefreshViews();
+        if (source is BoardView boardView)
+        {
+            boardView.SetSelectedItem(item.Id);
             UpdateSelectionButtons();
             RefreshContextPanel();
         }

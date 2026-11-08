@@ -178,4 +178,4 @@
 <data name="L_보드_카드_드롭_하위_업무_안내" xml:space="preserve"><value>이 카드 위에 놓으면 하위 업무로 연결합니다.</value></data><data name="Markdown_Bold" xml:space="preserve"><value>굵게</value></data>
 <data name="Markdown_Highlight" xml:space="preserve"><value>강조</value></data>
 <data name="Markdown_Checklist" xml:space="preserve"><value>체크리스트</value></data>
-</root>
+<data name="L_새_유형" xml:space="preserve"><value>새 유형</value></data><data name="L_새_상태" xml:space="preserve"><value>새 상태</value></data><data name="L_새_라벨" xml:space="preserve"><value>새 라벨</value></data></root>
