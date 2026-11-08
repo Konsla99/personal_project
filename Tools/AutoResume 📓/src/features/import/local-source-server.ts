@@ -2,11 +2,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { basename } from 'node:path';
 import type { PreviewServer, Plugin, ViteDevServer } from 'vite';
 import { normalizeSiteUrlOverrides } from '../sites/catalog.ts';
-
-export interface LocalResumeSource {
-  sourceLabel: string;
-  filePath: string;
-}
+import type { LocalResumeSource } from './local-source-config.ts';
 
 type ViteHttpServer = Pick<ViteDevServer, 'middlewares'> | Pick<PreviewServer, 'middlewares'>;
 
@@ -41,6 +37,13 @@ function registerSourceEndpoint(server: ViteHttpServer, sources: readonly LocalR
     if (!isAllowedLocalRequest(request)) {
       response.statusCode = 403;
       response.end('Local AutoResume origin required.');
+      return;
+    }
+
+    if (sources.length === 0) {
+      response.statusCode = 404;
+      setJsonHeaders(response);
+      response.end(JSON.stringify({ error: '지정된 Markdown 파일이 없습니다. 앱에서 각 파일을 직접 선택해 주세요.' }));
       return;
     }
 

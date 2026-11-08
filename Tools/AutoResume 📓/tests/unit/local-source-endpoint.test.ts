@@ -81,6 +81,19 @@ const fixturePath = resolve(process.cwd(), 'tests/fixtures/autoresume-source.md'
 const siteUrlsFixturePath = resolve(process.cwd(), 'tests/fixtures/site-urls.synthetic.json');
 
 describe('local resume source endpoint', () => {
+  it('asks for manual file selection when no local source config is present', async () => {
+    const { handler } = registerPreviewMiddleware([]);
+    const { response } = await dispatch(handler, {
+      url: '/',
+      method: 'GET',
+      headers: { host: 'localhost:4173', origin: 'http://localhost:4173' },
+    });
+
+    expect(response.statusCode).toBe(404);
+    expect(response.headers['cache-control']).toBe('no-store, max-age=0');
+    expect(JSON.parse(response.body)).toEqual({ error: '지정된 Markdown 파일이 없습니다. 앱에서 각 파일을 직접 선택해 주세요.' });
+  });
+
   it('serves local source metadata with no-store headers from the preview server', async () => {
     const { route, handler } = registerPreviewMiddleware([{ sourceLabel: 'Fixture source', filePath: fixturePath }]);
     const { response, passedToNext } = await dispatch(handler, {

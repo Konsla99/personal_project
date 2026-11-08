@@ -7,3 +7,8 @@ resume-data/
 data/private/
 *.autoresume.json
 site-urls.local.json
+autoresume.local.json
+launcher/**/bin/
+launcher/**/obj/
+launcher/**/wwwroot/
+!docs/releases/images/*.png

@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstate
+*.png
+
+
+**/build/
+**/.build/
+
+blog/work/카테고리이미지.md
+APP/StockChart/
