@@ -47,7 +47,7 @@
       <Name>DeskFlow</Name>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
-      <AdditionalProperties>RuntimeIdentifier=win-x64;SelfContained=true;TargetFramework=net10.0-windows10.0.19041.0</AdditionalProperties>
+      <AdditionalProperties>RuntimeIdentifier=win-x64;SelfContained=true;TargetFramework=net8.0-windows10.0.19041.0</AdditionalProperties>
     </ProjectReference>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net451" Version="1.0.3" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.22621.3233" PrivateAssets="all" />

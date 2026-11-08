@@ -30,8 +30,8 @@ if (-not (Test-Path $packageProject)) {
 }
 
 $sdkList = & $DotNetExe --list-sdks 2>&1 | Out-String
-if ($LASTEXITCODE -ne 0 -or $sdkList -notmatch '(?m)^\s*10\.\d+\.\d+') {
-    throw ".NET 10 SDK is required. Pass its dotnet.exe path with -DotNetExe. Installed SDKs:`n$sdkList"
+if ($LASTEXITCODE -ne 0 -or $sdkList -notmatch '(?m)^\s*8\.\d+\.\d+') {
+    throw ".NET 8 SDK is required. Pass its dotnet.exe path with -DotNetExe. Installed SDKs:`n$sdkList"
 }
 
 $vswhere = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe'
@@ -67,9 +67,13 @@ if (-not $makeAppx) {
 
 New-Item -ItemType Directory -Path $artifactRoot -Force | Out-Null
 New-Item -ItemType Directory -Path $buildOutput -Force | Out-Null
-$buildOutputWithSlash = $buildOutput.TrimEnd('\') + '\'
+$buildOutputWithSlash = $buildOutput.TrimEnd('\') + '/'
 $appxTargetsPath = Join-Path $appxTargets.FullName 'AppxPackage'
-$appxTargetsPathWithSlash = $appxTargetsPath.TrimEnd('\') + '\'
+$appxTargetsPathWithSlash = $appxTargetsPath.TrimEnd('\') + '/'
+$msbuild = Join-Path $visualStudioRoot 'MSBuild\Current\Bin\MSBuild.exe'
+if (-not (Test-Path $msbuild)) {
+    throw "Visual Studio MSBuild.exe was not found: $msbuild"
+}
 
 $msbuildProperties = @(
     '-p:Configuration=Release'
@@ -82,15 +86,16 @@ $msbuildProperties = @(
     '-p:UapAppxPackageBuildMode=StoreAndSideload'
     '-p:AppxPackageValidationEnabled=false'
     '-p:AppxBundle=Never'
-    '-p:ImportMicrosoftAppxPackageTargets=true'
-    '-p:TargetFramework=net10.0-windows10.0.19041.0'
+    '-p:ImportMicrosoftAppxPackageTargets=false'
+    '-p:TargetFramework=net8.0-windows10.0.19041.0'
+    "-p:TargetFrameworkSDKToolsDirectory=$appxTargetsPath"
     "-p:WapProjPath=$desktopBridgePath"
     "-p:AppxMSBuildToolsPath=$appxTargetsPathWithSlash"
     "-p:AppxPackageDir=$buildOutputWithSlash"
 )
 
-Write-Host 'Building the self-contained x64 Store package with .NET 10...'
-& $DotNetExe msbuild $packageProject '-t:Clean;Publish' -restore @msbuildProperties '-v:minimal'
+Write-Host 'Building the self-contained x64 Store package with Visual Studio MSBuild and .NET 8...'
+& $msbuild $packageProject '-t:Clean;Build' -restore @msbuildProperties '-v:minimal'
 if ($LASTEXITCODE -ne 0) {
     throw "MSIX build failed with exit code $LASTEXITCODE."
 }
