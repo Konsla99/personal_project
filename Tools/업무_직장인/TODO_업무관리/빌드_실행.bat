@@ -9,8 +9,8 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo Building DeskFlow...
-dotnet build "DeskFlow.sln" --configuration Debug
+echo Building DeskFlow app...
+dotnet build "src\DeskFlow\DeskFlow.csproj" --configuration Debug
 if errorlevel 1 (
     echo Build failed. Review the messages above.
     pause
