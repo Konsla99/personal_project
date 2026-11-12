@@ -68,6 +68,10 @@ if (-not $makeAppx) {
 New-Item -ItemType Directory -Path $artifactRoot -Force | Out-Null
 New-Item -ItemType Directory -Path $buildOutput -Force | Out-Null
 $buildOutputWithSlash = $buildOutput.TrimEnd('\') + '/'
+$generatedUploadPath = Join-Path $buildOutput "DeskFlow.Package_${packageVersion}_x64.msixupload"
+if (Test-Path $generatedUploadPath) {
+    Remove-Item -LiteralPath $generatedUploadPath -Force
+}
 $appxTargetsPath = Join-Path $appxTargets.FullName 'AppxPackage'
 $appxTargetsPathWithSlash = $appxTargetsPath.TrimEnd('\') + '/'
 $msbuild = Join-Path $visualStudioRoot 'MSBuild\Current\Bin\MSBuild.exe'
@@ -100,9 +104,9 @@ if ($LASTEXITCODE -ne 0) {
     throw "MSIX build failed with exit code $LASTEXITCODE."
 }
 
-$generatedUpload = Get-ChildItem $buildOutput -Filter '*.msixupload' -File | Select-Object -First 1
+$generatedUpload = Get-Item -LiteralPath $generatedUploadPath -ErrorAction SilentlyContinue
 if (-not $generatedUpload) {
-    throw "The WAP build completed without producing an .msixupload in $buildOutput"
+    throw "The WAP build completed without producing the expected package for version ${packageVersion}: $generatedUploadPath"
 }
 
 Copy-Item -LiteralPath $generatedUpload.FullName -Destination $uploadPath -Force

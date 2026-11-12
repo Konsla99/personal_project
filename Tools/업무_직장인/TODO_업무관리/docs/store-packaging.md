@@ -2,11 +2,12 @@
 
 ## 현재 상태
 
-- WPF 앱을 .NET 10 Windows 대상으로 빌드한다.
+- WPF 앱과 테스트 하네스는 `net8.0-windows10.0.19041.0`을 대상으로 빌드한다.
 - `src/DeskFlow.Package`의 Windows Application Packaging Project가 Partner Center identity를 사용해 x64 MSIX를 만든다.
-- 최신 로컬 업로드 파일: `artifacts/microsoft-store/Tavlo_1.0.3.0_x64.msixupload` (2026-10-25 빌드, 패키지 identity·버전·실행 파일·지원 언어 확인)
+- 최신 로컬 업로드 파일: `artifacts/microsoft-store/Tavlo_1.0.4.0_x64.msixupload` (2026-11-12 빌드; identity·버전·아키텍처·실행 파일·지원 언어 확인)
 - 현재 공개 Submission 1 버전은 `1.0.1.0`이다. 기존 제품 업데이트인 Submission 2 (`1152921505702226735`)에 `1.0.3.0` 패키지를 업로드해 Partner Center 검증을 통과했다.
-- 소스 패키지 버전은 기존 제출 초안 및 로컬 `1.0.2.0` 파일과 구별되도록 `1.0.3.0`으로 올렸다.
+- 현재 작업 중인 Submission 3 (`1152921505702346172`)에는 .NET 8 대상 `1.0.4.0` 패키지를 2026-11-12에 교체·저장했다. Partner Center 패키지 상태는 `Validated`, Store 목록은 `업데이트됨`이며 인증 제출 전이다.
+- 현재 소스 패키지 버전은 `1.0.4.0`이다. 빌드 스크립트는 버전에 맞는 WAP 출력만 선택해 오래된 업로드 파일을 제출하는 문제를 방지한다.
 - 앱 identity: `Konsla99.Tavlo`
 - 현재 Store 패키지 언어: 한국어 `ko-KR`, 영어 `en-US`. 패키지 빌드 스크립트가 업로드 파일 안의 manifest에서 두 언어를 확인한다.
 - Publisher: `CN=06409E94-4485-4E9D-9EE1-3749DB747A79` (`Konsla99`)
@@ -18,6 +19,7 @@
 - 2026-10-25 확인: .NET 10 SDK 10.0.402로 `Tavlo_1.0.2.0_x64.msixupload`를 새로 빌드했다. 패키지 내부 `.msix`와 `.appxsym`, Store identity, 버전, x64 아키텍처와 실행 파일을 검증했다. Partner Center에는 업로드하지 않았다.
 - 2026-10-25 확인: WPF 실행 파일의 `app.manifest`에 `PerMonitorV2` DPI 인식을 선언하고 `Tavlo_1.0.3.0_x64.msixupload`를 다시 빌드했다. WACK 배포 없는 명령줄 검사의 전체 결과는 `PASS`; DPI 인식 검사는 통과했다. 선택 검사인 차단 실행 파일 분석은 앱의 `Process.Start`와 .NET/WPF 런타임 참조를 보고해 `FAIL`로 표시했으나 전체 결과에는 영향을 주지 않았다. Partner Center에는 업로드하지 않았다.
 - 2026-10-25 확인: `Package.appxmanifest`에 `ko-KR`과 `en-US`를 선언하고 .NET SDK 10.0.402로 x64 `1.0.3.0` `.msixupload`를 재생성했다. 빌드 스크립트가 패키지 identity·버전·아키텍처·실행 파일과 두 지원 언어를 확인했다. Partner Center Submission 2 (`1152921505702226735`)에 업로드한 패키지가 `Validated`로 표시됐다.
+- 2026-11-12 확인: .NET 8 SDK 8.0.200, Visual Studio MSBuild 17.9.5로 x64 `1.0.4.0` `.msixupload`를 빌드했다. 이전 버전 패키지가 남아 있어도 현재 manifest 버전과 일치하는 WAP 출력만 선택하도록 빌드 스크립트를 수정했다. 로컬 identity·버전·아키텍처·실행 파일·지원 언어 검증, localization harness, Partner Center Submission 3 패키지 검증과 초안 저장을 완료했다. 로컬 파일 SHA-256은 `6AA8C70FC6D8224ECAD3FC9A2BE82F1F0142023B8042A3E75FB2348CCF5EF5E8`이다.
 - 2026-10-25 확인: Submission 2에 한국어·영어 listing 설명 및 What's new를 저장했다. 합성 업무 데이터로 촬영한 새 캡처를 각 언어 listing에 추가했다. 기존 한국어 스크린샷 7장에 새 캡처 1장을 더했고, 영어 listing에는 캡처 1장을 등록했다. 언어 관리 화면에서 한국어와 영어 모두 `완료`로 확인했다. 업무·설정 파일은 촬영 후 원본 SHA-256과 일치하게 복원했다. 기존 개인정보 처리방침은 보존했다.
 - 2026-10-25 확인: Partner Center에서 Submission 2 (`1152921505702226735`)를 인증에 제출했다. 제출 후 제품 업데이트가 `인증 중`으로 표시된다. 인증 결과는 아직 나오지 않았으며, 공개 Store 버전은 Submission 1 `1.0.1.0`이다.
 - 로컬 `1.0.3.0` 설치·업데이트·제거·재설치 데이터 보존 검사는 `en-US` manifest 리소스 추가 전 후보에서 수행했다. manifest만 바뀐 최종 이중 언어 패키지의 재설치 검증은 아직 수행하지 않았다.
@@ -26,7 +28,7 @@
 
 ## 패키지 빌드
 
-Visual Studio의 MSIX Packaging Tools와 .NET 10 SDK가 설치된 Windows에서 실행한다.
+Visual Studio의 MSIX Packaging Tools와 .NET 8 SDK가 설치된 Windows에서 실행한다.
 
 ```powershell
 ./scripts/package-store.ps1
