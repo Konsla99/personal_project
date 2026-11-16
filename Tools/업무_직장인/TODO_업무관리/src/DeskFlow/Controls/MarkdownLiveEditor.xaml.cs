@@ -43,6 +43,8 @@ public partial class MarkdownLiveEditor : UserControl
 
     public Func<bool>? BeginEditRequested { get; set; }
 
+    public double EditorHeight { get; set; } = double.NaN;
+
     public event EventHandler? EditingStateChanged;
 
     public event EventHandler<RequestNavigateEventArgs>? MarkdownLinkRequested;
@@ -69,6 +71,17 @@ public partial class MarkdownLiveEditor : UserControl
         _revision++;
         SetEditing(false);
         RenderMarkdown();
+    }
+
+    public bool BeginEdit(bool focusEditor = true)
+    {
+        if (_isEditing)
+            return true;
+        if (!TryBeginParentEdit())
+            return false;
+
+        BeginEditing(new MarkdownSourceRange(0, _markdown.Length), focusEditor);
+        return _isEditing;
     }
 
     public bool CommitPendingEdit()
@@ -279,6 +292,7 @@ public partial class MarkdownLiveEditor : UserControl
     private void Editor_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter
+            || e.ImeProcessedKey == Key.Enter
             || Keyboard.Modifiers != ModifierKeys.None
             || sender is not TextBox editor
             || !ReferenceEquals(editor, _activeEditor))
@@ -462,14 +476,27 @@ public partial class MarkdownLiveEditor : UserControl
             || !IsValidRange(range, _markdown.Length))
             return false;
 
+        var previousRangeEnd = range.Start + range.Length;
         var editorText = NormalizeEditorNewLines(editor.Text);
+        var sourceLengthDelta = editorText.Length - range.Length;
         _markdown = _markdown.Remove(range.Start, range.Length).Insert(range.Start, editorText);
         _activeRange = new MarkdownSourceRange(range.Start, editorText.Length);
+        if (sourceLengthDelta != 0)
+        {
+            _renderedBlocks = _renderedBlocks.Select(block => block.SourceRange.Start >= previousRangeEnd
+                ? new MarkdownRenderedBlock(
+                    block.Element,
+                    new MarkdownSourceRange(
+                        block.SourceRange.Start + sourceLengthDelta,
+                        block.SourceRange.Length))
+                : block).ToList();
+        }
+
         _revision++;
         return true;
     }
 
-    private void BeginEditing(MarkdownSourceRange range)
+    private void BeginEditing(MarkdownSourceRange range, bool restoreCaret = true)
     {
         if (!IsValidRange(range, _markdown.Length))
             return;
@@ -485,7 +512,8 @@ public partial class MarkdownLiveEditor : UserControl
         _revision++;
         SetEditing(true);
         RenderMarkdown();
-        RestoreCaret(_activeEditor, _activeEditor.Text.Length, 0);
+        if (restoreCaret)
+            RestoreCaret(_activeEditor, _activeEditor.Text.Length, 0);
     }
 
     private TextBox CreateEditor(string text)
@@ -493,10 +521,13 @@ public partial class MarkdownLiveEditor : UserControl
         var editor = new TextBox
         {
             Text = text,
+            Height = EditorHeight,
             IsReadOnly = false,
             AcceptsReturn = true,
             TextWrapping = TextWrapping.Wrap,
-            VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
+            VerticalScrollBarVisibility = double.IsNaN(EditorHeight)
+                ? ScrollBarVisibility.Disabled
+                : ScrollBarVisibility.Auto,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
             MinHeight = 28,
             Padding = new Thickness(6, 4, 6, 4),
@@ -524,10 +555,7 @@ public partial class MarkdownLiveEditor : UserControl
             || !IsValidRange(range, _markdown.Length))
             return;
 
-        var selectionStart = editor.SelectionStart;
-        var selectionLength = editor.SelectionLength;
-        if (UpdateMarkdownFromEditor(editor))
-            RenderMarkdown(selectionStart, selectionLength);
+        UpdateMarkdownFromEditor(editor);
     }
 
     private void Editor_LostFocus(object sender, RoutedEventArgs e)
@@ -574,7 +602,7 @@ public partial class MarkdownLiveEditor : UserControl
         bool saved;
         try
         {
-            saved = SaveMarkdownRequested?.Invoke(markdown) == true;
+            saved = SaveMarkdownRequested?.Invoke(markdown) ?? true;
         }
         finally
         {

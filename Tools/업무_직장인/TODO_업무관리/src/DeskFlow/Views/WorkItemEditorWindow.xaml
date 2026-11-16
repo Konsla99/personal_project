@@ -27,9 +27,8 @@
                             <TextBlock Text="{loc:Translate L_업무_제목}" FontWeight="SemiBold" Foreground="#26364D" />
                             <TextBox x:Name="TitleBox" Height="42" Margin="0,6,0,14" FontSize="14" />
                             <TextBlock Text="{loc:Translate L_상세_메모}" FontWeight="SemiBold" Foreground="#26364D" />
-                            <TextBox x:Name="DetailBox" Height="110" Padding="10" Margin="0,6,0,0"
-                                     AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
-                                     VerticalScrollBarVisibility="Auto" />
+                            <controls:MarkdownLiveEditor x:Name="DetailMarkdownEditor" Height="166"
+                                                         EditorHeight="112" Margin="0,6,0,0" />
                         </StackPanel>
                     </Border>
 

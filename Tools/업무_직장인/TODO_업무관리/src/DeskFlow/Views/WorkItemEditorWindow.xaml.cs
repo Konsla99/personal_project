@@ -49,7 +49,8 @@ public partial class WorkItemEditorWindow : Window
         PhaseGrid.ItemsSource = _phases;
         ReferencesGrid.ItemsSource = _references;
         TitleBox.Text = Result.Title;
-        DetailBox.Text = Result.Detail;
+        DetailMarkdownEditor.SetMarkdown(Result.Detail);
+        DetailMarkdownEditor.BeginEdit(focusEditor: false);
         TypeBox.SelectedValue = Result.Type;
         if (TypeBox.SelectedItem is null)
             TypeBox.Text = Result.Type;
@@ -100,8 +101,11 @@ public partial class WorkItemEditorWindow : Window
             return;
         }
 
+        if (!DetailMarkdownEditor.CommitPendingEdit())
+            return;
+
         Result.Title = title;
-        Result.Detail = DetailBox.Text.Trim();
+        Result.Detail = DetailMarkdownEditor.Markdown.Trim();
         var typeText = TypeBox.Text.Trim();
         var selectedType = TypeBox.SelectedItem as WorkTypeOption;
         Result.Type = string.IsNullOrWhiteSpace(typeText)

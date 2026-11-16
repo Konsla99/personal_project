@@ -45,6 +45,19 @@
                             </ContextMenu>
                         </Button.ContextMenu>
                     </Button>
+                    <Button x:Name="SettingsMenuButton" Content="{loc:Translate Settings_Down}"
+                            Click="SettingsMenuButton_Click" Style="{StaticResource ActionButtonStyle}">
+                        <Button.ContextMenu>
+                            <ContextMenu Style="{StaticResource ModernContextMenuStyle}"
+                                         ItemContainerStyle="{StaticResource ModernContextMenuItemStyle}"
+                                         Opened="SettingsContextMenu_Opened">
+                                <MenuItem x:Name="StartupMenuItem"
+                                          Header="{loc:Translate Startup_RunAtLogin}"
+                                          IsCheckable="True" Click="StartupMenuItem_Click"
+                                          ToolTipService.ShowOnDisabled="True" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
                     <Button x:Name="AddTaskButton" Content="{loc:Translate L_Add_새_업무}" Click="AddButton_Click" Style="{StaticResource PrimaryButtonStyle}" />
                     <TextBlock Text="{loc:Translate Ui_Language}" Foreground="#52627A" FontSize="12"
                                VerticalAlignment="Center" Margin="8,0,2,0" />

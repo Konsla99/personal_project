@@ -4,6 +4,7 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Navigation;
 using DeskFlow.Controls;
@@ -199,6 +200,7 @@ public partial class SelectedTaskDetailsPanel : UserControl
         {
             _editingSection = null;
             _editingInlineField = null;
+            NewLabelBox.Clear();
         }
 
         _task = item;
@@ -644,6 +646,37 @@ public partial class SelectedTaskDetailsPanel : UserControl
     private void LabelPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
         => UpdateLabelAssignmentControls();
 
+    private void NewLabelBox_TextChanged(object sender, TextChangedEventArgs e)
+        => UpdateLabelAssignmentControls();
+
+    private void NewLabelBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter)
+            return;
+
+        CreateAndAddLabelButton_Click(sender, e);
+        e.Handled = true;
+    }
+
+    private void CreateAndAddLabelButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_task is null)
+            return;
+
+        var requestedName = NewLabelBox.Text.Trim();
+        if (requestedName.Length == 0)
+            return;
+
+        var existingLabel = _labelCatalog.FirstOrDefault(label =>
+            label.Name.Equals(requestedName, StringComparison.CurrentCultureIgnoreCase));
+        var labelName = existingLabel?.Name ?? requestedName;
+        if (_task.Labels.Contains(labelName, StringComparer.CurrentCultureIgnoreCase))
+            return;
+
+        if (SaveLabelAssignments(_task.Labels.Append(labelName)))
+            NewLabelBox.Clear();
+    }
+
     private void AddLabelButton_Click(object sender, RoutedEventArgs e)
     {
         if (_task is null || LabelPicker.SelectedItem is not TaskLabel selectedLabel
@@ -684,10 +717,16 @@ public partial class SelectedTaskDetailsPanel : UserControl
         var selectedLabel = LabelPicker.SelectedItem as TaskLabel;
         var alreadyAssigned = selectedLabel is not null && _task?.Labels.Contains(
             selectedLabel.Name, StringComparer.CurrentCultureIgnoreCase) == true;
+        var requestedName = NewLabelBox.Text.Trim();
+        var newLabelAlreadyAssigned = requestedName.Length > 0 && _task?.Labels.Contains(
+            requestedName, StringComparer.CurrentCultureIgnoreCase) == true;
 
         LabelPicker.IsEnabled = hasCatalog && _editingSection is null;
         AddLabelButton.IsEnabled = hasCatalog && selectedLabel is not null && !alreadyAssigned
                                    && _editingSection is null;
+        NewLabelBox.IsEnabled = _task is not null && _editingSection is null;
+        CreateAndAddLabelButton.IsEnabled = _task is not null && requestedName.Length > 0
+                                            && !newLabelAlreadyAssigned && _editingSection is null;
         LabelCatalogEmptyText.Visibility = hasCatalog ? Visibility.Collapsed : Visibility.Visible;
     }
 

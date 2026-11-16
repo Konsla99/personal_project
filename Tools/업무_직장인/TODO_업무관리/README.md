@@ -87,12 +87,12 @@ Confluence의 업무 맥락 메모, Jira의 작업·하위 작업·기한 관리
 
 ## 현재 구현 상태
 
-- 구현 기능: 업무 CRUD, 하위 업무, 상태·업무 유형·라벨 관리와 필터, 캘린더·대시보드·목록·카드 보드, 사용자 보기 탭, 색상 기한 단계, 파일·폴더·웹 링크, JSON 백업·복원, CSV 내보내기
+- 구현 기능: 업무 CRUD, 하위 업무, 상태·업무 유형·라벨 관리와 필터, 캘린더·대시보드·목록·카드 보드, 사용자 보기 탭, 색상 기한 단계, 파일·폴더·웹 링크, JSON 백업·복원, CSV 내보내기, 사이드바 새 라벨 생성, 새 업무 Markdown 도구, Windows 로그인 자동 실행 설정
 - 업무 데이터 위치: `%LOCALAPPDATA%\DeskFlow\workspace.json` (`JsonWorkspaceStore` 기준). MSIX manifest는 `Windows.FullTrustApplication`을 선언하므로 Windows의 full-trust 동작상 사용자 프로필 경로를 그대로 사용한다. 1.0.3.0 설치·제거·재설치 실험은 아직 하지 않았다.
 - 개발·테스트 빌드 (.NET 8): `dotnet build src/DeskFlow/DeskFlow.csproj`
-- Store 패키지 빌드: `./scripts/package-store.ps1` (출력: `artifacts/microsoft-store/Tavlo_1.0.3.0_x64.msixupload`)
+- Store 패키지 빌드: `./scripts/package-store.ps1` (출력: `artifacts/microsoft-store/Tavlo_1.0.5.0_x64.msixupload`)
 - 실행: `dotnet run --project src/DeskFlow/DeskFlow.csproj`
-- 설계안: `docs/superpowers/specs/2026-10-08-deskflow-design.md`
-- 기능별 진행 계획: `docs/superpowers/plans/2026-10-08-deskflow-implementation.md`
+- 설계안: `docs/superpowers/specs/2026-11-16-tavlo-1.0.5.0-update-design.md`
+- 기능별 진행 계획: `docs/superpowers/plans/2026-11-16-tavlo-1.0.5.0-update.md`
 
-기능과 로컬 빌드는 완료했지만 UI 흐름을 직접 실행해 확인하지 않았습니다. `tests/LocalizationHarness`는 로컬 저장·JSON 백업·복원 데이터 왕복도 검사합니다. Store 패키지는 로컬 빌드와 Windows App Certification Kit 검사까지 마쳤으며, MSIX 설치 수명주기, UI 흐름, listing 자료와 인증 제출은 [후속 TODO](TODO.md)에 남아 있습니다. 광고 API는 핵심 기능 개발 이후 별도 검토 대상으로 두며 현재 연동하지 않습니다.
+Tavlo 1.0.5.0의 로컬 기능 확인은 사용자가 `빌드_실행.bat`으로 진행합니다. 이번 변경에서는 새 MSIX를 만들거나 Store에 업로드하지 않았습니다. `tests/LocalizationHarness`는 로컬 저장·JSON 백업·복원 데이터 왕복을 검사하며, Store 패키지의 인증·설치 수명주기 확인은 [후속 TODO](TODO.md)에 남아 있습니다. 광고 API는 핵심 기능 개발 이후 별도 검토 대상으로 두며 현재 연동하지 않습니다.

@@ -17,7 +17,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-set "APP_EXE=%~dp0src\DeskFlow\bin\Debug\net8.0-windows\DeskFlow.exe"
+set "APP_EXE=%~dp0src\DeskFlow\bin\Debug\net8.0-windows10.0.19041.0\DeskFlow.exe"
 if not exist "%APP_EXE%" (
     echo Build succeeded, but the application executable was not found:
     echo "%APP_EXE%"

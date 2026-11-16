@@ -6,8 +6,9 @@
 - `src/DeskFlow.Package`의 Windows Application Packaging Project가 Partner Center identity를 사용해 x64 MSIX를 만든다.
 - 최신 로컬 업로드 파일: `artifacts/microsoft-store/Tavlo_1.0.4.0_x64.msixupload` (2026-11-12 빌드; identity·버전·아키텍처·실행 파일·지원 언어 확인)
 - 현재 공개 Submission 1 버전은 `1.0.1.0`이다. 기존 제품 업데이트인 Submission 2 (`1152921505702226735`)에 `1.0.3.0` 패키지를 업로드해 Partner Center 검증을 통과했다.
-- 현재 작업 중인 Submission 3 (`1152921505702346172`)에는 .NET 8 대상 `1.0.4.0` 패키지를 2026-11-12에 교체·저장했다. Partner Center 패키지 상태는 `Validated`, Store 목록은 `업데이트됨`이며 인증 제출 전이다.
-- 현재 소스 패키지 버전은 `1.0.4.0`이다. 빌드 스크립트는 버전에 맞는 WAP 출력만 선택해 오래된 업로드 파일을 제출하는 문제를 방지한다.
+- 2026-11-12 기록: Submission 3 (`1152921505702346172`)에 .NET 8 대상 `1.0.4.0` 패키지를 교체·저장했다. 당시 Partner Center 패키지 상태는 `Validated`, Store 목록은 `업데이트됨`이며 인증 제출 전이었다.
+- 현재 앱·패키지 소스 버전은 `1.0.5.0`이다. 빌드 스크립트는 버전에 맞는 WAP 출력만 선택해 오래된 업로드 파일을 제출하는 문제를 방지한다.
+- 1.0.5.0 MSIX는 아직 생성·업로드하지 않았다. 먼저 사용자가 로컬 `빌드_실행.bat`으로 기능을 확인한다. 이 저장소의 최신 로컬 업로드 파일은 계속 1.0.4.0이다.
 - 앱 identity: `Konsla99.Tavlo`
 - 현재 Store 패키지 언어: 한국어 `ko-KR`, 영어 `en-US`. 패키지 빌드 스크립트가 업로드 파일 안의 manifest에서 두 언어를 확인한다.
 - Publisher: `CN=06409E94-4485-4E9D-9EE1-3749DB747A79` (`Konsla99`)

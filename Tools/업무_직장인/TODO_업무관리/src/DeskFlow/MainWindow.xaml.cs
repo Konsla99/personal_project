@@ -15,6 +15,7 @@ public partial class MainWindow : Window
 {
     private readonly JsonWorkspaceStore _store = new();
     private readonly JsonUserInterfaceSettingsStore _userSettingsStore = new();
+    private readonly StartupRegistrationService _startupRegistrationService = new();
     private UserInterfaceSettings _userSettings = new();
     private WorkspaceData _workspace;
     private readonly List<ViewEntry> _views = [];
@@ -561,6 +562,84 @@ public partial class MainWindow : Window
             return;
         menu.PlacementTarget = DataMenuButton;
         menu.IsOpen = true;
+    }
+
+    private void SettingsMenuButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (SettingsMenuButton.ContextMenu is not { } menu)
+            return;
+
+        menu.PlacementTarget = SettingsMenuButton;
+        menu.IsOpen = true;
+    }
+
+    private async void SettingsContextMenu_Opened(object sender, RoutedEventArgs e)
+    {
+        StartupMenuItem.IsEnabled = false;
+        try
+        {
+            ApplyStartupMenuState(await _startupRegistrationService.GetStateAsync());
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException
+                                   and not StackOverflowException
+                                   and not AccessViolationException)
+        {
+            StartupMenuItem.IsChecked = false;
+            StartupMenuItem.IsEnabled = false;
+            StartupMenuItem.ToolTip = LocalizationService.Format(
+                "Startup_StatusReadFailed",
+                LocalizationService.GetErrorText(ex.Message));
+        }
+    }
+
+    private async void StartupMenuItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not MenuItem menuItem)
+            return;
+
+        var requestedEnabled = menuItem.IsChecked;
+        menuItem.IsEnabled = false;
+        try
+        {
+            var state = await _startupRegistrationService.SetEnabledAsync(requestedEnabled);
+            ApplyStartupMenuState(state);
+            if (state.NoticeKey is not null)
+            {
+                MessageBox.Show(this, LocalizationService.GetText(state.NoticeKey),
+                    LocalizationService.GetText("Settings_Title"), MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException
+                                   and not StackOverflowException
+                                   and not AccessViolationException)
+        {
+            try
+            {
+                ApplyStartupMenuState(await _startupRegistrationService.GetStateAsync());
+            }
+            catch (Exception stateReadException) when (stateReadException is not OutOfMemoryException
+                                                       and not StackOverflowException
+                                                       and not AccessViolationException)
+            {
+                menuItem.IsChecked = !requestedEnabled;
+                menuItem.IsEnabled = false;
+            }
+
+            var message = LocalizationService.Format(
+                "Startup_ChangeFailed",
+                LocalizationService.GetErrorText(ex.Message));
+            MessageBox.Show(this, message, LocalizationService.GetText("설정 저장 오류"),
+                MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
+    private void ApplyStartupMenuState(StartupRegistrationState state)
+    {
+        StartupMenuItem.IsChecked = state.IsEnabled;
+        StartupMenuItem.IsEnabled = state.CanChange;
+        StartupMenuItem.ToolTip = state.NoticeKey is null
+            ? null
+            : LocalizationService.GetText(state.NoticeKey);
     }
 
     private void SelectionChanged()

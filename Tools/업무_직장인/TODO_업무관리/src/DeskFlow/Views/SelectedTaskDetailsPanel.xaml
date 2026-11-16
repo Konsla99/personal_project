@@ -133,9 +133,26 @@
                                     Padding="8,4" />
                         </Grid>
                         <TextBlock x:Name="LabelCatalogEmptyText"
-                                   Text="{loc:Translate L_라벨_목록이_비어_있습니다_관리에서_추가하세요}"
+                                   Text="{loc:Translate Sidebar_NoLabelsCreateBelow}"
                                    Foreground="#8A97A9" FontSize="10" Margin="0,4,0,0"
                                    Visibility="Collapsed" />
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="8" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="NewLabelBox" Grid.Column="0" Height="34"
+                                     ToolTip="{loc:Translate Sidebar_NewLabelName}"
+                                     AutomationProperties.Name="{loc:Translate Sidebar_NewLabelName}"
+                                     TextChanged="NewLabelBox_TextChanged"
+                                     KeyDown="NewLabelBox_KeyDown" />
+                            <Button x:Name="CreateAndAddLabelButton" Grid.Column="2" Content="＋"
+                                    Click="CreateAndAddLabelButton_Click"
+                                    ToolTip="{loc:Translate Sidebar_CreateAndAddLabel}"
+                                    AutomationProperties.Name="{loc:Translate Sidebar_CreateAndAddLabel}"
+                                    Style="{StaticResource ActionButtonStyle}" Padding="8,4" />
+                        </Grid>
                     </StackPanel>
 
                     <Border Background="#F8FAFC" BorderBrush="#E7ECF3" BorderThickness="1"

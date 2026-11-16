@@ -178,4 +178,15 @@ Dates: {5} - {6}{7}
 <data name="L_보드_카드_드롭_하위_업무_안내" xml:space="preserve"><value>Drop a card here to make it a subtask.</value></data><data name="Markdown_Bold" xml:space="preserve"><value>Bold</value></data>
 <data name="Markdown_Highlight" xml:space="preserve"><value>Highlight</value></data>
 <data name="Markdown_Checklist" xml:space="preserve"><value>Checklist</value></data>
-<data name="L_새_유형" xml:space="preserve"><value>New type</value></data><data name="L_새_상태" xml:space="preserve"><value>New status</value></data><data name="L_새_라벨" xml:space="preserve"><value>New label</value></data></root>
+<data name="L_새_유형" xml:space="preserve"><value>New type</value></data><data name="L_새_상태" xml:space="preserve"><value>New status</value></data><data name="L_새_라벨" xml:space="preserve"><value>New label</value></data><data name="Sidebar_NewLabelName" xml:space="preserve"><value>New label name</value></data>
+<data name="Sidebar_CreateAndAddLabel" xml:space="preserve"><value>Create a label and add it to this task.</value></data>
+<data name="Sidebar_NoLabelsCreateBelow" xml:space="preserve"><value>No labels yet. Create one below.</value></data>
+<data name="Settings_Down" xml:space="preserve"><value>Settings ▾</value></data>
+<data name="Startup_RunAtLogin" xml:space="preserve"><value>Run Tavlo at sign-in</value></data>
+<data name="Startup_DisabledByUser" xml:space="preserve"><value>Turn Tavlo back on in Windows Startup Apps or Task Manager.</value></data>
+<data name="Startup_DisabledByPolicy" xml:space="preserve"><value>Automatic startup is blocked by your PC policy.</value></data>
+<data name="Startup_StatusReadFailed" xml:space="preserve"><value>Could not read startup status: {0}</value></data>
+<data name="Startup_ChangeFailed" xml:space="preserve"><value>Could not change startup settings: {0}</value></data>
+<data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
+<data name="Startup_EnabledByPolicy" xml:space="preserve"><value>Automatic startup is enforced by your PC policy and cannot be turned off here.</value></data>
+</root>
