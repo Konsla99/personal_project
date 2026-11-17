@@ -312,6 +312,7 @@
                                 <ContentPresenter x:Name="SelectionContent" Grid.Column="0"
                                                   Content="{TemplateBinding SelectionBoxItem}"
                                                   ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                  ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
                                                   ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
                                                   VerticalAlignment="Center" HorizontalAlignment="Left"
                                                   IsHitTestVisible="False" />
