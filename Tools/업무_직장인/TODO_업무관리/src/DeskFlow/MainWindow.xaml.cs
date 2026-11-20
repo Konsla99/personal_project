@@ -578,6 +578,7 @@ public partial class MainWindow : Window
     {
         StartupToggleButton.IsChecked = null;
         StartupToggleButton.IsEnabled = false;
+        StartupStatusTextBlock.Text = LocalizationService.GetText("Startup_StateChecking");
         try
         {
             ApplyStartupMenuState(await _startupRegistrationService.GetStateAsync());
@@ -588,6 +589,7 @@ public partial class MainWindow : Window
         {
             StartupToggleButton.IsChecked = null;
             StartupToggleButton.IsEnabled = false;
+            StartupStatusTextBlock.Text = LocalizationService.GetText("Startup_StateUnknown");
             StartupToggleButton.ToolTip = LocalizationService.Format(
                 "Startup_StatusReadFailed",
                 LocalizationService.GetErrorText(ex.Message));
@@ -601,6 +603,7 @@ public partial class MainWindow : Window
 
         var requestedEnabled = toggleButton.IsChecked == true;
         toggleButton.IsEnabled = false;
+        StartupStatusTextBlock.Text = LocalizationService.GetText("Startup_StateChanging");
         try
         {
             var state = await _startupRegistrationService.SetEnabledAsync(requestedEnabled);
@@ -625,6 +628,7 @@ public partial class MainWindow : Window
             {
                 toggleButton.IsChecked = null;
                 toggleButton.IsEnabled = false;
+                StartupStatusTextBlock.Text = LocalizationService.GetText("Startup_StateUnknown");
                 toggleButton.ToolTip = LocalizationService.Format(
                     "Startup_StatusReadFailed",
                     LocalizationService.GetErrorText(stateReadException.Message));
@@ -642,6 +646,9 @@ public partial class MainWindow : Window
     {
         StartupToggleButton.IsChecked = state.IsEnabled;
         StartupToggleButton.IsEnabled = state.CanChange;
+        StartupStatusTextBlock.Text = LocalizationService.GetText(state.IsEnabled
+            ? "Startup_StateOn"
+            : "Startup_StateOff");
         StartupToggleButton.ToolTip = state.NoticeKey is null
             ? null
             : LocalizationService.GetText(state.NoticeKey);
