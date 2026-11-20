@@ -51,10 +51,23 @@
                             <ContextMenu Style="{StaticResource ModernContextMenuStyle}"
                                          ItemContainerStyle="{StaticResource ModernContextMenuItemStyle}"
                                          Opened="SettingsContextMenu_Opened">
-                                <MenuItem x:Name="StartupMenuItem"
-                                          Header="{loc:Translate Startup_RunAtLoginUnknown}"
-                                          IsCheckable="True" Click="StartupMenuItem_Click"
-                                          ToolTipService.ShowOnDisabled="True" />
+                                <MenuItem StaysOpenOnClick="True">
+                                    <MenuItem.Header>
+                                        <Grid MinWidth="228">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{loc:Translate Startup_RunAtLogin}"
+                                                       VerticalAlignment="Center" />
+                                            <ToggleButton x:Name="StartupToggleButton" Grid.Column="1"
+                                                          Style="{StaticResource StartupSwitchStyle}"
+                                                          AutomationProperties.Name="{loc:Translate Startup_RunAtLogin}"
+                                                          Click="StartupToggleButton_Click"
+                                                          ToolTipService.ShowOnDisabled="True" />
+                                        </Grid>
+                                    </MenuItem.Header>
+                                </MenuItem>
                             </ContextMenu>
                         </Button.ContextMenu>
                     </Button>

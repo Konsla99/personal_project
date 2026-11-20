@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using Microsoft.Win32;
 using DeskFlow.Models;
@@ -575,7 +576,8 @@ public partial class MainWindow : Window
 
     private async void SettingsContextMenu_Opened(object sender, RoutedEventArgs e)
     {
-        StartupMenuItem.IsEnabled = false;
+        StartupToggleButton.IsChecked = null;
+        StartupToggleButton.IsEnabled = false;
         try
         {
             ApplyStartupMenuState(await _startupRegistrationService.GetStateAsync());
@@ -584,22 +586,21 @@ public partial class MainWindow : Window
                                    and not StackOverflowException
                                    and not AccessViolationException)
         {
-            StartupMenuItem.IsChecked = false;
-            StartupMenuItem.IsEnabled = false;
-            StartupMenuItem.Header = LocalizationService.GetText("Startup_RunAtLoginUnknown");
-            StartupMenuItem.ToolTip = LocalizationService.Format(
+            StartupToggleButton.IsChecked = null;
+            StartupToggleButton.IsEnabled = false;
+            StartupToggleButton.ToolTip = LocalizationService.Format(
                 "Startup_StatusReadFailed",
                 LocalizationService.GetErrorText(ex.Message));
         }
     }
 
-    private async void StartupMenuItem_Click(object sender, RoutedEventArgs e)
+    private async void StartupToggleButton_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuItem menuItem)
+        if (sender is not ToggleButton toggleButton)
             return;
 
-        var requestedEnabled = menuItem.IsChecked;
-        menuItem.IsEnabled = false;
+        var requestedEnabled = toggleButton.IsChecked == true;
+        toggleButton.IsEnabled = false;
         try
         {
             var state = await _startupRegistrationService.SetEnabledAsync(requestedEnabled);
@@ -622,9 +623,11 @@ public partial class MainWindow : Window
                                                        and not StackOverflowException
                                                        and not AccessViolationException)
             {
-                menuItem.IsChecked = !requestedEnabled;
-                menuItem.IsEnabled = false;
-                menuItem.Header = LocalizationService.GetText("Startup_RunAtLoginUnknown");
+                toggleButton.IsChecked = null;
+                toggleButton.IsEnabled = false;
+                toggleButton.ToolTip = LocalizationService.Format(
+                    "Startup_StatusReadFailed",
+                    LocalizationService.GetErrorText(stateReadException.Message));
             }
 
             var message = LocalizationService.Format(
@@ -637,12 +640,9 @@ public partial class MainWindow : Window
 
     private void ApplyStartupMenuState(StartupRegistrationState state)
     {
-        StartupMenuItem.IsChecked = state.IsEnabled;
-        StartupMenuItem.IsEnabled = state.CanChange;
-        StartupMenuItem.Header = LocalizationService.GetText(state.IsEnabled
-            ? "Startup_RunAtLoginOn"
-            : "Startup_RunAtLoginOff");
-        StartupMenuItem.ToolTip = state.NoticeKey is null
+        StartupToggleButton.IsChecked = state.IsEnabled;
+        StartupToggleButton.IsEnabled = state.CanChange;
+        StartupToggleButton.ToolTip = state.NoticeKey is null
             ? null
             : LocalizationService.GetText(state.NoticeKey);
     }
