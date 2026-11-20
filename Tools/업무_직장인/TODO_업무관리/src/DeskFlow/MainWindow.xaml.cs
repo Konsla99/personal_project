@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
@@ -577,8 +578,10 @@ public partial class MainWindow : Window
     private async void SettingsContextMenu_Opened(object sender, RoutedEventArgs e)
     {
         StartupToggleButton.IsChecked = null;
+        StartupToggleButton.Content = "…";
         StartupToggleButton.IsEnabled = false;
         StartupStatusTextBlock.Text = LocalizationService.GetText("Startup_StateChecking");
+        SetStartupToggleDescription(StartupStatusTextBlock.Text);
         try
         {
             ApplyStartupMenuState(await _startupRegistrationService.GetStateAsync());
@@ -588,11 +591,13 @@ public partial class MainWindow : Window
                                    and not AccessViolationException)
         {
             StartupToggleButton.IsChecked = null;
+            StartupToggleButton.Content = "?";
             StartupToggleButton.IsEnabled = false;
             StartupStatusTextBlock.Text = LocalizationService.GetText("Startup_StateUnknown");
-            StartupToggleButton.ToolTip = LocalizationService.Format(
+            var errorText = LocalizationService.Format(
                 "Startup_StatusReadFailed",
                 LocalizationService.GetErrorText(ex.Message));
+            SetStartupToggleDescription(StartupStatusTextBlock.Text, errorText);
         }
     }
 
@@ -602,8 +607,10 @@ public partial class MainWindow : Window
             return;
 
         var requestedEnabled = toggleButton.IsChecked == true;
+        toggleButton.Content = requestedEnabled ? "ON" : "OFF";
         toggleButton.IsEnabled = false;
         StartupStatusTextBlock.Text = LocalizationService.GetText("Startup_StateChanging");
+        SetStartupToggleDescription(StartupStatusTextBlock.Text);
         try
         {
             var state = await _startupRegistrationService.SetEnabledAsync(requestedEnabled);
@@ -627,11 +634,13 @@ public partial class MainWindow : Window
                                                        and not AccessViolationException)
             {
                 toggleButton.IsChecked = null;
+                toggleButton.Content = "?";
                 toggleButton.IsEnabled = false;
                 StartupStatusTextBlock.Text = LocalizationService.GetText("Startup_StateUnknown");
-                toggleButton.ToolTip = LocalizationService.Format(
+                var errorText = LocalizationService.Format(
                     "Startup_StatusReadFailed",
                     LocalizationService.GetErrorText(stateReadException.Message));
+                SetStartupToggleDescription(StartupStatusTextBlock.Text, errorText);
             }
 
             var message = LocalizationService.Format(
@@ -645,13 +654,30 @@ public partial class MainWindow : Window
     private void ApplyStartupMenuState(StartupRegistrationState state)
     {
         StartupToggleButton.IsChecked = state.IsEnabled;
+        StartupToggleButton.Content = state.IsEnabled ? "ON" : "OFF";
         StartupToggleButton.IsEnabled = state.CanChange;
         StartupStatusTextBlock.Text = LocalizationService.GetText(state.IsEnabled
             ? "Startup_StateOn"
             : "Startup_StateOff");
-        StartupToggleButton.ToolTip = state.NoticeKey is null
+        var helpText = LocalizationService.GetText(state.IsEnabled
+            ? "Startup_ToggleHintOn"
+            : "Startup_ToggleHintOff");
+        var noticeText = state.NoticeKey is null
             ? null
             : LocalizationService.GetText(state.NoticeKey);
+        var accessibleName = $"{LocalizationService.GetText("Startup_RunAtLogin")}, {StartupStatusTextBlock.Text}";
+        SetStartupToggleDescription(helpText, noticeText, accessibleName);
+    }
+
+    private void SetStartupToggleDescription(string helpText, string? additionalTooltip = null,
+        string? accessibleName = null)
+    {
+        AutomationProperties.SetName(StartupToggleButton,
+            accessibleName ?? LocalizationService.GetText("Startup_RunAtLogin"));
+        AutomationProperties.SetHelpText(StartupToggleButton, helpText);
+        StartupToggleButton.ToolTip = additionalTooltip is null
+            ? helpText
+            : $"{helpText}{Environment.NewLine}{additionalTooltip}";
     }
 
     private void SelectionChanged()

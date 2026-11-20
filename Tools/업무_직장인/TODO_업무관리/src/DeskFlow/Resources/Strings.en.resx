@@ -183,8 +183,10 @@ Dates: {5} - {6}{7}
 <data name="Sidebar_NoLabelsCreateBelow" xml:space="preserve"><value>No labels yet. Create one below.</value></data>
 <data name="Settings_Down" xml:space="preserve"><value>Settings ▾</value></data>
 <data name="Startup_RunAtLogin" xml:space="preserve"><value>Run Tavlo at sign-in</value></data>
-<data name="Startup_StateOn" xml:space="preserve"><value>Enabled</value></data>
-<data name="Startup_StateOff" xml:space="preserve"><value>Disabled</value></data>
+<data name="Startup_StateOn" xml:space="preserve"><value>Currently on</value></data>
+<data name="Startup_StateOff" xml:space="preserve"><value>Currently off</value></data>
+<data name="Startup_ToggleHintOn" xml:space="preserve"><value>Currently on. Click the switch to turn it off.</value></data>
+<data name="Startup_ToggleHintOff" xml:space="preserve"><value>Currently off. Click the switch to turn it on.</value></data>
 <data name="Startup_StateChecking" xml:space="preserve"><value>Checking...</value></data>
 <data name="Startup_StateChanging" xml:space="preserve"><value>Updating...</value></data>
 <data name="Startup_StateUnknown" xml:space="preserve"><value>Unknown</value></data>

@@ -152,8 +152,8 @@
             </Setter>
         </Style>
         <Style x:Key="StartupSwitchStyle" TargetType="ToggleButton">
-            <Setter Property="Width" Value="42" />
-            <Setter Property="Height" Value="24" />
+            <Setter Property="Width" Value="64" />
+            <Setter Property="Height" Value="30" />
             <Setter Property="Padding" Value="0" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
@@ -161,20 +161,33 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ToggleButton">
-                        <Grid Width="42" Height="24">
+                        <Grid Width="64" Height="30">
                             <Border x:Name="StartupToggleTrack" Background="#B8C2D1"
-                                    BorderBrush="Transparent" BorderThickness="1" CornerRadius="12" />
-                            <Ellipse x:Name="StartupToggleThumb" Width="18" Height="18" Margin="3"
+                                    BorderBrush="Transparent" BorderThickness="1" CornerRadius="15" />
+                            <TextBlock x:Name="StartupToggleLabel" Text="{TemplateBinding Content}"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center" Margin="0,0,8,0"
+                                       FontSize="9" FontWeight="Bold" Foreground="#35455D" />
+                            <Ellipse x:Name="StartupToggleThumb" Width="22" Height="22" Margin="4"
                                      Fill="White" HorizontalAlignment="Left" />
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="StartupToggleTrack" Property="Background"
                                         Value="{StaticResource AccentBrush}" />
+                                <Setter TargetName="StartupToggleTrack" Property="BorderBrush"
+                                        Value="{StaticResource AccentBrush}" />
+                                <Setter TargetName="StartupToggleLabel" Property="HorizontalAlignment" Value="Left" />
+                                <Setter TargetName="StartupToggleLabel" Property="Margin" Value="8,0,0,0" />
+                                <Setter TargetName="StartupToggleLabel" Property="Foreground" Value="White" />
                                 <Setter TargetName="StartupToggleThumb" Property="HorizontalAlignment" Value="Right" />
                             </Trigger>
                             <Trigger Property="IsChecked" Value="{x:Null}">
                                 <Setter TargetName="StartupToggleTrack" Property="Background" Value="#D7DEE8" />
+                                <Setter TargetName="StartupToggleLabel" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="StartupToggleLabel" Property="HorizontalAlignment" Value="Center" />
+                                <Setter TargetName="StartupToggleLabel" Property="Margin" Value="0" />
+                                <Setter TargetName="StartupToggleLabel" Property="Foreground" Value="#52627A" />
                                 <Setter TargetName="StartupToggleThumb" Property="HorizontalAlignment" Value="Center" />
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">

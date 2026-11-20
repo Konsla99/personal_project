@@ -183,8 +183,10 @@
 <data name="Sidebar_NoLabelsCreateBelow" xml:space="preserve"><value>등록된 라벨이 없습니다. 아래에서 새 라벨을 만들 수 있습니다.</value></data>
 <data name="Settings_Down" xml:space="preserve"><value>설정 ▾</value></data>
 <data name="Startup_RunAtLogin" xml:space="preserve"><value>PC 로그인 시 자동 실행</value></data>
-<data name="Startup_StateOn" xml:space="preserve"><value>켜짐</value></data>
-<data name="Startup_StateOff" xml:space="preserve"><value>꺼짐</value></data>
+<data name="Startup_StateOn" xml:space="preserve"><value>현재 켜짐</value></data>
+<data name="Startup_StateOff" xml:space="preserve"><value>현재 꺼짐</value></data>
+<data name="Startup_ToggleHintOn" xml:space="preserve"><value>현재 켜져 있습니다. 스위치를 누르면 꺼집니다.</value></data>
+<data name="Startup_ToggleHintOff" xml:space="preserve"><value>현재 꺼져 있습니다. 스위치를 누르면 켜집니다.</value></data>
 <data name="Startup_StateChecking" xml:space="preserve"><value>확인 중…</value></data>
 <data name="Startup_StateChanging" xml:space="preserve"><value>변경 중…</value></data>
 <data name="Startup_StateUnknown" xml:space="preserve"><value>확인 불가</value></data>

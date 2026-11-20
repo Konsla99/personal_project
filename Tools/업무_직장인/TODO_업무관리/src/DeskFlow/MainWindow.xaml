@@ -53,7 +53,7 @@
                                          Opened="SettingsContextMenu_Opened">
                                 <MenuItem StaysOpenOnClick="True">
                                     <MenuItem.Header>
-                                        <Grid MinWidth="290">
+                                        <Grid MinWidth="320">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
@@ -62,13 +62,14 @@
                                             <TextBlock Text="{loc:Translate Startup_RunAtLogin}"
                                                        VerticalAlignment="Center" />
                                             <TextBlock x:Name="StartupStatusTextBlock" Grid.Column="1"
-                                                       MinWidth="58" Margin="12,0,8,0"
+                                                       MinWidth="80" Margin="12,0,8,0"
                                                        Text="{loc:Translate Startup_StateChecking}"
                                                        TextAlignment="Right" VerticalAlignment="Center"
                                                        FontSize="12" FontWeight="SemiBold"
                                                        Foreground="#52627A" />
                                             <ToggleButton x:Name="StartupToggleButton" Grid.Column="2"
                                                           Style="{StaticResource StartupSwitchStyle}"
+                                                          Content="…"
                                                           AutomationProperties.Name="{loc:Translate Startup_RunAtLogin}"
                                                           Click="StartupToggleButton_Click"
                                                           ToolTipService.ShowOnDisabled="True" />
