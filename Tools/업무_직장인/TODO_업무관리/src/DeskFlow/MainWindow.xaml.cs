@@ -586,6 +586,7 @@ public partial class MainWindow : Window
         {
             StartupMenuItem.IsChecked = false;
             StartupMenuItem.IsEnabled = false;
+            StartupMenuItem.Header = LocalizationService.GetText("Startup_RunAtLoginUnknown");
             StartupMenuItem.ToolTip = LocalizationService.Format(
                 "Startup_StatusReadFailed",
                 LocalizationService.GetErrorText(ex.Message));
@@ -623,6 +624,7 @@ public partial class MainWindow : Window
             {
                 menuItem.IsChecked = !requestedEnabled;
                 menuItem.IsEnabled = false;
+                menuItem.Header = LocalizationService.GetText("Startup_RunAtLoginUnknown");
             }
 
             var message = LocalizationService.Format(
@@ -637,6 +639,9 @@ public partial class MainWindow : Window
     {
         StartupMenuItem.IsChecked = state.IsEnabled;
         StartupMenuItem.IsEnabled = state.CanChange;
+        StartupMenuItem.Header = LocalizationService.GetText(state.IsEnabled
+            ? "Startup_RunAtLoginOn"
+            : "Startup_RunAtLoginOff");
         StartupMenuItem.ToolTip = state.NoticeKey is null
             ? null
             : LocalizationService.GetText(state.NoticeKey);

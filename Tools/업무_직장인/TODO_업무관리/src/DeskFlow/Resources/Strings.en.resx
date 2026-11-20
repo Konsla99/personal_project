@@ -183,6 +183,9 @@ Dates: {5} - {6}{7}
 <data name="Sidebar_NoLabelsCreateBelow" xml:space="preserve"><value>No labels yet. Create one below.</value></data>
 <data name="Settings_Down" xml:space="preserve"><value>Settings ▾</value></data>
 <data name="Startup_RunAtLogin" xml:space="preserve"><value>Run Tavlo at sign-in</value></data>
+<data name="Startup_RunAtLoginOn" xml:space="preserve"><value>Run Tavlo at sign-in: On</value></data>
+<data name="Startup_RunAtLoginOff" xml:space="preserve"><value>Run Tavlo at sign-in: Off</value></data>
+<data name="Startup_RunAtLoginUnknown" xml:space="preserve"><value>Run Tavlo at sign-in: Unknown</value></data>
 <data name="Startup_DisabledByUser" xml:space="preserve"><value>Turn Tavlo back on in Windows Startup Apps or Task Manager.</value></data>
 <data name="Startup_DisabledByPolicy" xml:space="preserve"><value>Automatic startup is blocked by your PC policy.</value></data>
 <data name="Startup_StatusReadFailed" xml:space="preserve"><value>Could not read startup status: {0}</value></data>

@@ -52,7 +52,7 @@
                                          ItemContainerStyle="{StaticResource ModernContextMenuItemStyle}"
                                          Opened="SettingsContextMenu_Opened">
                                 <MenuItem x:Name="StartupMenuItem"
-                                          Header="{loc:Translate Startup_RunAtLogin}"
+                                          Header="{loc:Translate Startup_RunAtLoginUnknown}"
                                           IsCheckable="True" Click="StartupMenuItem_Click"
                                           ToolTipService.ShowOnDisabled="True" />
                             </ContextMenu>
