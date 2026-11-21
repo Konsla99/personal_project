@@ -95,4 +95,4 @@ Confluence의 업무 맥락 메모, Jira의 작업·하위 작업·기한 관리
 - 설계안: `docs/superpowers/specs/2026-11-16-tavlo-1.0.5.0-update-design.md`
 - 기능별 진행 계획: `docs/superpowers/plans/2026-11-16-tavlo-1.0.5.0-update.md`
 
-Tavlo 1.0.5.0의 로컬 기능 확인은 사용자가 `빌드_실행.bat`으로 진행합니다. 이번 변경에서는 새 MSIX를 만들거나 Store에 업로드하지 않았습니다. `tests/LocalizationHarness`는 로컬 저장·JSON 백업·복원 데이터 왕복을 검사하며, Store 패키지의 인증·설치 수명주기 확인은 [후속 TODO](TODO.md)에 남아 있습니다. 광고 API는 핵심 기능 개발 이후 별도 검토 대상으로 두며 현재 연동하지 않습니다.
+Tavlo 1.0.5.0의 로컬 기능 확인은 사용자가 `빌드_실행.bat`으로 진행합니다. 기능 구현 변경 자체에서는 새 MSIX를 만들거나 Store에 업로드하지 않았습니다. 별도 배포 기록에 따르면 1.0.5.0 패키지는 2026-11-20 Submission 4에 업로드·검증·인증 제출됐고, 2026-11-21 게시가 완료됐습니다. `tests/LocalizationHarness`는 로컬 저장·JSON 백업·복원 데이터 왕복을 검사하며, 실제 Store 서명 패키지의 설치 수명주기 확인은 [후속 TODO](TODO.md)에 남아 있습니다. 광고 API는 핵심 기능 개발 이후 별도 검토 대상으로 두며 현재 연동하지 않습니다.

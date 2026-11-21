@@ -1,8 +1,8 @@
 # Tavlo Microsoft Store listing 초안
 
-작성일: 2026-10-25
+작성일: 2026-11-21
 
-상태: 기존 Tavlo 제품의 Partner Center Submission 2 인증 제출 완료. 2026-10-25 현재 `인증 중`이며 인증 통과·게시 전이다. 공개 Store 버전은 Submission 1 `1.0.1.0`이다.
+상태: 2026-11-21 사용자 확인에 따라 Submission 4의 `1.0.5.0` 게시가 완료됐다. 공개 버전은 `1.0.5.0`이다. 1.0.5.0 기능 스크린샷 반영 여부는 별도로 확인하지 않았다.
 
 ## 제품 정보
 
@@ -12,7 +12,7 @@
 | 게시자 표시명 | Konsla99 |
 | 제품 ID | `9N1J43WC24KH` |
 | 앱 identity | `Konsla99.Tavlo` |
-| 버전 | 현재 공개 Submission 1 `1.0.1.0`; 업데이트 Submission 2 `1.0.3.0` |
+| 버전 | 현재 공개 Submission 4 `1.0.5.0` (2026-11-21 사용자 확인); 이전 공개 Submission 1 `1.0.1.0` |
 | 기본 가격 | 무료, 체험판 없음 |
 | 주 범주 | 생산성(Productivity), 하위 범주 없음 |
 | Store listing 언어 | 한국어 (`ko-KR`), 영어 (`en-US`); MSIX 패키지에도 두 언어를 선언하고 언어별 listing을 저장 |
@@ -31,7 +31,9 @@
 
 Tavlo는 업무와 개인 프로젝트를 PC에서 관리하는 Windows 앱입니다. 업무와 하위 업무에 상태와 기한을 지정하고, 목록·카드 보드·월간 캘린더에서 진행 상황을 확인하세요.
 
-업무 상세에는 Markdown 메모, 라벨, 업무 유형, 색상 기한 단계를 추가할 수 있습니다. 관련 파일·폴더 경로와 웹 링크를 연결해 필요한 자료를 빠르게 엽니다. 파일과 폴더는 사용자가 선택한 경로만 저장하며 원본을 복사하지 않습니다.
+업무 상세에는 Markdown 메모, 라벨, 업무 유형, 색상 기한 단계를 추가할 수 있습니다. 사이드바에서 라벨을 만들어 현재 업무에 연결하고, 새 업무를 작성할 때는 굵게·강조·체크리스트 도구를 사용할 수 있습니다. 설정에서 Windows 로그인 시 자동 실행을 켜거나 끌 수 있습니다.
+
+관련 파일·폴더 경로와 웹 링크를 연결해 필요한 자료를 빠르게 엽니다. 파일과 폴더는 사용자가 선택한 경로만 저장하며 원본을 복사하지 않습니다.
 
 업무 데이터는 PC의 사용자 데이터 폴더에 저장됩니다. JSON 백업·복원과 UTF-8 CSV 내보내기를 제공합니다. 계정, 서버 동기화 또는 구독은 필요하지 않습니다. 앱 UI는 한국어와 영어를 지원합니다.
 
@@ -44,23 +46,21 @@ Tavlo는 업무와 개인 프로젝트를 PC에서 관리하는 Windows 앱입�
 - 로컬 JSON 백업·복원 및 UTF-8 CSV 내보내기
 - 저장되는 한국어·영어 UI 선택
 
-## 이번 업데이트 내용 (1.0.3.0)
+## 이번 업데이트 내용 (1.0.5.0)
 
 ### 한국어 — What's new
 
-- 메인 상단에서 한국어와 English를 즉시 바꾸고 선택을 저장합니다. 언어 전환은 화면 문구에만 적용되며 기존 업무와 메모 내용은 그대로 유지됩니다.
-- 필터와 상태 표시를 선택한 언어로 정리해 내부 옵션 이름이 화면에 노출되던 문제를 수정했습니다.
-- 상세 메모를 한 영역에서 Markdown으로 작성하면 바로 렌더링합니다. 체크리스트 `[ ]`와 `[x]`를 눌러 상태를 바꾸고 저장할 수 있으며, 한글 입력기 조합·Enter 줄바꿈·체크박스 잘림 문제를 보완했습니다.
-- 파일이나 폴더를 업무 상세에 끌어 놓으면 원본을 복사하지 않고 경로 참조를 연결합니다. 경로가 바뀐 항목은 다시 연결할 수 있습니다.
-- 카드 보드의 빈 상태 열에서 업무를 빠르게 추가하고, 기한 단계 표시 순서와 고해상도 화면 DPI 인식을 개선했습니다.
+- 사이드바에서 새 라벨을 만들고 현재 업무에 바로 연결할 수 있습니다.
+- 새 업무 작성 화면의 상세 메모에서 굵게, 강조, 체크리스트 도구를 사용할 수 있습니다.
+- 설정 메뉴의 토글 스위치로 PC 로그인 자동 실행을 켜고 끌 수 있으며, 스위치 옆에서 현재 `켜짐`/`꺼짐` 상태를 확인할 수 있습니다.
+- 사이드바 상세 메모를 편집할 때 한국어 조합 입력이 끊기지 않도록 수정했습니다.
 
 ### English — What's new
 
-- Switch between Korean and English instantly from the main screen and keep the selected language after restart. This changes interface text only; existing task and note content stays as entered.
-- Localized filter and status labels so internal option names no longer appear in the interface.
-- Write Markdown in the task detail note area and see it rendered as you type. Checklist boxes can be toggled and saved. Korean IME input, Enter key line breaks, and checkbox clipping have also been corrected.
-- Drop a file or folder onto task details to save a path reference; Tavlo does not copy the original item. Relink a reference when its path changes.
-- Add tasks directly from an empty board column. Deadline phase ordering and high-DPI display recognition have been improved.
+- Create a label in the sidebar and add it to the current task.
+- Use bold, highlight, and checklist tools in the new-task detail editor.
+- Use the Settings switch to enable or disable Tavlo at Windows sign-in and see its current state beside the switch.
+- Korean IME composition is preserved while editing sidebar details.
 
 각 언어별 What's new 본문은 Partner Center의 1,500자 제한 이내다.
 
@@ -72,9 +72,9 @@ Organize tasks, deadlines, notes, and linked files locally on your Windows PC.
 
 ### Description
 
-Tavlo is a Windows app for organizing work and personal projects on this PC. Set statuses and due dates for tasks and subtasks, then review progress in list, board, and monthly calendar views.
+Tavlo is a Windows app for organizing work and personal projects on this PC. Set statuses and due dates for tasks and subtasks, then review progress in list, board, and monthly calendar views. Create labels in the sidebar and attach them to tasks. Use the Settings switch to control whether Tavlo starts when you sign in to Windows.
 
-Add Markdown notes, labels, work types, and color-coded deadline phases. Link relevant files, folders, and web pages to a task. For files and folders, Tavlo saves the path you select and does not copy the source item.
+Add Markdown notes with bold, highlight, and checklist tools, along with work types and color-coded deadline phases. Link relevant files, folders, and web pages to a task. For files and folders, Tavlo saves the path you select and does not copy the source item.
 
 Task data is saved in the local user profile. Export or restore JSON backups and export task lists as UTF-8 CSV. No account, server sync, or subscription is required. The app interface is available in Korean and English.
 
@@ -87,18 +87,17 @@ Task data is saved in the local user profile. Export or restore JSON backups and
 - Back up and restore locally with JSON; export UTF-8 CSV
 - Choose a Korean or English interface with a saved preference
 
-## 스크린샷 계획
+## 스크린샷 현황 및 후속 개선
 
-MSIX 제출 화면의 최소 요구는 데스크톱 스크린샷 1장이고 Microsoft는 4장 이상을 권장한다. 현재 프로젝트에는 패키지 로고만 있으며 Store listing용 스크린샷은 없다. 아래 화면을 실제 앱에서 촬영한다.
+Submission 4의 게시 완료를 확인했다. 기존 `01-calendar.png`는 2026-10-25에 촬영한 1.0.3.0 화면으로 기록되어 있으며, 1.0.5.0의 새 기능을 보여주는 화면으로 교체했는지는 확인하지 않았다. 아래 캡처는 필요하면 다음 listing 갱신 때 사용할 후속 개선안이다.
 
 | 순서 | 화면 | 캡션 초안 |
 | --- | --- | --- |
-| 1 | 업무 목록과 상세 패널 | 업무와 기한, 관련 메모를 한 화면에서 확인 |
-| 2 | 월간 캘린더 | 월간 일정에서 업무별 기한과 단계를 확인 |
-| 3 | 카드 보드 | 상태별 업무와 하위 업무 진행 상황을 정리 |
-| 4 | 업무 상세 | Markdown 메모, 라벨, 하위 업무, 연결 항목을 관리 |
+| 1 | 업무 목록과 라벨 패널 | 사이드바에서 라벨을 만들고 선택 업무에 연결 |
+| 2 | 새 업무 작성 | Markdown 메모에서 굵게·강조·체크리스트 도구 사용 |
+| 3 | 설정 | 로그인 자동 실행 설정과 현재 상태 표시 |
 
-공개용 합성 업무 데이터로 한국어와 영어 화면을 촬영했다. 실제 사용자 업무명이나 파일 경로는 포함하지 않는다. 새 캡처는 데스크톱 PNG 2578×1398 px이며 Partner Center에 한국어 1장, 영어 1장을 추가했다. 한국어 listing은 기존 7장을 포함해 총 8장, 영어 listing은 총 1장이다. Microsoft는 장치별 4장을 권장하지만 현재 두 언어 모두 필수 최소 1장 이상이다.
+공개용 합성 업무 데이터만 사용한다. 실제 사용자 업무명이나 파일 경로는 캡처하거나 업로드하지 않는다. 새 캡처를 만들면 실제 파일과 언어별 등록 상태를 확인해 이 문서에 기록한다.
 
 캡처 파일은 `docs/store-listing-assets/ko-KR/01-calendar.png`, `docs/store-listing-assets/en-US/01-calendar.png`에 보관한다. `%LOCALAPPDATA%\DeskFlow\workspace.json`과 `user-settings.json`은 촬영 직후 원본 바이트를 복원했고, 두 파일의 SHA-256이 촬영 전 값과 일치했다. 패키지에는 `Square150x150Logo.png`, `Square44x44Logo.png`, `StoreLogo.png`가 포함되어 있다.
 
@@ -156,10 +155,11 @@ Privacy or support inquiries: [public support URL or email to be provided]
 
 - [x] 기존 Submission 1에 저장된 개인정보 처리방침 전문을 확인하고 Submission 2에서 보존한다.
 - [x] 공개용 합성 업무로 한국어·영어 스크린샷을 촬영하고 각 listing에 업로드한다. 촬영 뒤 원본 사용자 데이터와 설정의 SHA-256이 일치함을 확인한다.
-- [x] Submission 2 (`1152921505702226735`)에 패키지 `1.0.3.0`, `ko-KR`·`en-US`, 언어별 설명·What's new와 캡처를 저장한다. Partner Center에서 두 언어 listing이 모두 완료이며 패키지는 `Validated`다.
+- [x] 2026-11-20 배포 기록에 Submission 4 `1.0.5.0` 패키지 업로드·검증과 인증 제출이 완료됐다고 적혀 있다.
+- [x] 2026-11-21 사용자 확인: Submission 4 `1.0.5.0` 게시 완료, 현재 공개 버전으로 기록한다.
+- [ ] 1.0.5.0 기능을 보여주는 합성 데이터 스크린샷이 한국어·영어 listing에 반영됐는지 확인하고, 필요하면 다음 listing 갱신 때 업로드한다.
 - [ ] 공개 지원 연락처가 정해지면 선택 입력란에 추가한다. 현재 값은 비어 있다.
-- [x] 2026-10-25 Submission 2 (`1152921505702226735`)를 인증에 제출했다. 현재 Partner Center 상태는 `인증 중`이다.
-- [ ] 인증 결과 확인 후 게시. 인증 통과와 게시 전까지 공개 제품은 Submission 1 상태를 유지한다.
+- [x] 배포 기록상 2026-11-20 Submission 4의 인증 제출을 완료했다.
 
 ## 공식 문서
 
