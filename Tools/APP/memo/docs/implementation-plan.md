@@ -97,20 +97,19 @@
 **Files:**
 - Create: `app/src/main/java/com/vtoree/memo/ui/MemoViewModel.kt`
 - Create: `app/src/main/java/com/vtoree/memo/ui/MemoApp.kt`
-- Create: `app/src/main/java/com/vtoree/memo/ui/labels/LabelHomeScreen.kt`
-- Create: `app/src/main/java/com/vtoree/memo/ui/labels/LabelEditorDialog.kt`
+- Create: `app/src/main/java/com/vtoree/memo/ui/labels/LabelHomeScreen.kt` (includes the label editor dialog)
 - Modify: `app/src/main/java/com/vtoree/memo/MainActivity.kt`
 
 **Interfaces:**
 - Consumes: repository flows and CRUD operations from Task 3.
 - Produces: first screen with only user-created labels, name search/sort, create/edit/delete label, and a schema editor that adds, renames, reorders, and deletes arbitrary fields.
 
-- [ ] Render the empty state without sample labels and show each label's card count and field names.
-- [ ] On label creation, accept an explicit field count and render that many field-name inputs; keep the count synchronized as the user adds or removes rows.
-- [ ] Validate nonempty label/field names; keep stable field IDs when editing an existing schema.
-- [ ] Confirm removal of saved fields and labels, including the affected card data scope.
-- [ ] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
-- [ ] Commit only label flow UI/state as `feat: manage user-defined labels and fields`.
+- [x] Render the empty state without sample labels and show each label's card count and field names.
+- [x] On label creation, accept an explicit field count and render that many field-name inputs; keep the count synchronized as the user adds or removes rows.
+- [x] Validate nonempty label/field names; keep stable field IDs when editing an existing schema.
+- [x] Confirm removal of saved fields and labels, including the affected card data scope.
+- [x] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
+- [x] Commit only label flow UI/state as `feat: manage user-defined labels and fields`.
 
 ### Task 5: Implement label cards, editable detail, memos, and swipe navigation
 
