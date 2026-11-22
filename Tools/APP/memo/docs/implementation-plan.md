@@ -125,11 +125,11 @@
 - Consumes: label schema and repository contracts from Tasks 3–4.
 - Produces: label-scoped card list/search; card add/edit/delete; editable title and all label fields; multiple titled body memos with CRUD; same-label horizontal pager and back-to-list behavior.
 
-- [ ] Keep list ordering title-ascending and filter by literal card title, field name/value, memo title/body.
-- [ ] Initialize new card values for the current label schema and retain blank values for newly added fields.
-- [ ] Confirm card and memo deletion and handle the currently selected card disappearing without a stale page.
-- [ ] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
-- [ ] Commit only card/memo flow UI/state as `feat: add searchable cards and swipeable detail`.
+- [x] Keep list ordering title-ascending and filter by literal card title, field name/value, memo title/body.
+- [x] Initialize new card values for the current label schema and retain blank values for newly added fields.
+- [x] Confirm card and memo deletion and handle the currently selected card disappearing without a stale page.
+- [x] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
+- [x] Commit only card/memo flow UI/state as `feat: add searchable cards and swipeable detail`.
 
 ### Task 6: Package and inspect the installable APK
 

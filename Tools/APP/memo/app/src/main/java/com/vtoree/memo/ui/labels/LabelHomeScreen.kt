@@ -138,7 +138,7 @@ fun LabelHomeScreen(viewModel: MemoViewModel) {
                     items(labels, key = { it.label.id }) { item ->
                         LabelCard(
                             item = item,
-                            onOpen = { viewModel.openLabel(item.label.id) },
+                            onOpen = { viewModel.openLabel(item.label.id, item.label.name) },
                             onEdit = {
                                 editingLabel = item
                                 showEditor = true

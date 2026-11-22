@@ -1,0 +1,275 @@
+package com.vtoree.memo.ui.cards
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.vtoree.memo.data.DetailMemoEntity
+import com.vtoree.memo.data.LabelFieldEntity
+import com.vtoree.memo.ui.CardListEntry
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.snapshotFlow
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CardDetailScreen(
+    labelName: String,
+    selectedCardId: String,
+    cards: List<CardListEntry>,
+    fields: List<LabelFieldEntity>,
+    onShowList: () -> Unit,
+    onSelectCard: (String) -> Unit,
+    onSaveCard: suspend (String?, String, Map<String, String>) -> Unit,
+    onDeleteCard: suspend (String) -> Unit,
+    onSaveMemo: suspend (String?, String, String, String) -> Unit,
+    onDeleteMemo: suspend (String, String) -> Unit,
+) {
+    val selectedIndex = cards.indexOfFirst { it.card.id == selectedCardId }
+    if (selectedIndex < 0 || cards.isEmpty()) return
+
+    val pagerState = rememberPagerState(initialPage = selectedIndex, pageCount = { cards.size })
+    val currentEntry = cards.getOrNull(pagerState.currentPage) ?: cards[selectedIndex]
+    val latestCards by rememberUpdatedState(cards)
+    val latestSelectedCardId by rememberUpdatedState(selectedCardId)
+    val latestOnSelectCard by rememberUpdatedState(onSelectCard)
+    var editingCard by remember { mutableStateOf(false) }
+    var deletingCard by remember { mutableStateOf(false) }
+    var editingMemo by remember { mutableStateOf<DetailMemoEntity?>(null) }
+    var addingMemo by remember { mutableStateOf(false) }
+    var deletingMemo by remember { mutableStateOf<DetailMemoEntity?>(null) }
+    var deleteError by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(selectedCardId, cards) {
+        val page = cards.indexOfFirst { it.card.id == selectedCardId }
+        if (page >= 0 && pagerState.currentPage != page) pagerState.scrollToPage(page)
+    }
+    LaunchedEffect(pagerState) {
+        snapshotFlow { pagerState.currentPage }
+            .distinctUntilChanged()
+            .collect { page ->
+                val currentSelectionIsVisible = latestCards.any { it.card.id == latestSelectedCardId }
+                if (currentSelectionIsVisible) {
+                    latestCards.getOrNull(page)?.card?.id?.let(latestOnSelectCard)
+                }
+            }
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("카드 상세 ${pagerState.currentPage + 1}/${cards.size}") },
+                navigationIcon = {
+                    TextButton(onClick = onShowList, modifier = Modifier.padding(start = 8.dp)) {
+                        Text("← 목록")
+                    }
+                },
+                actions = {
+                    TextButton(onClick = { editingCard = true }) { Text("수정") }
+                    TextButton(onClick = { deleteError = null; deletingCard = true }) { Text("삭제") }
+                },
+            )
+        },
+    ) { padding ->
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
+            key = { page -> cards[page].card.id },
+        ) { page ->
+            val entry = cards[page]
+            CardDetailPage(
+                labelName = labelName,
+                entry = entry,
+                fields = fields,
+                onEditMemo = { editingMemo = it },
+                onAddMemo = { addingMemo = true },
+                onDeleteMemo = { deletingMemo = it; deleteError = null },
+            )
+        }
+    }
+
+    if (editingCard) {
+        CardEditorDialog(
+            labelName = labelName,
+            fields = fields,
+            existing = currentEntry.card,
+            initialValues = currentEntry.values,
+            onDismissRequest = { editingCard = false },
+            onSave = onSaveCard,
+        )
+    }
+
+    if (addingMemo || editingMemo != null) {
+        val memo = editingMemo
+        MemoEditorDialog(
+            existing = memo,
+            onDismissRequest = { addingMemo = false; editingMemo = null },
+            onSave = { memoId, title, body ->
+                onSaveMemo(memoId, currentEntry.card.id, title, body)
+            },
+        )
+    }
+
+    if (deletingCard) {
+        AlertDialog(
+            onDismissRequest = { deletingCard = false; deleteError = null },
+            title = { Text("카드를 삭제할까요?") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("‘${currentEntry.card.title}’ 카드의 정보 값 ${currentEntry.values.size}개와 메모 ${currentEntry.memos.size}개가 함께 삭제됩니다.")
+                    deleteError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        scope.launch {
+                            try {
+                                onDeleteCard(currentEntry.card.id)
+                                deletingCard = false
+                                onShowList()
+                            } catch (failure: Exception) {
+                                deleteError = failure.message ?: "카드를 삭제하지 못했습니다."
+                            }
+                        }
+                    },
+                ) { Text("모두 삭제") }
+            },
+            dismissButton = {
+                TextButton(onClick = { deletingCard = false; deleteError = null }) { Text("취소") }
+            },
+        )
+    }
+
+    deletingMemo?.let { memo ->
+        AlertDialog(
+            onDismissRequest = { deletingMemo = null; deleteError = null },
+            title = { Text("메모를 삭제할까요?") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("‘${memo.title}’ 메모만 삭제됩니다.")
+                    deleteError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        scope.launch {
+                            try {
+                                onDeleteMemo(memo.cardId, memo.id)
+                                deletingMemo = null
+                                deleteError = null
+                            } catch (failure: Exception) {
+                                deleteError = failure.message ?: "메모를 삭제하지 못했습니다."
+                            }
+                        }
+                    },
+                ) { Text("삭제") }
+            },
+            dismissButton = {
+                TextButton(onClick = { deletingMemo = null; deleteError = null }) { Text("취소") }
+            },
+        )
+    }
+}
+
+@Composable
+private fun CardDetailPage(
+    labelName: String,
+    entry: CardListEntry,
+    fields: List<LabelFieldEntity>,
+    onEditMemo: (DetailMemoEntity) -> Unit,
+    onAddMemo: () -> Unit,
+    onDeleteMemo: (DetailMemoEntity) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 20.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Column {
+            Text(labelName, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Text(entry.card.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+        }
+        Text("등록 정보", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        if (fields.isEmpty()) {
+            Text("이 라벨에는 추가 정보 항목이 없습니다.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            fields.forEach { field ->
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(14.dp)) {
+                        Text(field.name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.height(4.dp))
+                        Text(entry.values[field.id].orEmpty().ifBlank { "—" }, style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text("상세 메모 ${entry.memos.size}개", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Button(onClick = onAddMemo) { Text("＋ 메모") }
+        }
+        if (entry.memos.isEmpty()) {
+            Text("등록된 메모가 없습니다.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            entry.memos.forEach { memo ->
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(memo.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.height(6.dp))
+                        Text(memo.body.ifBlank { "내용 없음" }, style = MaterialTheme.typography.bodyMedium)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                        ) {
+                            TextButton(onClick = { onEditMemo(memo) }) { Text("수정") }
+                            TextButton(onClick = { onDeleteMemo(memo) }) { Text("삭제") }
+                        }
+                    }
+                }
+            }
+        }
+        OutlinedButton(onClick = onAddMemo, modifier = Modifier.fillMaxWidth()) {
+            Text("상세 메모 추가")
+        }
+    }
+}
