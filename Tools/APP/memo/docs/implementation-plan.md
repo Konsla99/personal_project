@@ -142,10 +142,10 @@
 - Consumes: complete Android app from Tasks 2–5.
 - Produces: debug APK and concise local build/install instructions.
 
-- [ ] Run `.\gradlew.bat :app:assembleDebug` and copy `app/build/outputs/apk/debug/app-debug.apk` to `outputs/PeopleNotes.apk`.
-- [ ] Inspect the APK archive and package metadata; confirm nonzero file size, package `com.vtoree.memo`, min API 23, and backup exclusion resources.
-- [ ] Review the final changed files and `git diff --check`.
-- [ ] Commit the deliverable and README as `build: package label memo debug APK`.
+- [x] Run `.\gradlew.bat :app:assembleDebug` and copy `app/build/outputs/apk/debug/app-debug.apk` to `outputs/PeopleNotes.apk`.
+- [x] Inspect the APK archive and package metadata; confirm nonzero file size, package `com.vtoree.memo`, min API 23, and backup exclusion resources.
+- [x] Review the final changed files and `git diff --check`.
+- [x] Commit the deliverable and README as `build: package label memo debug APK`.
 
 ## Plan Self-Review
 

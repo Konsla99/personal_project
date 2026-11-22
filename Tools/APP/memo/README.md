@@ -20,6 +20,7 @@ Copy-Item app\build\outputs\apk\debug\app-debug.apk outputs\PeopleNotes.apk
 ```
 
 설치용 APK는 `outputs/PeopleNotes.apk`입니다. 디버그 서명 APK이므로 개발·개인 설치용입니다.
+패키지 ID는 `com.vtoree.memo`이며 Android 6.0(API 23) 이상에서 설치할 수 있습니다.
 
 ## 자료 보관
 
