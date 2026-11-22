@@ -68,11 +68,11 @@
 **Interfaces:**
 - Produces: package `com.vtoree.memo`, Compose application entry point/theme, backup exclusions, and documented file/commit boundaries for later tasks. `MemoDatabase` is produced in Task 3 with the persistence layer.
 
-- [ ] Write `AGENTS.md` with the minimum architecture, small scoped commit rules, build command, and app-specific invariants.
-- [ ] Configure AGP 9.5.2, Gradle 9.6.0, Kotlin 2.4.21, Compose BOM 2026.09.00, Activity Compose 1.13.0, Lifecycle 2.11.1, Room 2.8.5/KSP 2.3.6, JDK 17, `compileSdk 37`, `targetSdk 36`, and `minSdk 23`. Use the documented AGP 9 opt-out flags for built-in Kotlin/new DSL while the versioned Kotlin Android and Compose compiler plugins are paired; these flags require migration before AGP 10.
-- [ ] Configure Room data files to remain in internal app storage; turn off app backup and exclude app data from legacy backup, cloud backup, and device transfer.
-- [ ] Build the empty app with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
-- [ ] Commit only the project skeleton and instructions as `chore: scaffold label memo Android app`.
+- [x] Write `AGENTS.md` with the minimum architecture, small scoped commit rules, build command, and app-specific invariants.
+- [x] Configure AGP 9.5.2, Gradle 9.6.0, Kotlin 2.4.21, Compose BOM 2026.09.00, Activity Compose 1.13.0, Lifecycle 2.11.1, Room 2.8.5/KSP 2.3.6, JDK 17, `compileSdk 37`, `targetSdk 36`, and `minSdk 23`. Use the documented AGP 9 opt-out flags for built-in Kotlin/new DSL while the versioned Kotlin Android and Compose compiler plugins are paired; these flags require migration before AGP 10.
+- [x] Configure Room data files to remain in internal app storage; turn off app backup and exclude app data from legacy backup, cloud backup, and device transfer.
+- [x] Build the app project with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
+- [x] Commit only the project skeleton and instructions as `chore: scaffold label memo Android app`.
 
 ### Task 3: Implement persistent label schemas, cards, values, and memos
 
