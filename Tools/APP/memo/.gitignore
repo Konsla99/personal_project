@@ -1,9 +1,21 @@
+# 아래 항목은 개발 도구의 임시 상태, PC별 설정 또는 다시 생성할 수 있는 산출물입니다.
+# 앱 소스, 리소스, 문서, Gradle Wrapper, 배포용 APK는 제외하지 않습니다.
+
+# Gradle 의존성/태스크 캐시입니다. 빌드 시 다시 생성됩니다.
 .gradle/
+# Kotlin 컴파일러의 증분 빌드 캐시입니다. 소스가 아니며 다시 생성됩니다.
 .kotlin/
+# Android Studio/IntelliJ 개인별 창·플러그인 설정입니다.
 .idea/
+# PC마다 다른 Android SDK 설치 경로입니다. 각 개발 환경에서 별도로 지정합니다.
 local.properties
+# 모듈별 컴파일 결과와 중간 파일입니다. Gradle 빌드가 다시 생성합니다.
 **/build/
+# IDE가 생성하는 모듈 메타데이터입니다. 프로젝트 소스와 설정은 Gradle 파일로 관리합니다.
 *.iml
+# Android Studio에서 만든 화면 캡처 임시 파일입니다.
 captures/
+# Android 외부 네이티브 빌드의 중간 결과입니다.
 .externalNativeBuild/
+# C/C++ 네이티브 빌드 캐시와 중간 결과입니다.
 .cxx/
