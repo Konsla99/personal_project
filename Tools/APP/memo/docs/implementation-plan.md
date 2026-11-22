@@ -44,7 +44,7 @@
 
 - [x] Move the design and copy the approved UI mockup into the app folder.
 - [x] Update the design's status and mockup link to reflect the user's implementation request.
-- [x] Review the plan against every design requirement and commit the docs as `docs: move label memo design into app workspace`.
+- [x] Review the plan against every design requirement and commit the docs as `docs: 라벨 메모 설계와 UI 예시를 앱 폴더로 이동`.
 
 ### Task 2: Add app-local instructions and the minimal Android project skeleton
 
@@ -72,7 +72,7 @@
 - [x] Configure AGP 9.5.2, Gradle 9.6.0, Kotlin 2.4.21, Compose BOM 2026.09.00, Activity Compose 1.13.0, Lifecycle 2.11.1, Room 2.8.5/KSP 2.3.6, JDK 17, `compileSdk 37`, `targetSdk 36`, and `minSdk 23`. Use the documented AGP 9 opt-out flags for built-in Kotlin/new DSL while the versioned Kotlin Android and Compose compiler plugins are paired; these flags require migration before AGP 10.
 - [x] Configure Room data files to remain in internal app storage; turn off app backup and exclude app data from legacy backup, cloud backup, and device transfer.
 - [x] Build the app project with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
-- [x] Commit only the project skeleton and instructions as `chore: scaffold label memo Android app`.
+- [x] Commit only the project skeleton and instructions as `chore: Android 앱 기본 프로젝트와 개발 지침 구성`.
 
 ### Task 3: Implement persistent label schemas, cards, values, and memos
 
@@ -90,7 +90,7 @@
 - [x] Implement transactions for schema edits, card creation/value initialization, card edits, and destructive deletes.
 - [x] Expose ordered snapshots needed by label home and card detail, with card search fields available to the UI layer.
 - [x] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
-- [x] Commit only the persistence layer as `feat: persist custom labels and cards locally`.
+- [x] Commit only the persistence layer as `feat: Room 기반 로컬 데이터 저장소 구현`.
 
 ### Task 4: Implement label home and user-defined schema editing
 
@@ -109,7 +109,7 @@
 - [x] Validate nonempty label/field names; keep stable field IDs when editing an existing schema.
 - [x] Confirm removal of saved fields and labels, including the affected card data scope.
 - [x] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
-- [x] Commit only label flow UI/state as `feat: manage user-defined labels and fields`.
+- [x] Commit only label flow UI/state as `feat: 사용자 정의 라벨과 정보 항목 관리 구현`.
 
 ### Task 5: Implement label cards, editable detail, memos, and swipe navigation
 
@@ -129,7 +129,7 @@
 - [x] Initialize new card values for the current label schema and retain blank values for newly added fields.
 - [x] Confirm card and memo deletion and handle the currently selected card disappearing without a stale page.
 - [x] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
-- [x] Commit only card/memo flow UI/state as `feat: add searchable cards and swipeable detail`.
+- [x] Commit only card/memo flow UI/state as `feat: 라벨별 카드 검색과 상세 메모 기능 구현`.
 
 ### Task 6: Package and inspect the installable APK
 
@@ -145,7 +145,7 @@
 - [x] Run `.\gradlew.bat :app:assembleDebug` and copy `app/build/outputs/apk/debug/app-debug.apk` to `outputs/PeopleNotes.apk`.
 - [x] Inspect the APK archive and package metadata; confirm nonzero file size, package `com.vtoree.memo`, min API 23, and backup exclusion resources.
 - [x] Review the final changed files and `git diff --check`.
-- [x] Commit the deliverable and README as `build: package label memo debug APK`.
+- [x] Commit the deliverable and README as `build: 디버그 APK 생성과 설치 정보 기록`.
 
 ## Plan Self-Review
 
