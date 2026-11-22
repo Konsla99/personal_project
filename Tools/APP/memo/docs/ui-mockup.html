@@ -1,0 +1,192 @@
+<style>
+  .labels-v2 {
+    --ink:#20332d; --muted:#77837b; --line:#e5eae5; --paper:#f5f7f2;
+    --green:#2f6554; --mint:#e6f1e8; --gold:#c28a35; --red:#a94f45;
+    color:var(--ink); font-family:Inter,"Noto Sans KR","Malgun Gothic",sans-serif;
+    max-width:1120px; margin:0 auto; padding:8px 4px 26px;
+  }
+  .labels-v2 * { box-sizing:border-box; }
+  .labels-v2 .intro { text-align:center; margin:4px 0 24px; }
+  .labels-v2 .eyebrow { color:var(--green); font-size:10px; font-weight:850; letter-spacing:.12em; margin:0 0 7px; }
+  .labels-v2 h2 { color:var(--ink); font-size:25px; line-height:1.25; margin:0; }
+  .labels-v2 .intro p { color:var(--muted); font-size:12px; line-height:1.5; margin:8px 0 0; }
+  .labels-v2 .screens { display:grid; grid-template-columns:repeat(2,minmax(280px,1fr)); gap:26px 30px; max-width:790px; margin:0 auto; }
+  .labels-v2 .screen-wrap { min-width:0; }
+  .labels-v2 .screen-caption { display:flex; align-items:center; gap:8px; margin:0 0 9px 8px; color:#56645d; font-size:11px; font-weight:800; }
+  .labels-v2 .screen-caption b { width:21px; height:21px; display:grid; place-items:center; border-radius:50%; background:var(--green); color:#fff; font-size:10px; }
+  .labels-v2 .device { max-width:356px; margin:0 auto; border:8px solid #1d2a25; border-radius:38px; padding:4px; background:#1d2a25; box-shadow:0 18px 38px #20352b24; }
+  .labels-v2 .phone { height:625px; overflow:hidden; border-radius:28px; background:var(--paper); display:flex; flex-direction:column; }
+  .labels-v2 .status { height:27px; padding:7px 17px 0; display:flex; justify-content:space-between; color:#24352e; font-size:9px; font-weight:800; }
+  .labels-v2 .signals { letter-spacing:2px; }
+  .labels-v2 .topbar { display:flex; align-items:center; justify-content:space-between; padding:9px 15px 12px; }
+  .labels-v2 .topbar strong { font-size:16px; font-weight:900; letter-spacing:-.04em; }
+  .labels-v2 .topbar span { color:var(--green); font-size:11px; font-weight:800; }
+  .labels-v2 .circle { width:31px; height:31px; border-radius:11px; display:grid; place-items:center; color:var(--green); background:#fff; font-size:18px; }
+  .labels-v2 .body { flex:1; overflow:auto; padding:0 14px 13px; }
+  .labels-v2 .search { height:40px; border:1px solid var(--line); border-radius:13px; background:#fff; color:#8a958e; display:flex; align-items:center; gap:8px; padding:0 11px; font-size:10px; margin:0 0 11px; }
+  .labels-v2 .search i { color:var(--green); font-style:normal; font-size:17px; }
+  .labels-v2 .row { display:flex; align-items:center; justify-content:space-between; margin:0 1px 10px; }
+  .labels-v2 .row small { color:var(--muted); font-size:9px; }
+  .labels-v2 .sort { border-radius:999px; padding:6px 9px; background:var(--mint); color:var(--green); font-size:9px; font-weight:800; }
+  .labels-v2 .label-card { background:#fff; border:1px solid #e7ece6; border-radius:16px; padding:12px; margin-bottom:9px; box-shadow:0 4px 13px #24372b08; }
+  .labels-v2 .label-head { display:flex; align-items:center; gap:9px; }
+  .labels-v2 .label-icon { width:36px; height:36px; border-radius:12px; flex:0 0 36px; display:grid; place-items:center; color:var(--green); background:#e9f1e8; font-size:14px; font-weight:900; }
+  .labels-v2 .label-title { min-width:0; flex:1; }
+  .labels-v2 .label-title strong { display:block; font-size:12px; font-weight:900; }
+  .labels-v2 .label-title small { display:block; margin-top:3px; color:var(--muted); font-size:8px; }
+  .labels-v2 .more { color:#8b978f; font-size:18px; letter-spacing:1px; }
+  .labels-v2 .schema { margin:9px 0 0 45px; color:#68766d; font-size:8px; line-height:1.45; }
+  .labels-v2 .schema b { color:#9aa59d; font-weight:650; }
+  .labels-v2 .primary { width:100%; height:40px; border:0; border-radius:13px; background:var(--green); color:#fff; font-size:10px; font-weight:850; margin-top:2px; }
+  .labels-v2 .record-note { margin:8px 0 0; padding:8px 9px; border-radius:10px; background:#fbf5e9; color:#79613c; font-size:8px; line-height:1.4; }
+  .labels-v2 .record-note b { color:var(--gold); margin-right:4px; }
+  .labels-v2 .mini-field { display:grid; grid-template-columns:54px 1fr; gap:6px; margin-top:5px; color:#425249; font-size:8px; }
+  .labels-v2 .mini-field b { color:#89948d; font-weight:650; }
+  .labels-v2 .form-label { display:block; color:#68756e; font-size:9px; font-weight:800; margin:12px 0 5px; }
+  .labels-v2 .input { min-height:37px; border:1px solid #e1e8e1; border-radius:11px; background:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 10px; color:#35463d; font-size:10px; }
+  .labels-v2 .count-control { display:flex; align-items:center; gap:11px; }
+  .labels-v2 .count-control b { width:22px; height:22px; display:grid; place-items:center; background:var(--mint); color:var(--green); border-radius:8px; }
+  .labels-v2 .field-row { display:grid; grid-template-columns:24px 1fr 25px; align-items:center; gap:6px; margin-top:6px; }
+  .labels-v2 .field-row small { color:#98a29b; font-size:8px; text-align:center; }
+  .labels-v2 .field-row .input { min-height:33px; }
+  .labels-v2 .remove { color:#b25e53; text-align:center; font-size:15px; }
+  .labels-v2 .add-field { color:var(--green); border:1px dashed #c9d8cb; border-radius:10px; text-align:center; padding:8px; margin-top:8px; font-size:9px; font-weight:800; }
+  .labels-v2 .applies { color:#8b968e; font-size:8px; line-height:1.45; margin:8px 1px 11px; }
+  .labels-v2 .danger { display:block; color:var(--red); text-align:center; font-size:9px; font-weight:800; margin:10px 0 0; }
+  .labels-v2 .backline { display:flex; align-items:center; gap:7px; color:var(--green); font-size:10px; font-weight:800; margin:0 0 10px; }
+  .labels-v2 .profile { display:flex; align-items:center; gap:10px; padding:13px; border-radius:17px; background:linear-gradient(135deg,#e7f1e7,#f0f3e9); margin-bottom:13px; }
+  .labels-v2 .avatar { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border-radius:14px; background:#dcebdc; color:var(--green); font-size:17px; font-weight:900; }
+  .labels-v2 .profile strong { font-size:15px; font-weight:900; }
+  .labels-v2 .badge { display:inline-block; margin-top:4px; padding:3px 7px; border-radius:999px; background:#fff; color:var(--green); font-size:8px; font-weight:800; }
+  .labels-v2 .section-title { display:flex; justify-content:space-between; align-items:center; margin:12px 1px 7px; }
+  .labels-v2 .section-title strong { font-size:10px; }
+  .labels-v2 .section-title span { color:var(--green); font-size:8px; font-weight:800; }
+  .labels-v2 .details { background:#fff; border:1px solid #e7ece6; border-radius:14px; padding:4px 10px; }
+  .labels-v2 .detail-row { display:grid; grid-template-columns:65px 1fr; gap:5px; border-bottom:1px solid #eff2ee; padding:7px 0; font-size:8px; line-height:1.4; }
+  .labels-v2 .detail-row:last-child { border-bottom:0; }
+  .labels-v2 .detail-row b { color:#89948d; font-weight:700; }
+  .labels-v2 .detail-row span { color:#39493f; }
+  .labels-v2 .memo { background:#fff; border:1px solid #ece9df; border-radius:12px; padding:9px 10px; margin-bottom:7px; }
+  .labels-v2 .memo small { color:#a08a62; font-size:7px; }
+  .labels-v2 .memo strong { display:block; font-size:9px; margin:4px 0; }
+  .labels-v2 .memo p { color:#707a72; font-size:8px; line-height:1.45; margin:0; }
+  .labels-v2 .pager { display:flex; align-items:center; justify-content:space-between; border-top:1px solid #e7ebe5; padding:8px 14px 10px; background:#fbfcf9; color:var(--green); }
+  .labels-v2 .pager b { width:26px; height:26px; display:grid; place-items:center; border-radius:50%; background:var(--mint); font-size:16px; }
+  .labels-v2 .pager span { text-align:center; color:#819087; font-size:7px; line-height:1.5; }
+  .labels-v2 .bottom-note { color:#76837b; font-size:9px; line-height:1.55; text-align:center; max-width:790px; margin:18px auto 0; }
+  .labels-v2 .bottom-note strong { color:var(--green); }
+  @media(max-width:720px) {
+    .labels-v2 .screens { grid-template-columns:1fr; gap:22px; }
+    .labels-v2 h2 { font-size:21px; }
+  }
+</style>
+
+<div class="labels-v2">
+  <header class="intro">
+    <div class="eyebrow">CUSTOM LABELS · ANDROID UI PREVIEW</div>
+    <h2>첫 화면은 사용자가 만든 라벨 목록</h2>
+    <p>라벨 종류와 정보 항목을 먼저 정하고, 각 라벨 아래에 여러 데이터 카드를 만듭니다.</p>
+  </header>
+
+  <div class="screens">
+    <section class="screen-wrap">
+      <div class="screen-caption"><b>1</b> 첫 화면 · 라벨별로 확인</div>
+      <div class="device"><div class="phone">
+        <div class="status"><span>9:41</span><span class="signals">● ◔ ▰</span></div>
+        <div class="topbar"><strong>내 라벨</strong><span>관리</span></div>
+        <div class="body">
+          <div class="search"><i>⌕</i>라벨 이름 검색</div>
+          <div class="row"><small>내가 만든 라벨 3개</small><span class="sort">가나다순&nbsp;⌄</span></div>
+          <article class="label-card">
+            <div class="label-head"><div class="label-icon">지</div><div class="label-title"><strong>지인</strong><small>카드 12개</small></div><span class="more">···</span></div>
+            <div class="schema"><b>정보 3개</b>　주소 · 전화번호 · 생년월일</div>
+          </article>
+          <article class="label-card">
+            <div class="label-head"><div class="label-icon" style="background:#f5ede3;color:#936a3a">거</div><div class="label-title"><strong>거래처</strong><small>카드 4개</small></div><span class="more">···</span></div>
+            <div class="schema"><b>정보 3개</b>　담당자 · 지역 · 계약일</div>
+          </article>
+          <article class="label-card">
+            <div class="label-head"><div class="label-icon" style="background:#ece9f6;color:#65558b">책</div><div class="label-title"><strong>읽을 책</strong><small>카드 8개</small></div><span class="more">···</span></div>
+            <div class="schema"><b>정보 2개</b>　저자 · 읽은 날짜</div>
+          </article>
+          <button class="primary">＋ 새 라벨 만들기</button>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="screen-wrap">
+      <div class="screen-caption"><b>2</b> 라벨 안 · 카드 목록</div>
+      <div class="device"><div class="phone">
+        <div class="status"><span>9:41</span><span class="signals">● ◔ ▰</span></div>
+        <div class="topbar"><span>‹ 라벨</span><strong>지인</strong><span>···</span></div>
+        <div class="body">
+          <div class="row"><small>항목 3개 · 카드별 값</small><span class="sort">라벨 설정</span></div>
+          <div class="search"><i>⌕</i>카드 이름, 정보, 메모 검색</div>
+          <article class="label-card">
+            <div class="label-head"><div class="label-icon">김</div><div class="label-title"><strong>김하늘</strong><small>상세 메모 2개</small></div><span class="more">›</span></div>
+            <div class="mini-field"><b>주소</b><span>서울시 마포구</span></div>
+            <div class="mini-field"><b>전화번호</b><span>010-0000-0000</span></div>
+            <div class="mini-field"><b>생년월일</b><span>1997년 3월 12일</span></div>
+            <div class="record-note"><b>상세 메모</b>다음 만남에 책 모임 작품 추천하기</div>
+          </article>
+          <article class="label-card">
+            <div class="label-head"><div class="label-icon" style="background:#f4ebdf;color:#947045">박</div><div class="label-title"><strong>박도윤</strong><small>상세 메모 1개</small></div><span class="more">›</span></div>
+            <div class="mini-field"><b>주소</b><span>부산시 해운대구</span></div>
+            <div class="mini-field"><b>전화번호</b><span>010-0000-0000</span></div>
+            <div class="mini-field"><b>생년월일</b><span>1994년 8월 5일</span></div>
+            <div class="record-note"><b>상세 메모</b>자전거 코스 추천해 주기</div>
+          </article>
+          <button class="primary">＋ 이 라벨에 카드 추가</button>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="screen-wrap">
+      <div class="screen-caption"><b>3</b> 라벨 설정 · 항목 개수와 이름 직접 입력</div>
+      <div class="device"><div class="phone">
+        <div class="status"><span>9:41</span><span class="signals">● ◔ ▰</span></div>
+        <div class="topbar"><span>‹ 취소</span><strong>라벨 설정</strong><span>저장</span></div>
+        <div class="body">
+          <label class="form-label">라벨 이름</label>
+          <div class="input">프로젝트</div>
+          <label class="form-label">등록할 정보 개수</label>
+          <div class="input"><span>항목 수</span><span class="count-control"><b>−</b><strong>3</strong><b>＋</b></span></div>
+          <label class="form-label">정보 항목 이름</label>
+          <div class="field-row"><small>01</small><div class="input">담당자</div><span class="remove">×</span></div>
+          <div class="field-row"><small>02</small><div class="input">시작일</div><span class="remove">×</span></div>
+          <div class="field-row"><small>03</small><div class="input">진행 상태</div><span class="remove">×</span></div>
+          <div class="add-field">＋ 정보 항목 추가</div>
+          <p class="applies">여기서 정한 항목 구성은 ‘프로젝트’ 라벨 아래 모든 카드에 적용됩니다. 항목을 삭제하면 기존 카드의 해당 값도 함께 삭제됩니다.</p>
+          <button class="primary">변경 저장</button>
+          <span class="danger">라벨 삭제</span>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="screen-wrap">
+      <div class="screen-caption"><b>4</b> 카드 상세 · 메모와 좌우 이동</div>
+      <div class="device"><div class="phone">
+        <div class="status"><span>9:41</span><span class="signals">● ◔ ▰</span></div>
+        <div class="topbar"><span>‹ 카드 목록</span><strong>상세 카드</strong><span>···</span></div>
+        <div class="body">
+          <div class="profile"><div class="avatar">김</div><div><strong>김하늘</strong><br><span class="badge">지인 라벨</span></div></div>
+          <div class="section-title"><strong>등록 정보</strong><span>수정</span></div>
+          <div class="details">
+            <div class="detail-row"><b>주소</b><span>서울시 마포구</span></div>
+            <div class="detail-row"><b>전화번호</b><span>010-0000-0000</span></div>
+            <div class="detail-row"><b>생년월일</b><span>1997년 3월 12일</span></div>
+          </div>
+          <div class="section-title"><strong>상세 메모 2개</strong><span>＋ 추가</span></div>
+          <article class="memo"><small>다음 만남 · 11월 18일</small><strong>책 모임 작품 추천하기</strong><p>최근 읽은 에세이가 좋았다고 했다. 다음에 제목을 물어보기.</p></article>
+          <article class="memo"><small>좋아하는 것 · 11월 10일</small><strong>커피와 산책</strong><p>조용한 카페와 한강 산책을 좋아함.</p></article>
+          <span class="danger">이 카드 삭제</span>
+        </div>
+        <div class="pager"><b>‹</b><span>지인 라벨 안에서<br>좌우로 밀어 이전·다음 카드</span><b>›</b></div>
+      </div></div>
+    </section>
+  </div>
+
+  <p class="bottom-note"><strong>‘지인’, ‘거래처’, ‘읽을 책’과 정보 항목은 모두 사용자가 만든 예시입니다.</strong><br>
+    기본 라벨 종류나 기본 정보 항목은 두지 않습니다. 라벨·카드·항목·메모 삭제에는 확인 절차를 두고, 라벨 삭제는 그 안의 카드와 메모도 함께 지웁니다.<br>
+    앱 데이터는 Android 앱 전용 내부 저장소에 둡니다. 앱을 제거하면 시스템이 앱 데이터베이스를 지우며, 앱 밖에 남는 백업 파일은 만들지 않는 안입니다.</p>
+</div>

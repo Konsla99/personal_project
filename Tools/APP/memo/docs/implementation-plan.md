@@ -1,0 +1,156 @@
+# User-Defined Label Memo App Implementation Plan
+
+> **For agentic workers:** Follow this plan task by task. Commit each completed task with only its listed files.
+
+**Goal:** Build a Korean Android app where users define arbitrary label types and their fields, store searchable cards and memos under each label, and receive an installable debug APK.
+
+**Architecture:** Use one Android application module. Keep Room persistence and transactions in `data/`, user flows in `ui/` grouped by labels and cards, and app-wide navigation/state in a small root composable and ViewModel. Store all user data in Room under app-private internal storage and disable cloud/device-transfer backup.
+
+**Tech Stack:** Kotlin 2.4.21, Jetpack Compose Material 3, Activity Compose 1.13.0, Room 2.8.5 with KSP 2.3.6, Android Gradle Plugin 9.5.2, Gradle 9.6.0, JDK 17.
+
+**Spec:** `Tools/APP/memo/docs/design.md`
+
+## Global Constraints
+
+- The user creates every label name and every field name; the app ships with no preset label or field.
+- During label creation the user enters the number of information fields and names each one; editing a saved label lets the user add, rename, reorder, or delete any field.
+- A card title is required and separate from the user-defined fields of its label.
+- Adding, renaming, reordering, or deleting any chosen field applies to the shared schema for that label; deleting a field also removes its values from all cards under that label after confirmation.
+- Deleting a label removes its cards, field values, and memos; deleting a card removes its values and memos; confirm destructive actions.
+- Search and sort labels by name; search cards by title, field name/value, and memo title/body; detail swipes stay within the selected label's current card ordering.
+- Keep all records in Room in app-private internal storage, disable backup/restore for cloud and device transfer, and create no external backup file.
+- Minimum Android version is API 23. Produce a debug-signed APK at `Tools/APP/memo/outputs/PeopleNotes.apk`.
+- Keep source, project guidance, design, implementation plan, UI mockup, and APK under `Tools/APP/memo`.
+
+## Review Focus
+
+- Blank or whitespace-only label, field, card, and memo titles: reject saving and keep the editor open.
+- Add, rename, reorder, and delete a middle field after cards already exist: preserve remaining field identities and values; remove only the deleted field's values after confirmation.
+- Search text containing Korean, quotes, `%`, `_`, or whitespace: match literal text and keep filtering predictable.
+- Delete the currently viewed card or label: return to a valid screen without a stale detail or pager index.
+- Empty database and empty search results: show actionable empty states and no seeded example labels.
+
+---
+
+### Task 1: Relocate the approved design and capture the implementation plan
+
+**Files:**
+- Move: `docs/superpowers/specs/2026-11-21-people-notes-android-design.md` to `Tools/APP/memo/docs/design.md`
+- Create: `Tools/APP/memo/docs/ui-mockup.html`
+- Create: `Tools/APP/memo/docs/implementation-plan.md`
+
+**Interfaces:**
+- Produces: the agreed behavior and UI reference used by every later task.
+
+- [x] Move the design and copy the approved UI mockup into the app folder.
+- [x] Update the design's status and mockup link to reflect the user's implementation request.
+- [x] Review the plan against every design requirement and commit the docs as `docs: move label memo design into app workspace`.
+
+### Task 2: Add app-local instructions and the minimal Android project skeleton
+
+**Files:**
+- Create: `Tools/APP/memo/AGENTS.md`
+- Create: `Tools/APP/memo/README.md`
+- Create: `Tools/APP/memo/.gitignore`
+- Create: `Tools/APP/memo/gradle.properties`
+- Create: `Tools/APP/memo/settings.gradle.kts`
+- Create: `Tools/APP/memo/build.gradle.kts`
+- Create: `Tools/APP/memo/gradle/libs.versions.toml`
+- Create: `Tools/APP/memo/gradle/wrapper/gradle-wrapper.properties` and wrapper scripts/JAR
+- Create: `Tools/APP/memo/app/build.gradle.kts`
+- Create: `Tools/APP/memo/app/src/main/AndroidManifest.xml`
+- Create: `Tools/APP/memo/app/src/main/res/xml/backup_rules.xml`
+- Create: `Tools/APP/memo/app/src/main/res/xml/data_extraction_rules.xml`
+- Create: `Tools/APP/memo/app/src/main/res/values/strings.xml` and `styles.xml`
+- Create: `Tools/APP/memo/app/src/main/java/com/vtoree/memo/MainActivity.kt`
+- Create: `Tools/APP/memo/app/src/main/java/com/vtoree/memo/ui/theme/MemoTheme.kt`
+
+**Interfaces:**
+- Produces: package `com.vtoree.memo`, Compose application entry point/theme, backup exclusions, and documented file/commit boundaries for later tasks. `MemoDatabase` is produced in Task 3 with the persistence layer.
+
+- [ ] Write `AGENTS.md` with the minimum architecture, small scoped commit rules, build command, and app-specific invariants.
+- [ ] Configure AGP 9.5.2, Gradle 9.6.0, Kotlin 2.4.21, Compose BOM 2026.09.00, Activity Compose 1.13.0, Lifecycle 2.11.1, Room 2.8.5/KSP 2.3.6, JDK 17, `compileSdk 37`, `targetSdk 36`, and `minSdk 23`. Use the documented AGP 9 opt-out flags for built-in Kotlin/new DSL while the versioned Kotlin Android and Compose compiler plugins are paired; these flags require migration before AGP 10.
+- [ ] Configure Room data files to remain in internal app storage; turn off app backup and exclude app data from legacy backup, cloud backup, and device transfer.
+- [ ] Build the empty app with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
+- [ ] Commit only the project skeleton and instructions as `chore: scaffold label memo Android app`.
+
+### Task 3: Implement persistent label schemas, cards, values, and memos
+
+**Files:**
+- Create: `app/src/main/java/com/vtoree/memo/data/MemoEntities.kt`
+- Create: `app/src/main/java/com/vtoree/memo/data/MemoDao.kt`
+- Create: `app/src/main/java/com/vtoree/memo/data/MemoDatabase.kt`
+- Create: `app/src/main/java/com/vtoree/memo/data/MemoRepository.kt`
+
+**Interfaces:**
+- Consumes: application package and dependency versions from Task 2.
+- Produces: `LabelType`, `LabelField`, `DataCard`, `FieldValue`, `DetailMemo` Room records; flows for label/card/detail views; transactional label/schema/card/memo CRUD methods.
+
+- [ ] Define stable IDs and foreign keys with cascade deletion for label → cards/fields and card/field → values/memos.
+- [ ] Implement transactions for schema edits, card creation/value initialization, card edits, and destructive deletes.
+- [ ] Expose ordered snapshots needed by label home and card detail, with card search fields available to the UI layer.
+- [ ] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
+- [ ] Commit only the persistence layer as `feat: persist custom labels and cards locally`.
+
+### Task 4: Implement label home and user-defined schema editing
+
+**Files:**
+- Create: `app/src/main/java/com/vtoree/memo/ui/MemoViewModel.kt`
+- Create: `app/src/main/java/com/vtoree/memo/ui/MemoApp.kt`
+- Create: `app/src/main/java/com/vtoree/memo/ui/labels/LabelHomeScreen.kt`
+- Create: `app/src/main/java/com/vtoree/memo/ui/labels/LabelEditorDialog.kt`
+- Modify: `app/src/main/java/com/vtoree/memo/MainActivity.kt`
+
+**Interfaces:**
+- Consumes: repository flows and CRUD operations from Task 3.
+- Produces: first screen with only user-created labels, name search/sort, create/edit/delete label, and a schema editor that adds, renames, reorders, and deletes arbitrary fields.
+
+- [ ] Render the empty state without sample labels and show each label's card count and field names.
+- [ ] On label creation, accept an explicit field count and render that many field-name inputs; keep the count synchronized as the user adds or removes rows.
+- [ ] Validate nonempty label/field names; keep stable field IDs when editing an existing schema.
+- [ ] Confirm removal of saved fields and labels, including the affected card data scope.
+- [ ] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
+- [ ] Commit only label flow UI/state as `feat: manage user-defined labels and fields`.
+
+### Task 5: Implement label cards, editable detail, memos, and swipe navigation
+
+**Files:**
+- Create: `app/src/main/java/com/vtoree/memo/ui/cards/CardListScreen.kt`
+- Create: `app/src/main/java/com/vtoree/memo/ui/cards/CardEditorDialog.kt`
+- Create: `app/src/main/java/com/vtoree/memo/ui/cards/CardDetailScreen.kt`
+- Create: `app/src/main/java/com/vtoree/memo/ui/cards/MemoEditorDialog.kt`
+- Modify: `app/src/main/java/com/vtoree/memo/ui/MemoViewModel.kt`
+- Modify: `app/src/main/java/com/vtoree/memo/ui/MemoApp.kt`
+
+**Interfaces:**
+- Consumes: label schema and repository contracts from Tasks 3–4.
+- Produces: label-scoped card list/search; card add/edit/delete; editable title and all label fields; multiple titled body memos with CRUD; same-label horizontal pager and back-to-list behavior.
+
+- [ ] Keep list ordering title-ascending and filter by literal card title, field name/value, memo title/body.
+- [ ] Initialize new card values for the current label schema and retain blank values for newly added fields.
+- [ ] Confirm card and memo deletion and handle the currently selected card disappearing without a stale page.
+- [ ] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
+- [ ] Commit only card/memo flow UI/state as `feat: add searchable cards and swipeable detail`.
+
+### Task 6: Package and inspect the installable APK
+
+**Files:**
+- Create: `Tools/APP/memo/outputs/PeopleNotes.apk`
+- Modify: `Tools/APP/memo/README.md`
+- Modify: `Tools/APP/memo/docs/design.md` only if implementation decisions materially differ from the approved design.
+
+**Interfaces:**
+- Consumes: complete Android app from Tasks 2–5.
+- Produces: debug APK and concise local build/install instructions.
+
+- [ ] Run `.\gradlew.bat :app:assembleDebug` and copy `app/build/outputs/apk/debug/app-debug.apk` to `outputs/PeopleNotes.apk`.
+- [ ] Inspect the APK archive and package metadata; confirm nonzero file size, package `com.vtoree.memo`, min API 23, and backup exclusion resources.
+- [ ] Review the final changed files and `git diff --check`.
+- [ ] Commit the deliverable and README as `build: package label memo debug APK`.
+
+## Plan Self-Review
+
+- **Coverage:** Covers arbitrary label kinds and per-label fields, CRUD/cascades, label and card search, label sorting, card detail memos, horizontal navigation/back, internal storage/uninstall behavior, source docs, project architecture, and APK.
+- **Interfaces:** Repository returns typed label/card/detail flows; ViewModel coordinates route state and UI actions; screens remain grouped by feature.
+- **Review focus:** The five input cases above are owned by Tasks 3–5 and inspected during implementation; no sample data is created.
+- **Proportion:** The plan fixes file boundaries, behavior ownership, dependency versions, build command, and commit scopes without prescribing component implementation details.
