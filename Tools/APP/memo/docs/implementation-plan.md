@@ -86,11 +86,11 @@
 - Consumes: application package and dependency versions from Task 2.
 - Produces: `LabelType`, `LabelField`, `DataCard`, `FieldValue`, `DetailMemo` Room records; flows for label/card/detail views; transactional label/schema/card/memo CRUD methods.
 
-- [ ] Define stable IDs and foreign keys with cascade deletion for label → cards/fields and card/field → values/memos.
-- [ ] Implement transactions for schema edits, card creation/value initialization, card edits, and destructive deletes.
-- [ ] Expose ordered snapshots needed by label home and card detail, with card search fields available to the UI layer.
-- [ ] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
-- [ ] Commit only the persistence layer as `feat: persist custom labels and cards locally`.
+- [x] Define stable IDs and foreign keys with cascade deletion for label → cards/fields and card/field → values/memos.
+- [x] Implement transactions for schema edits, card creation/value initialization, card edits, and destructive deletes.
+- [x] Expose ordered snapshots needed by label home and card detail, with card search fields available to the UI layer.
+- [x] Build with `.\gradlew.bat :app:assembleDebug`; expect `BUILD SUCCESSFUL`.
+- [x] Commit only the persistence layer as `feat: persist custom labels and cards locally`.
 
 ### Task 4: Implement label home and user-defined schema editing
 
