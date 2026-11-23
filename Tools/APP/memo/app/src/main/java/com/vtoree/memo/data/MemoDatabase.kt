@@ -23,8 +23,8 @@ abstract class MemoDatabase : RoomDatabase() {
 
     companion object {
         private val MIGRATION_1_2 = object : Migration(1, 2) {
-            override fun migrate(database: SupportSQLiteDatabase) {
-                database.execSQL(
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
                     "ALTER TABLE label_types ADD COLUMN colorHex TEXT NOT NULL DEFAULT '$DEFAULT_LABEL_COLOR_HEX'",
                 )
             }

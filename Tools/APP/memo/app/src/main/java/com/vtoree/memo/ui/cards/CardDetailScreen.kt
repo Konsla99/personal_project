@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -15,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -31,11 +33,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.vtoree.memo.data.DetailMemoEntity
 import com.vtoree.memo.data.LabelFieldEntity
 import com.vtoree.memo.ui.CardListEntry
+import com.vtoree.memo.ui.labels.labelColorFromHex
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
@@ -45,6 +49,7 @@ import androidx.compose.runtime.snapshotFlow
 @Composable
 fun CardDetailScreen(
     labelName: String,
+    labelColorHex: String,
     selectedCardId: String,
     cards: List<CardListEntry>,
     fields: List<LabelFieldEntity>,
@@ -55,6 +60,7 @@ fun CardDetailScreen(
     onSaveMemo: suspend (String?, String, String, String) -> Unit,
     onDeleteMemo: suspend (String, String) -> Unit,
 ) {
+    val labelColor = labelColorFromHex(labelColorHex)
     val selectedIndex = cards.indexOfFirst { it.card.id == selectedCardId }
     if (selectedIndex < 0 || cards.isEmpty()) return
 
@@ -112,6 +118,7 @@ fun CardDetailScreen(
             val entry = cards[page]
             CardDetailPage(
                 labelName = labelName,
+                labelColor = labelColor,
                 entry = entry,
                 fields = fields,
                 onEditMemo = { editingMemo = it },
@@ -209,6 +216,7 @@ fun CardDetailScreen(
 @Composable
 private fun CardDetailPage(
     labelName: String,
+    labelColor: Color,
     entry: CardListEntry,
     fields: List<LabelFieldEntity>,
     onEditMemo: (DetailMemoEntity) -> Unit,
@@ -222,22 +230,27 @@ private fun CardDetailPage(
             .padding(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Column {
-            Text(labelName, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-            Text(entry.card.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+        Card(
+            colors = CardDefaults.cardColors(containerColor = labelColor.copy(alpha = 0.58f)),
+            border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.9f)),
+            shape = RoundedCornerShape(18.dp),
+        ) {
+            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                Text(labelName, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.height(3.dp))
+                Text(entry.card.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+            }
         }
         Text("등록 정보", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         if (fields.isEmpty()) {
             Text("이 라벨에는 추가 정보 항목이 없습니다.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
             fields.forEach { field ->
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(14.dp)) {
-                        Text(field.name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(Modifier.height(4.dp))
-                        Text(entry.values[field.id].orEmpty().ifBlank { "—" }, style = MaterialTheme.typography.bodyLarge)
-                    }
-                }
+                FieldValueTile(
+                    name = field.name,
+                    value = entry.values[field.id].orEmpty(),
+                    labelColor = labelColor,
+                )
             }
         }
 
@@ -252,7 +265,12 @@ private fun CardDetailPage(
             Text("등록된 메모가 없습니다.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
             entry.memos.forEach { memo ->
-                Card(Modifier.fillMaxWidth()) {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = labelColor.copy(alpha = 0.58f)),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.9f)),
+                ) {
                     Column(Modifier.padding(16.dp)) {
                         Text(memo.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                         Spacer(Modifier.height(6.dp))

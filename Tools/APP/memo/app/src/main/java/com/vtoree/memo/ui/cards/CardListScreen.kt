@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.vtoree.memo.data.LabelFieldEntity
 import com.vtoree.memo.ui.CardListEntry
 import com.vtoree.memo.ui.MemoViewModel
+import com.vtoree.memo.ui.labels.labelColorFromHex
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -134,6 +136,7 @@ fun CardListScreen(viewModel: MemoViewModel) {
                         CardRow(
                             entry = entry,
                             fields = currentWorkspace.fields,
+                            labelColorHex = label?.colorHex ?: com.vtoree.memo.data.DEFAULT_LABEL_COLOR_HEX,
                             onOpen = { viewModel.openCard(entry.card.id) },
                             onDelete = {
                                 deleteError = null
@@ -193,19 +196,26 @@ fun CardListScreen(viewModel: MemoViewModel) {
 private fun CardRow(
     entry: CardListEntry,
     fields: List<LabelFieldEntity>,
+    labelColorHex: String,
     onOpen: () -> Unit,
     onDelete: () -> Unit,
 ) {
-    Card(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+    val labelColor = labelColorFromHex(labelColorHex)
+    Card(
+        onClick = onOpen,
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = labelColor.copy(alpha = 0.58f)),
+        border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.9f)),
+    ) {
         Column(Modifier.padding(18.dp)) {
             Text(entry.card.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(10.dp))
             fields.take(3).forEach { field ->
-                Text(
-                    "${field.name}: ${entry.values[field.id].orEmpty().ifBlank { "—" }}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                FieldValueTile(
+                    name = field.name,
+                    value = entry.values[field.id].orEmpty(),
+                    labelColor = labelColor,
+                    modifier = Modifier.padding(bottom = 6.dp),
                 )
             }
             val latestMemo = entry.memos.maxByOrNull { it.updatedAt }

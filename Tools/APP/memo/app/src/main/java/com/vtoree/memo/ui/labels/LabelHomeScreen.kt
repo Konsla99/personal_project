@@ -3,6 +3,7 @@ package com.vtoree.memo.ui.labels
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,11 +11,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -35,6 +43,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.vtoree.memo.data.LabelFieldDraft
@@ -203,7 +214,13 @@ private fun LabelCard(
     onEdit: () -> Unit,
     onDelete: () -> Unit,
 ) {
-    Card(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
+    val labelColor = labelColorFromHex(item.label.colorHex)
+    Card(
+        onClick = onOpen,
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = labelColor.copy(alpha = 0.58f)),
+        border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.9f)),
+    ) {
         Column(Modifier.padding(18.dp)) {
             Text(item.label.name, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(5.dp))
@@ -234,10 +251,13 @@ private fun LabelCard(
 private fun LabelEditorDialog(
     existing: LabelListItem?,
     onDismissRequest: () -> Unit,
-    onSave: suspend (String?, String, List<LabelFieldDraft>) -> Unit,
+    onSave: suspend (String?, String, List<LabelFieldDraft>, String) -> Unit,
 ) {
     val labelId = existing?.label?.id
     var labelName by remember(labelId) { mutableStateOf(existing?.label?.name.orEmpty()) }
+    var colorHex by remember(labelId) {
+        mutableStateOf(existing?.label?.colorHex ?: labelColorOptions.first().hex)
+    }
     var fieldCountText by remember(labelId) { mutableStateOf(existing?.fieldCount?.toString() ?: "0") }
     var fields by remember(labelId) {
         mutableStateOf(existing?.fields?.map { EditableField(it.id, it.name) } ?: emptyList())
@@ -278,6 +298,7 @@ private fun LabelEditorDialog(
                     labelId,
                     labelName,
                     fields.map { LabelFieldDraft(id = it.id, name = it.name) },
+                    colorHex,
                 )
                 onDismissRequest()
             } catch (failure: Exception) {
@@ -329,6 +350,37 @@ private fun LabelEditorDialog(
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
                         keyboardType = androidx.compose.ui.text.input.KeyboardType.Number,
                     ),
+                )
+                Text("라벨 색상", style = MaterialTheme.typography.labelLarge)
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    contentPadding = PaddingValues(horizontal = 2.dp),
+                ) {
+                    items(labelColorOptions, key = { it.hex }) { option ->
+                        val selected = colorHex == option.hex
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(labelColorFromHex(option.hex))
+                                .border(
+                                    width = if (selected) 3.dp else 1.dp,
+                                    color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+                                    shape = CircleShape,
+                                )
+                                .clickable { colorHex = option.hex }
+                                .semantics { contentDescription = "${option.name} 색상" },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (selected) Text("✓", style = MaterialTheme.typography.labelLarge)
+                        }
+                    }
+                }
+                Text(
+                    "${labelColorOptions.firstOrNull { it.hex == colorHex }?.name ?: "선택한"} 색상 · 같은 라벨의 카드에 공통 적용",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 fields.forEachIndexed { index, field ->
                     OutlinedTextField(
