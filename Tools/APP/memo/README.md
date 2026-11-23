@@ -5,8 +5,9 @@
 ## 기능
 
 - 라벨명과 정보 항목 수·항목명을 직접 정하고, 저장된 항목을 추가·수정·삭제·순서 변경합니다.
+- 라벨별 카드 색상을 지정하고, 카드 목록을 목록 또는 2열 그리드로 확인합니다.
 - 라벨을 이름으로 검색·정렬하고, 라벨마다 카드를 추가·수정·삭제합니다.
-- 카드 제목, 사용자 정의 정보, 메모 제목·내용을 검색합니다. 상세 화면에서 같은 라벨의 카드를 좌우로 이동합니다.
+- 정보 항목 이름과 값을 구분해 읽을 수 있고, 상세 메모를 제목·본문 카드로 확인합니다. 상세 화면에서 같은 라벨의 카드를 좌우로 이동합니다.
 - 라벨·필드·카드·메모 삭제 시 삭제 범위를 확인합니다.
 
 ## 빌드
@@ -21,6 +22,20 @@ Copy-Item app\build\outputs\apk\debug\app-debug.apk outputs\PeopleNotes.apk
 
 설치용 APK는 `outputs/PeopleNotes.apk`입니다. 디버그 서명 APK이므로 개발·개인 설치용입니다.
 패키지 ID는 `com.vtoree.memo`이며 Android 6.0(API 23) 이상에서 설치할 수 있습니다.
+
+## PC 에뮬레이터에서 확인
+
+Android Studio의 Device Manager에서 Android Emulator를 실행한 뒤, 이 프로젝트 폴더의 PowerShell에서 설치하고 실행합니다.
+아래 명령은 기본 Android SDK 경로를 사용합니다. SDK를 다른 위치에 설치했다면 `$adb` 경로를 바꿉니다.
+
+```powershell
+$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+& $adb devices -l
+& $adb install -r .\outputs\PeopleNotes.apk
+& $adb shell monkey -p com.vtoree.memo 1
+```
+
+여러 기기나 에뮬레이터가 연결되어 있으면 설치·실행 명령에 `-s 기기ID`를 추가해 대상을 지정합니다.
 
 ## 자료 보관
 

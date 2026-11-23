@@ -73,7 +73,7 @@
 - 수정: `README.md`
 - 수정: `docs/implementation-plan.md`
 
-- [ ] 최신 디버그 APK를 `outputs/PeopleNotes.apk`로 복사한다.
-- [ ] APK 패키지 ID, 최소 API, 백업 제외 설정을 확인한다.
-- [ ] 문서의 완료 항목을 갱신하고 `git diff --check`를 확인한다.
-- [ ] `build: 화면 개선 APK 갱신`으로 커밋한다.
+- [x] 최신 디버그 APK를 `outputs/PeopleNotes.apk`로 복사한다.
+- [x] APK 패키지 ID, 최소 API, 백업 제외 설정을 확인한다.
+- [x] 문서의 완료 항목을 갱신하고 `git diff --check`를 확인한다.
+- [x] `build: 화면 개선 APK 갱신`으로 커밋한다.
