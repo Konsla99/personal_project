@@ -2,12 +2,14 @@ package com.vtoree.memo.ui.cards
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -21,6 +23,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -97,8 +100,12 @@ fun CardDetailScreen(
             TopAppBar(
                 title = { Text("카드 상세 ${pagerState.currentPage + 1}/${cards.size}") },
                 navigationIcon = {
-                    TextButton(onClick = onShowList, modifier = Modifier.padding(start = 8.dp)) {
-                        Text("← 목록")
+                    OutlinedButton(
+                        onClick = onShowList,
+                        modifier = Modifier.padding(start = 8.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    ) {
+                        Text("← 카드 목록")
                     }
                 },
                 actions = {
@@ -264,17 +271,50 @@ private fun CardDetailPage(
         if (entry.memos.isEmpty()) {
             Text("등록된 메모가 없습니다.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
-            entry.memos.forEach { memo ->
+            entry.memos.forEachIndexed { index, memo ->
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = labelColor.copy(alpha = 0.58f)),
                     border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.9f)),
                 ) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text(memo.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        Spacer(Modifier.height(6.dp))
-                        Text(memo.body.ifBlank { "내용 없음" }, style = MaterialTheme.typography.bodyMedium)
+                    Column(
+                        Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                            Surface(
+                                shape = RoundedCornerShape(9.dp),
+                                color = labelColor.copy(alpha = 0.72f),
+                            ) {
+                                Text(
+                                    "메모 ${index + 1}",
+                                    modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            }
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                memo.title,
+                                modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.75f)),
+                        ) {
+                            Text(
+                                memo.body.ifBlank { "내용 없음" },
+                                modifier = Modifier.padding(13.dp),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.End,

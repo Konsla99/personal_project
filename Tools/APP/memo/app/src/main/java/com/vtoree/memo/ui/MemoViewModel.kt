@@ -29,6 +29,7 @@ class MemoViewModel(private val repository: MemoRepository) : ViewModel() {
     private val _labelSearch = MutableStateFlow("")
     private val _descending = MutableStateFlow(false)
     private val _cardSearch = MutableStateFlow("")
+    private val _cardGridView = MutableStateFlow(false)
     private val _selectedLabelId = MutableStateFlow<String?>(null)
     private val _selectedLabelName = MutableStateFlow("")
     private val _selectedCardId = MutableStateFlow<String?>(null)
@@ -39,6 +40,7 @@ class MemoViewModel(private val repository: MemoRepository) : ViewModel() {
     val labelSearch: StateFlow<String> = _labelSearch.asStateFlow()
     val labelDescending: StateFlow<Boolean> = _descending.asStateFlow()
     val cardSearch: StateFlow<String> = _cardSearch.asStateFlow()
+    val cardGridView: StateFlow<Boolean> = _cardGridView.asStateFlow()
 
     val allLabels: StateFlow<List<LabelListItem>> =
         repository.observeLabels().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -108,6 +110,10 @@ class MemoViewModel(private val repository: MemoRepository) : ViewModel() {
 
     fun setCardSearch(query: String) {
         _cardSearch.value = query
+    }
+
+    fun setCardGridView(isGrid: Boolean) {
+        _cardGridView.value = isGrid
     }
 
     fun openLabel(labelId: String, labelName: String) {

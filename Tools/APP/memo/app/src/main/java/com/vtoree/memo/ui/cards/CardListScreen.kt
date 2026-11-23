@@ -2,6 +2,7 @@ package com.vtoree.memo.ui.cards
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,7 +11,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.items as listItems
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -18,7 +23,9 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -45,6 +52,7 @@ fun CardListScreen(viewModel: MemoViewModel) {
     val workspace by viewModel.workspace.collectAsState()
     val allLabels by viewModel.allLabels.collectAsState()
     val entries by viewModel.visibleCards.collectAsState()
+    val isGrid by viewModel.cardGridView.collectAsState()
     val query by viewModel.cardSearch.collectAsState()
     val labelId by viewModel.selectedLabelId.collectAsState()
     val currentWorkspace = workspace
@@ -59,8 +67,12 @@ fun CardListScreen(viewModel: MemoViewModel) {
             TopAppBar(
                 title = { Text(label?.name ?: "라벨 카드") },
                 navigationIcon = {
-                    TextButton(onClick = viewModel::showLabelHome, modifier = Modifier.padding(start = 8.dp)) {
-                        Text("← 라벨")
+                    OutlinedButton(
+                        onClick = viewModel::showLabelHome,
+                        modifier = Modifier.padding(start = 8.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    ) {
+                        Text("← 라벨 목록")
                     }
                 },
                 actions = {
@@ -93,11 +105,38 @@ fun CardListScreen(viewModel: MemoViewModel) {
                 label = { Text("카드·정보·메모 검색") },
                 singleLine = true,
             )
-            Text(
-                text = "${entries.size}개 카드 · 제목 오름차순",
-                style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.padding(vertical = 10.dp),
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    text = "${entries.size}개 카드 · 제목 오름차순",
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.weight(1f),
+                )
+                if (isGrid) {
+                    OutlinedButton(
+                        onClick = { viewModel.setCardGridView(false) },
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    ) { Text("목록") }
+                    Button(
+                        onClick = { viewModel.setCardGridView(true) },
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    ) { Text("그리드") }
+                } else {
+                    Button(
+                        onClick = { viewModel.setCardGridView(false) },
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    ) { Text("목록") }
+                    OutlinedButton(
+                        onClick = { viewModel.setCardGridView(true) },
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    ) { Text("그리드") }
+                }
+            }
 
             if (currentWorkspace == null) {
                 Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -126,17 +165,40 @@ fun CardListScreen(viewModel: MemoViewModel) {
                         Button(onClick = { showNewCard = true }) { Text("첫 카드 만들기") }
                     }
                 }
+            } else if (isGrid) {
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    contentPadding = PaddingValues(bottom = 24.dp),
+                ) {
+                    gridItems(entries, key = { it.card.id }) { entry ->
+                        CardRow(
+                            entry = entry,
+                            fields = currentWorkspace.fields,
+                            labelColorHex = label?.colorHex ?: com.vtoree.memo.data.DEFAULT_LABEL_COLOR_HEX,
+                            compact = true,
+                            onOpen = { viewModel.openCard(entry.card.id) },
+                            onDelete = {
+                                deleteError = null
+                                deleteTarget = entry
+                            },
+                        )
+                    }
+                }
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 24.dp),
                 ) {
-                    items(entries, key = { it.card.id }) { entry ->
+                    listItems(entries, key = { it.card.id }) { entry ->
                         CardRow(
                             entry = entry,
                             fields = currentWorkspace.fields,
                             labelColorHex = label?.colorHex ?: com.vtoree.memo.data.DEFAULT_LABEL_COLOR_HEX,
+                            compact = false,
                             onOpen = { viewModel.openCard(entry.card.id) },
                             onDelete = {
                                 deleteError = null
@@ -197,6 +259,7 @@ private fun CardRow(
     entry: CardListEntry,
     fields: List<LabelFieldEntity>,
     labelColorHex: String,
+    compact: Boolean,
     onOpen: () -> Unit,
     onDelete: () -> Unit,
 ) {
@@ -207,26 +270,46 @@ private fun CardRow(
         colors = CardDefaults.cardColors(containerColor = labelColor.copy(alpha = 0.58f)),
         border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.9f)),
     ) {
-        Column(Modifier.padding(18.dp)) {
-            Text(entry.card.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+        Column(Modifier.padding(if (compact) 12.dp else 18.dp)) {
+            Text(
+                entry.card.title,
+                style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 2,
+            )
             Spacer(Modifier.height(10.dp))
-            fields.take(3).forEach { field ->
+            fields.take(if (compact) 4 else 3).forEach { field ->
                 FieldValueTile(
                     name = field.name,
                     value = entry.values[field.id].orEmpty(),
                     labelColor = labelColor,
+                    compact = compact,
                     modifier = Modifier.padding(bottom = 6.dp),
                 )
             }
+            if (compact && fields.size > 4) {
+                Text("외 ${fields.size - 4}개 항목", style = MaterialTheme.typography.labelSmall)
+            }
             val latestMemo = entry.memos.maxByOrNull { it.updatedAt }
             if (latestMemo != null) {
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    "메모 · ${latestMemo.title}: ${latestMemo.body.lineSequence().firstOrNull().orEmpty()}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    maxLines = 1,
-                )
+                Spacer(Modifier.height(4.dp))
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.82f)),
+                ) {
+                    Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text("상세 메모", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                        Text(latestMemo.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                        Text(
+                            latestMemo.body.lineSequence().firstOrNull().orEmpty().ifBlank { "내용 없음" },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = if (compact) 2 else 1,
+                        )
+                    }
+                }
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
