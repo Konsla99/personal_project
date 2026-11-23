@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items as listItems
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -38,9 +37,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.vtoree.memo.data.LabelFieldEntity
+import com.vtoree.memo.data.DetailMemoEntity
 import com.vtoree.memo.ui.CardListEntry
 import com.vtoree.memo.ui.MemoViewModel
 import com.vtoree.memo.ui.labels.labelColorFromHex
@@ -167,7 +169,7 @@ fun CardListScreen(viewModel: MemoViewModel) {
                 }
             } else if (isGrid) {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = GridCells.Adaptive(minSize = 360.dp),
                     modifier = Modifier.fillMaxSize(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -269,56 +271,174 @@ private fun CardRow(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = labelColor.copy(alpha = 0.58f)),
         border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.9f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (compact) 1.dp else 2.dp),
     ) {
-        Column(Modifier.padding(if (compact) 12.dp else 18.dp)) {
-            Text(
-                entry.card.title,
-                style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
-            )
-            Spacer(Modifier.height(10.dp))
-            fields.take(if (compact) 4 else 3).forEach { field ->
-                FieldValueTile(
-                    name = field.name,
-                    value = entry.values[field.id].orEmpty(),
-                    labelColor = labelColor,
-                    compact = compact,
-                    modifier = Modifier.padding(bottom = 6.dp),
+        Column(
+            modifier = Modifier.padding(if (compact) 12.dp else 18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(
+                    "카드 제목",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    entry.card.title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
-            if (compact && fields.size > 4) {
-                Text("외 ${fields.size - 4}개 항목", style = MaterialTheme.typography.labelSmall)
-            }
-            val latestMemo = entry.memos.maxByOrNull { it.updatedAt }
-            if (latestMemo != null) {
-                Spacer(Modifier.height(4.dp))
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.82f)),
-                ) {
-                    Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Text("상세 메모", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
-                        Text(latestMemo.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                        Text(
-                            latestMemo.body.lineSequence().firstOrNull().orEmpty().ifBlank { "내용 없음" },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = if (compact) 2 else 1,
-                        )
-                    }
-                }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.Top,
+            ) {
+                CardInfoPanel(
+                    modifier = Modifier.weight(0.42f),
+                    fields = fields,
+                    values = entry.values,
+                    labelColor = labelColor,
+                    compact = compact,
+                )
+                CardMemoPreviewPanel(
+                    modifier = Modifier.weight(0.58f),
+                    memos = entry.memos,
+                    labelColor = labelColor,
+                    compact = compact,
+                )
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("메모 ${entry.memos.size}개", style = MaterialTheme.typography.labelMedium)
-                Spacer(Modifier.width(8.dp))
                 TextButton(onClick = onDelete) { Text("삭제") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CardInfoPanel(
+    modifier: Modifier,
+    fields: List<LabelFieldEntity>,
+    values: Map<String, String>,
+    labelColor: Color,
+    compact: Boolean,
+) {
+    val visibleFields = fields.take(if (compact) 3 else 5)
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.42f)),
+    ) {
+        Column(
+            modifier = Modifier.padding(if (compact) 10.dp else 12.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp),
+        ) {
+            Text(
+                "등록 정보",
+                style = if (compact) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            if (visibleFields.isEmpty()) {
+                Text(
+                    "등록된 정보 항목이 없습니다.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                visibleFields.forEach { field ->
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            field.name,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            values[field.id].orEmpty().ifBlank { "미입력" },
+                            style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+                if (fields.size > visibleFields.size) {
+                    Text(
+                        "외 ${fields.size - visibleFields.size}개 항목",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CardMemoPreviewPanel(
+    modifier: Modifier,
+    memos: List<DetailMemoEntity>,
+    labelColor: Color,
+    compact: Boolean,
+) {
+    val latestMemo = memos.maxByOrNull { it.updatedAt }
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.42f)),
+    ) {
+        Column(
+            modifier = Modifier.padding(if (compact) 10.dp else 14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    "상세 메모",
+                    style = if (compact) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    "${memos.size}개",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (latestMemo == null) {
+                Text(
+                    "등록된 메모가 없습니다.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                Text(
+                    latestMemo.title,
+                    style = if (compact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    latestMemo.body.ifBlank { "내용 없음" },
+                    style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = if (compact) 5 else 7,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

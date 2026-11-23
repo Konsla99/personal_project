@@ -77,3 +77,36 @@
 - [x] APK 패키지 ID, 최소 API, 백업 제외 설정을 확인한다.
 - [x] 문서의 완료 항목을 갱신하고 `git diff --check`를 확인한다.
 - [x] `build: 화면 개선 APK 갱신`으로 커밋한다.
+
+### Task 5: 카드 템플릿·상세 그룹·신규 메모 입력 개선
+
+**파일:**
+- 수정: `app/src/main/java/com/vtoree/memo/ui/cards/CardListScreen.kt`
+- 수정: `app/src/main/java/com/vtoree/memo/ui/cards/CardDetailScreen.kt`
+- 수정: `app/src/main/java/com/vtoree/memo/ui/cards/CardEditorDialog.kt`
+- 수정: `app/src/main/java/com/vtoree/memo/ui/labels/LabelHomeScreen.kt`
+- 수정: `app/src/main/java/com/vtoree/memo/ui/MemoViewModel.kt`
+- 수정: `app/src/main/java/com/vtoree/memo/data/MemoRepository.kt`
+- 수정: `docs/ui-mockup.html`
+- 수정: `docs/design.md`
+- 수정: `README.md`
+- 수정: `docs/superpowers/specs/2026-11-23-label-card-visual-design.md`
+
+- [x] 카드 제목을 더 크게 보이고, 좌측 정보·우측 넓은 메모 미리보기를 묶음 배경 안에 나란히 표시한다.
+- [x] 카드 상세의 정보와 메모를 넓은 화면에서 좌우, 좁은 화면에서 세로로 놓고 각자 공유 컨테이너로 묶는다.
+- [x] 라벨 필드 이동·삭제 조작을 입력란 오른쪽에 가로 배치하고 접근성 이름을 추가한다.
+- [x] 카드 추가에서 선택적 상세 메모를 입력하고, 카드와 메모를 단일 Room 트랜잭션으로 저장한다.
+- [x] HTML UI 예시와 설계 문서, README를 새 화면에 맞춘다.
+- [x] 빌드해 컴파일을 확인한다. 자동화 테스트는 추가하거나 실행하지 않는다.
+- [x] `feat: 카드 템플릿과 생성 메모 입력 개선`으로 커밋한다.
+
+### Task 6: 카드 입력·화면 개선 APK 갱신
+
+**파일:**
+- 수정: `outputs/PeopleNotes.apk`
+- 수정: `docs/implementation-plan.md`
+
+- [ ] 빌드 산출물을 `outputs/PeopleNotes.apk`로 복사하고 해시가 일치하는지 확인한다.
+- [ ] 패키지 ID, min/target API, 백업 제외 설정과 디버그 서명을 확인한다.
+- [ ] 완료 기록과 `git diff --check`를 갱신한다.
+- [ ] `build: 카드 화면 변경 APK 갱신`으로 커밋한다.

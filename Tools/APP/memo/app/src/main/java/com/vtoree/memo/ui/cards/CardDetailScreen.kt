@@ -1,6 +1,7 @@
 package com.vtoree.memo.ui.cards
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -20,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -36,8 +38,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.vtoree.memo.data.DetailMemoEntity
 import com.vtoree.memo.data.LabelFieldEntity
@@ -58,7 +62,7 @@ fun CardDetailScreen(
     fields: List<LabelFieldEntity>,
     onShowList: () -> Unit,
     onSelectCard: (String) -> Unit,
-    onSaveCard: suspend (String?, String, Map<String, String>) -> Unit,
+    onSaveCard: suspend (String?, String, Map<String, String>, String?, String) -> Unit,
     onDeleteCard: suspend (String) -> Unit,
     onSaveMemo: suspend (String?, String, String, String) -> Unit,
     onDeleteMemo: suspend (String, String) -> Unit,
@@ -142,7 +146,9 @@ fun CardDetailScreen(
             existing = currentEntry.card,
             initialValues = currentEntry.values,
             onDismissRequest = { editingCard = false },
-            onSave = onSaveCard,
+            onSave = { cardId, title, values, memoTitle, memoBody ->
+                onSaveCard(cardId, title, values, memoTitle, memoBody)
+            },
         )
     }
 
@@ -248,44 +254,148 @@ private fun CardDetailPage(
                 Text(entry.card.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
             }
         }
-        Text("등록 정보", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-        if (fields.isEmpty()) {
-            Text("이 라벨에는 추가 정보 항목이 없습니다.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        } else {
-            fields.forEach { field ->
-                FieldValueTile(
-                    name = field.name,
-                    value = entry.values[field.id].orEmpty(),
-                    labelColor = labelColor,
-                )
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            if (maxWidth >= 540.dp) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalAlignment = Alignment.Top,
+                ) {
+                    CardInfoSection(
+                        modifier = Modifier.weight(0.42f),
+                        fields = fields,
+                        values = entry.values,
+                        labelColor = labelColor,
+                    )
+                    DetailMemoSection(
+                        modifier = Modifier.weight(0.58f),
+                        memos = entry.memos,
+                        labelColor = labelColor,
+                        onAddMemo = onAddMemo,
+                        onEditMemo = onEditMemo,
+                        onDeleteMemo = onDeleteMemo,
+                    )
+                }
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    CardInfoSection(
+                        modifier = Modifier.fillMaxWidth(),
+                        fields = fields,
+                        values = entry.values,
+                        labelColor = labelColor,
+                    )
+                    DetailMemoSection(
+                        modifier = Modifier.fillMaxWidth(),
+                        memos = entry.memos,
+                        labelColor = labelColor,
+                        onAddMemo = onAddMemo,
+                        onEditMemo = onEditMemo,
+                        onDeleteMemo = onDeleteMemo,
+                    )
+                }
             }
         }
+    }
+}
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+@Composable
+private fun CardInfoSection(
+    modifier: Modifier,
+    fields: List<LabelFieldEntity>,
+    values: Map<String, String>,
+    labelColor: Color,
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(18.dp),
+        color = labelColor.copy(alpha = 0.24f),
+        border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.58f)),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("상세 메모 ${entry.memos.size}개", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            Button(onClick = onAddMemo) { Text("＋ 메모") }
-        }
-        if (entry.memos.isEmpty()) {
-            Text("등록된 메모가 없습니다.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        } else {
-            entry.memos.forEachIndexed { index, memo ->
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = labelColor.copy(alpha = 0.58f)),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.9f)),
-                ) {
-                    Column(
-                        Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+            Text("등록 정보", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            if (fields.isEmpty()) {
+                Text("이 라벨에는 추가 정보 항목이 없습니다.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else {
+                fields.forEachIndexed { index, field ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Surface(
+                            modifier = Modifier.weight(0.38f),
+                            shape = RoundedCornerShape(10.dp),
+                            color = labelColor.copy(alpha = 0.44f),
+                        ) {
+                            Text(
+                                field.name,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Text(
+                            values[field.id].orEmpty().ifBlank { "미입력" },
+                            modifier = Modifier.weight(0.62f),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            fontWeight = FontWeight.Medium,
+                        )
+                    }
+                    if (index < fields.lastIndex) {
+                        HorizontalDivider(color = labelColor.copy(alpha = 0.36f))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DetailMemoSection(
+    modifier: Modifier,
+    memos: List<DetailMemoEntity>,
+    labelColor: Color,
+    onAddMemo: () -> Unit,
+    onEditMemo: (DetailMemoEntity) -> Unit,
+    onDeleteMemo: (DetailMemoEntity) -> Unit,
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(18.dp),
+        color = labelColor.copy(alpha = 0.24f),
+        border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.58f)),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text("상세 메모 ${memos.size}개", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Button(onClick = onAddMemo) { Text("＋ 메모") }
+            }
+            if (memos.isEmpty()) {
+                Text("등록된 메모가 없습니다.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else {
+                memos.forEachIndexed { index, memo ->
+                    if (index > 0) HorizontalDivider(color = labelColor.copy(alpha = 0.36f))
+                    Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
                             Surface(
                                 shape = RoundedCornerShape(9.dp),
-                                color = labelColor.copy(alpha = 0.72f),
+                                color = labelColor.copy(alpha = 0.48f),
                             ) {
                                 Text(
                                     "메모 ${index + 1}",
@@ -299,22 +409,15 @@ private fun CardDetailPage(
                                 memo.title,
                                 modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Bold,
                             )
                         }
-                        Surface(
+                        Text(
+                            memo.body.ifBlank { "내용 없음" },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.surface,
-                            border = androidx.compose.foundation.BorderStroke(1.dp, labelColor.copy(alpha = 0.75f)),
-                        ) {
-                            Text(
-                                memo.body.ifBlank { "내용 없음" },
-                                modifier = Modifier.padding(13.dp),
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                        }
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.End,
@@ -325,9 +428,6 @@ private fun CardDetailPage(
                     }
                 }
             }
-        }
-        OutlinedButton(onClick = onAddMemo, modifier = Modifier.fillMaxWidth()) {
-            Text("상세 메모 추가")
         }
     }
 }

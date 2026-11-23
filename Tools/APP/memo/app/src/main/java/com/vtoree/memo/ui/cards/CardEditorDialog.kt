@@ -31,10 +31,12 @@ fun CardEditorDialog(
     existing: DataCardEntity?,
     initialValues: Map<String, String>,
     onDismissRequest: () -> Unit,
-    onSave: suspend (String?, String, Map<String, String>) -> Unit,
+    onSave: suspend (String?, String, Map<String, String>, String?, String) -> Unit,
 ) {
     var title by remember(existing?.id) { mutableStateOf(existing?.title.orEmpty()) }
     var values by remember(existing?.id) { mutableStateOf(initialValues.toMap()) }
+    var memoTitle by remember(existing?.id) { mutableStateOf("") }
+    var memoBody by remember(existing?.id) { mutableStateOf("") }
     var error by remember(existing?.id) { mutableStateOf<String?>(null) }
     var saving by remember(existing?.id) { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -74,6 +76,23 @@ fun CardEditorDialog(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                if (existing == null) {
+                    Text("상세 메모 (선택)", style = MaterialTheme.typography.titleSmall)
+                    OutlinedTextField(
+                        value = memoTitle,
+                        onValueChange = { memoTitle = it; error = null },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("메모 제목") },
+                        singleLine = true,
+                    )
+                    OutlinedTextField(
+                        value = memoBody,
+                        onValueChange = { memoBody = it; error = null },
+                        modifier = Modifier.fillMaxWidth(),
+                        label = { Text("메모 내용") },
+                        minLines = 3,
+                    )
+                }
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             }
         },
@@ -83,12 +102,14 @@ fun CardEditorDialog(
                 onClick = {
                     if (title.isBlank()) {
                         error = "카드 제목을 입력해 주세요."
+                    } else if ((memoTitle.isNotBlank() || memoBody.isNotBlank()) && memoTitle.isBlank()) {
+                        error = "메모 내용을 입력하려면 메모 제목을 입력해 주세요."
                     } else {
                         scope.launch {
                             saving = true
                             error = null
                             try {
-                                onSave(existing?.id, title, values)
+                                onSave(existing?.id, title, values, memoTitle.takeIf { it.isNotBlank() }, memoBody)
                                 onDismissRequest()
                             } catch (failure: Exception) {
                                 error = failure.message ?: "카드를 저장하지 못했습니다."

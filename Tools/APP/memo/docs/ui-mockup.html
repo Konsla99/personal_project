@@ -19,10 +19,13 @@
     .intro p { margin:0; color:var(--muted); line-height:1.65; }
     .screens { display:grid; grid-template-columns:repeat(2,minmax(280px,1fr)); gap:28px; }
     .screen-wrap { min-width:0; }
+    .screen-wrap.wide { grid-column:1/-1; }
     .caption { margin:0 0 10px 8px; color:#4c5d54; font-size:13px; font-weight:800; }
     .caption b { display:inline-grid; place-items:center; width:23px; height:23px; margin-right:5px; border-radius:50%; background:var(--green); color:white; }
     .device { width:min(100%,386px); margin:0 auto; padding:7px; border:7px solid #24332c; border-radius:34px; background:#24332c; box-shadow:0 18px 38px #20352b20; }
+    .device.wide-device { width:min(100%,900px); }
     .phone { height:690px; overflow:auto; border-radius:24px; background:var(--paper); scrollbar-width:thin; }
+    .phone.wide-phone { height:500px; }
     .status { height:29px; padding:7px 17px 0; display:flex; justify-content:space-between; color:#34443b; font-size:10px; font-weight:800; }
     .topbar { min-height:52px; display:flex; align-items:center; gap:9px; padding:7px 14px 10px; border-bottom:1px solid #e5ebe6; background:#fbfcfa; }
     .topbar h2 { flex:1; min-width:0; margin:0; font-size:16px; }
@@ -45,23 +48,27 @@
     .view-switch { display:flex; gap:5px; }
     .view-switch span { padding:6px 9px; border:1px solid #cbd7ce; border-radius:9px; color:var(--green); font-size:9px; font-weight:800; }
     .view-switch .active { border-color:var(--green); background:var(--green); color:white; }
-    .card-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
-    .data-card { min-width:0; padding:10px; border:1px solid #b8cbbd; border-radius:15px; background:var(--sage); }
-    .data-card h3 { margin:0 0 8px; font-size:13px; line-height:1.3; }
-    .field { margin-top:5px; padding:7px 8px; border:1px solid #cad8ce; border-radius:9px; background:white; }
-    .field small { display:block; margin-bottom:3px; color:#68766f; font-size:8px; }
-    .field strong { display:block; overflow-wrap:anywhere; color:#24332c; font-size:9px; line-height:1.35; }
-    .memo-preview { margin-top:7px; padding:8px; border:1px solid #c4d3c8; border-radius:10px; background:white; }
-    .memo-preview small { color:var(--green); font-size:8px; font-weight:800; }
-    .memo-preview strong { display:block; margin:4px 0; font-size:9px; }
-    .memo-preview p { margin:0; color:#58665e; font-size:8px; line-height:1.4; }
-    .delete { display:block; margin:8px 0 0 auto; border:0; background:transparent; color:#a94f45; font-size:9px; font-weight:800; }
+    .card-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .data-card { min-width:0; padding:13px; border:1px solid #b8cbbd; border-radius:16px; background:var(--sage); }
+    .data-card h3 { margin:0 0 10px; color:#23332c; font-size:20px; line-height:1.3; font-weight:900; overflow-wrap:anywhere; }
+    .card-layout { display:grid; grid-template-columns:minmax(0,.42fr) minmax(0,.58fr); gap:9px; }
+    .data-panel { min-width:0; padding:10px; border:1px solid #cad8ce; border-radius:13px; background:#fbfcfa; }
+    .panel-heading { display:flex; justify-content:space-between; align-items:center; gap:5px; color:var(--green); font-size:9px; font-weight:850; }
+    .panel-heading span { color:var(--muted); font-weight:700; }
+    .info-row { padding:7px 0; border-bottom:1px solid #e8eee9; }
+    .info-row:last-child { border-bottom:0; padding-bottom:0; }
+    .info-row small { display:block; margin-bottom:3px; color:#68766f; font-size:8px; }
+    .info-row strong { display:block; color:#24332c; font-size:10px; line-height:1.4; overflow-wrap:anywhere; }
+    .memo-panel h4 { margin:10px 0 6px; font-size:14px; line-height:1.4; }
+    .memo-panel p { margin:0; color:#526158; font-size:10px; line-height:1.55; }
+    .delete { display:block; margin:7px 0 0 auto; border:0; background:transparent; color:#a94f45; font-size:9px; font-weight:800; }
     .form-label { display:block; margin:14px 1px 6px; color:#526158; font-size:9px; font-weight:800; }
     .input { min-height:38px; display:flex; align-items:center; justify-content:space-between; padding:0 10px; border:1px solid #dce4dd; border-radius:10px; background:white; color:#33443a; font-size:10px; }
-    .field-edit { display:grid; grid-template-columns:25px 1fr 20px; align-items:center; gap:6px; margin-top:6px; }
-    .field-edit small { color:#75827a; text-align:center; }
-    .field-edit .input { min-height:34px; }
-    .remove { color:#a94f45; text-align:center; font-size:15px; }
+    .field-edit { display:flex; align-items:center; gap:3px; margin-top:8px; }
+    .field-edit .input { flex:1; min-width:80px; min-height:34px; }
+    .field-actions { display:flex; align-items:center; gap:2px; white-space:nowrap; }
+    .field-actions span { padding:6px 5px; border-radius:8px; background:#edf3ee; color:var(--green); font-size:8px; font-weight:800; }
+    .field-actions span:last-child { color:#a94f45; background:#f8eeec; }
     .add-field { margin-top:8px; padding:8px; border:1px dashed #b8cbbd; border-radius:10px; color:var(--green); text-align:center; font-size:9px; font-weight:800; }
     .color-options { display:flex; gap:9px; flex-wrap:wrap; padding:4px 2px; }
     .color-dot { width:28px; height:28px; border:2px solid white; border-radius:50%; box-shadow:0 0 0 1px #c8d2ca; }
@@ -70,25 +77,36 @@
     .profile { margin:3px 0 14px; padding:14px; border:1px solid #bdcec2; border-radius:16px; background:var(--sage); }
     .profile small { display:block; color:var(--green); font-size:9px; font-weight:800; }
     .profile strong { display:block; margin-top:3px; font-size:18px; }
-    .section-title { display:flex; align-items:center; justify-content:space-between; margin:13px 1px 8px; }
-    .section-title strong { font-size:11px; }
-    .field-detail { margin-top:7px; padding:10px; border:1px solid #c2d2c7; border-radius:12px; background:white; }
-    .field-detail small { display:inline-block; margin-bottom:5px; padding:4px 7px; border-radius:7px; background:#e5eee8; color:#40574a; font-size:8px; font-weight:800; }
-    .field-detail strong { display:block; color:#26372e; font-size:11px; line-height:1.45; overflow-wrap:anywhere; }
-    .memo-card { margin-top:9px; padding:11px; border:1px solid #b8cbbd; border-radius:14px; background:var(--sage); }
-    .memo-heading { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-    .memo-number { padding:5px 7px; border-radius:8px; background:#c9dbce; color:#344c3e; font-size:8px; font-weight:850; }
-    .memo-heading strong { font-size:10px; line-height:1.35; }
-    .memo-body { padding:10px; border:1px solid #cad8ce; border-radius:10px; background:white; }
-    .memo-body p { margin:0; color:#35443c; font-size:9px; line-height:1.6; }
-    .memo-actions { display:flex; justify-content:flex-end; gap:6px; margin-top:6px; }
-    .memo-actions span { padding:5px 7px; border-radius:8px; color:var(--green); font-size:8px; font-weight:800; }
+    .detail-grid { display:grid; grid-template-columns:minmax(0,.42fr) minmax(0,.58fr); gap:12px; }
+    .detail-group { min-width:0; padding:14px; border:1px solid #bdcec2; border-radius:16px; background:#eaf1ec; }
+    .group-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 9px; }
+    .group-heading strong { font-size:11px; }
+    .group-heading span { color:var(--green); font-size:9px; font-weight:800; }
+    .detail-row { display:grid; grid-template-columns:minmax(68px,.4fr) minmax(0,.6fr); gap:8px; align-items:center; padding:9px 0; border-bottom:1px solid #d5e1d8; font-size:9px; }
+    .detail-row:last-child { border-bottom:0; }
+    .detail-row b { padding:5px 7px; border-radius:7px; background:#dce8e0; color:#40574a; font-size:8px; }
+    .detail-row span { overflow-wrap:anywhere; font-weight:650; }
+    .memo-entry { padding:10px 0; border-bottom:1px solid #d5e1d8; }
+    .memo-entry:last-child { border-bottom:0; padding-bottom:0; }
+    .memo-title { display:flex; align-items:center; gap:8px; margin:0 0 7px; }
+    .memo-number { padding:5px 7px; border-radius:8px; background:#d4e2d8; color:#344c3e; font-size:8px; font-weight:850; white-space:nowrap; }
+    .memo-title strong { font-size:11px; }
+    .memo-entry p { margin:0; color:#35443c; font-size:10px; line-height:1.6; }
+    .memo-actions { display:flex; justify-content:flex-end; gap:6px; margin-top:4px; color:var(--green); font-size:8px; font-weight:800; }
     .pager { display:flex; justify-content:space-between; align-items:center; margin-top:11px; padding:10px; border-top:1px solid #e1e8e2; color:var(--green); }
     .pager b { font-size:16px; }
     .pager span { color:var(--muted); font-size:8px; text-align:center; }
     .footer-note { max-width:850px; margin:24px auto 0; color:var(--muted); font-size:11px; line-height:1.7; text-align:center; }
     .footer-note strong { color:var(--green); }
-    @media (max-width:680px) { body { padding:24px 12px 36px; } .screens { grid-template-columns:1fr; gap:24px; } .phone { height:650px; } }
+    @media (max-width:700px) {
+      body { padding:24px 12px 36px; }
+      .screens { grid-template-columns:1fr; gap:24px; }
+      .screen-wrap.wide { grid-column:auto; }
+      .device.wide-device { width:min(100%,386px); }
+      .phone.wide-phone { height:650px; }
+      .card-grid { grid-template-columns:1fr; }
+      .detail-grid { grid-template-columns:1fr; }
+    }
   </style>
 </head>
 <body>
@@ -114,63 +132,99 @@
           </div>
         </div></div>
       </section>
-      <section class="screen-wrap">
-        <h2 class="caption"><b>2</b> 라벨 카드 · 목록 / 그리드 전환</h2>
-        <div class="device"><div class="phone">
+      <section class="screen-wrap wide">
+        <h2 class="caption"><b>2</b> 카드 그리드 · 이름, 정보, 메모를 좌우 템플릿으로</h2>
+        <div class="device wide-device"><div class="phone wide-phone">
           <div class="status"><span>9:41</span><span>● ◔ ▰</span></div>
           <div class="topbar"><span class="back-button">← 라벨 목록</span><h2>사람</h2><span class="top-action">＋ 카드</span></div>
           <div class="content">
             <div class="search"><i>⌕</i>카드·정보·메모 검색</div>
             <div class="row"><small>12개 카드 · 제목 오름차순</small><span class="view-switch"><span>목록</span><span class="active">그리드</span></span></div>
             <div class="card-grid">
-              <article class="data-card"><h3>김하늘</h3><div class="field"><small>전화번호</small><strong>010-1234-5678</strong></div><div class="field"><small>만난 장소</small><strong>서울 · 성수동</strong></div><div class="memo-preview"><small>상세 메모</small><strong>책 모임 추천</strong><p>다음에 읽을 책 제목 알려주기</p></div><button class="delete">삭제</button></article>
-              <article class="data-card"><h3>박도윤</h3><div class="field"><small>전화번호</small><strong>010-9876-5432</strong></div><div class="field"><small>만난 장소</small><strong>부산 · 해운대</strong></div><div class="memo-preview"><small>상세 메모</small><strong>자전거 코스</strong><p>추천 코스를 다음에 공유하기</p></div><button class="delete">삭제</button></article>
+              <article class="data-card">
+                <h3>김하늘</h3>
+                <div class="card-layout">
+                  <section class="data-panel"><div class="panel-heading"><strong>등록 정보</strong></div><div class="info-row"><small>전화번호</small><strong>010-1234-5678</strong></div><div class="info-row"><small>만난 장소</small><strong>서울 · 성수동</strong></div><div class="info-row"><small>관계</small><strong>책 모임</strong></div></section>
+                  <section class="data-panel memo-panel"><div class="panel-heading"><strong>상세 메모</strong><span>2개</span></div><h4>책 모임 추천</h4><p>최근 읽은 에세이가 좋았다고 했다. 다음에 책 제목을 물어보기.</p></section>
+                </div>
+                <button class="delete">삭제</button>
+              </article>
+              <article class="data-card">
+                <h3>박도윤</h3>
+                <div class="card-layout">
+                  <section class="data-panel"><div class="panel-heading"><strong>등록 정보</strong></div><div class="info-row"><small>전화번호</small><strong>010-9876-5432</strong></div><div class="info-row"><small>만난 장소</small><strong>부산 · 해운대</strong></div><div class="info-row"><small>관계</small><strong>자전거 모임</strong></div></section>
+                  <section class="data-panel memo-panel"><div class="panel-heading"><strong>상세 메모</strong><span>1개</span></div><h4>자전거 코스</h4><p>추천 코스를 다음에 공유하기</p></section>
+                </div>
+                <button class="delete">삭제</button>
+              </article>
             </div>
             <button class="primary">＋ 이 라벨에 카드 추가</button>
           </div>
         </div></div>
       </section>
       <section class="screen-wrap">
-        <h2 class="caption"><b>3</b> 라벨 설정 · 항목과 색상 지정</h2>
+        <h2 class="caption"><b>3</b> 라벨 추가 · 항목 조작을 입력란 옆에 배치</h2>
         <div class="device"><div class="phone">
           <div class="status"><span>9:41</span><span>● ◔ ▰</span></div>
           <div class="topbar"><span class="back-button">취소</span><h2>라벨 추가</h2><span class="top-action">저장</span></div>
           <div class="content">
             <label class="form-label">라벨 이름</label><div class="input">사람</div>
             <label class="form-label">등록할 정보 항목</label>
-            <div class="field-edit"><small>1</small><div class="input">이름</div><span class="remove">×</span></div>
-            <div class="field-edit"><small>2</small><div class="input">전화번호</div><span class="remove">×</span></div>
-            <div class="field-edit"><small>3</small><div class="input">만난 장소</div><span class="remove">×</span></div>
+            <div class="field-edit"><div class="input">이름</div><div class="field-actions"><span>위로</span><span>아래로</span><span>삭제</span></div></div>
+            <div class="field-edit"><div class="input">전화번호</div><div class="field-actions"><span>위로</span><span>아래로</span><span>삭제</span></div></div>
+            <div class="field-edit"><div class="input">만난 장소</div><div class="field-actions"><span>위로</span><span>아래로</span><span>삭제</span></div></div>
             <div class="add-field">＋ 정보 항목 추가</div>
             <label class="form-label">이 라벨의 카드 색상</label>
             <div class="color-options"><span class="color-dot selected" style="background:var(--sage)"></span><span class="color-dot" style="background:var(--sky)"></span><span class="color-dot" style="background:var(--lavender)"></span><span class="color-dot" style="background:var(--sand)"></span><span class="color-dot" style="background:var(--peach)"></span><span class="color-dot" style="background:var(--rose)"></span><span class="color-dot" style="background:var(--mint)"></span></div>
             <p class="note">선택한 색상은 사람 라벨의 모든 카드와 상세 메모에 함께 적용됩니다.</p>
-            <button class="primary">라벨 저장</button><span class="delete">라벨 삭제</span>
+            <button class="primary">라벨 저장</button>
           </div>
         </div></div>
       </section>
-      <section class="screen-wrap">
-        <h2 class="caption"><b>4</b> 카드 상세 · 구분되는 정보와 메모</h2>
-        <div class="device"><div class="phone">
+      <section class="screen-wrap wide">
+        <h2 class="caption"><b>4</b> 카드 상세 · 정보와 메모를 공통 그룹으로</h2>
+        <div class="device wide-device"><div class="phone wide-phone">
           <div class="status"><span>9:41</span><span>● ◔ ▰</span></div>
           <div class="topbar"><span class="back-button">← 카드 목록</span><h2>카드 상세</h2><span class="top-action">수정</span></div>
           <div class="content">
             <div class="profile"><small>사람 라벨</small><strong>김하늘</strong></div>
-            <div class="section-title"><strong>등록 정보</strong><span class="top-action">수정</span></div>
-            <div class="field-detail"><small>이름</small><strong>김하늘</strong></div>
-            <div class="field-detail"><small>전화번호</small><strong>010-1234-5678</strong></div>
-            <div class="field-detail"><small>만난 장소</small><strong>서울 · 성수동</strong></div>
-            <div class="section-title"><strong>상세 메모 2개</strong><span class="top-action">＋ 메모</span></div>
-            <article class="memo-card"><div class="memo-heading"><span class="memo-number">메모 1</span><strong>책 모임 추천</strong></div><div class="memo-body"><p>최근 읽은 에세이가 좋았다고 했다. 다음에 책 제목을 물어보기.</p></div><div class="memo-actions"><span>수정</span><span>삭제</span></div></article>
-            <article class="memo-card"><div class="memo-heading"><span class="memo-number">메모 2</span><strong>자주 가는 카페</strong></div><div class="memo-body"><p>조용한 카페와 한강 산책을 좋아함.</p></div><div class="memo-actions"><span>수정</span><span>삭제</span></div></article>
-            <button class="primary">상세 메모 추가</button>
+            <div class="detail-grid">
+              <section class="detail-group">
+                <div class="group-heading"><strong>등록 정보</strong><span>수정</span></div>
+                <div class="detail-row"><b>이름</b><span>김하늘</span></div>
+                <div class="detail-row"><b>전화번호</b><span>010-1234-5678</span></div>
+                <div class="detail-row"><b>만난 장소</b><span>서울 · 성수동</span></div>
+              </section>
+              <section class="detail-group">
+                <div class="group-heading"><strong>상세 메모 2개</strong><span>＋ 메모</span></div>
+                <article class="memo-entry"><div class="memo-title"><span class="memo-number">메모 1</span><strong>책 모임 추천</strong></div><p>최근 읽은 에세이가 좋았다고 했다. 다음에 책 제목을 물어보기.</p><div class="memo-actions"><span>수정　 삭제</span></div></article>
+                <article class="memo-entry"><div class="memo-title"><span class="memo-number">메모 2</span><strong>자주 가는 카페</strong></div><p>조용한 카페와 한강 산책을 좋아함.</p><div class="memo-actions"><span>수정　 삭제</span></div></article>
+              </section>
+            </div>
             <div class="pager"><b>‹</b><span>같은 라벨의 이전·다음 카드<br>좌우로 밀어 이동</span><b>›</b></div>
+          </div>
+        </div></div>
+      </section>
+      <section class="screen-wrap">
+        <h2 class="caption"><b>5</b> 카드 추가 · 선택 상세 메모도 함께 저장</h2>
+        <div class="device"><div class="phone">
+          <div class="status"><span>9:41</span><span>● ◔ ▰</span></div>
+          <div class="topbar"><span class="back-button">취소</span><h2>카드 추가</h2><span class="top-action">저장</span></div>
+          <div class="content">
+            <p class="note">사람 라벨</p>
+            <label class="form-label">카드 제목</label><div class="input">김하늘</div>
+            <label class="form-label">전화번호</label><div class="input">010-1234-5678</div>
+            <label class="form-label">만난 장소</label><div class="input">서울 · 성수동</div>
+            <label class="form-label">상세 메모 (선택)</label>
+            <div class="input">메모 제목 · 예: 책 모임 추천</div>
+            <div class="input" style="height:84px;align-items:flex-start;padding-top:10px">메모 내용 · 다음에 책 제목을 물어보기</div>
+            <button class="primary">카드와 메모 저장</button>
           </div>
         </div></div>
       </section>
     </div>
     <p class="footer-note"><strong>사람, 업무 프로젝트, 읽을 책과 정보 항목은 화면 설명용 예시입니다.</strong><br>
-      실제 첫 화면은 사용자가 추가한 라벨만 보여주며, 라벨 종류·항목 이름·색상은 사용자가 정합니다. 한 라벨 안의 모든 카드는 같은 색상을 사용합니다.</p>
+      실제 첫 화면은 사용자가 추가한 라벨만 보여주며, 라벨 종류·항목 이름·색상은 사용자가 정합니다. 같은 라벨 카드들은 같은 색을 사용합니다.</p>
   </main>
 </body>
 </html>

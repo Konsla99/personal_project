@@ -150,9 +150,15 @@ class MemoViewModel(private val repository: MemoRepository) : ViewModel() {
         repository.deleteLabel(labelId)
     }
 
-    suspend fun saveCard(cardId: String?, title: String, values: Map<String, String>) {
+    suspend fun saveCard(
+        cardId: String?,
+        title: String,
+        values: Map<String, String>,
+        initialMemoTitle: String?,
+        initialMemoBody: String,
+    ) {
         val labelId = checkNotNull(_selectedLabelId.value) { "라벨을 먼저 선택해 주세요." }
-        repository.saveCard(cardId, labelId, title, values)
+        repository.saveCard(cardId, labelId, title, values, initialMemoTitle, initialMemoBody)
     }
 
     suspend fun deleteCard(cardId: String) {

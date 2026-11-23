@@ -90,8 +90,13 @@ class MemoRepository(private val database: MemoDatabase) {
         labelId: String,
         title: String,
         values: Map<String, String>,
+        initialMemoTitle: String? = null,
+        initialMemoBody: String = "",
     ): String = database.withTransaction {
         val normalizedTitle = title.trim().requireNonBlank("카드 제목")
+        val normalizedMemoTitle = initialMemoTitle?.trim()?.takeIf { it.isNotEmpty() }
+        val hasInitialMemo = normalizedMemoTitle != null || initialMemoBody.isNotBlank()
+        require(!hasInitialMemo || normalizedMemoTitle != null) { "메모 내용을 입력하려면 메모 제목을 입력해 주세요." }
         checkNotNull(dao.getLabel(labelId)) { "라벨을 찾을 수 없습니다." }
         val fields = dao.getFields(labelId)
         require(values.keys.all { key -> fields.any { it.id == key } }) { "현재 라벨에 없는 정보 항목이 포함되어 있습니다." }
@@ -119,6 +124,19 @@ class MemoRepository(private val database: MemoDatabase) {
             FieldValueEntity(cardId = id, fieldId = field.id, value = values[field.id].orEmpty())
         }
         if (savedValues.isNotEmpty()) dao.insertValues(savedValues)
+        if (cardId == null && normalizedMemoTitle != null) {
+            dao.insertMemo(
+                DetailMemoEntity(
+                    id = UUID.randomUUID().toString(),
+                    cardId = id,
+                    title = normalizedMemoTitle,
+                    body = initialMemoBody,
+                    position = dao.nextMemoPosition(id),
+                    createdAt = now,
+                    updatedAt = now,
+                ),
+            )
+        }
         id
     }
 

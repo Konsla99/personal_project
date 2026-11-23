@@ -383,24 +383,29 @@ private fun LabelEditorDialog(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 fields.forEachIndexed { index, field ->
-                    OutlinedTextField(
-                        value = field.name,
-                        onValueChange = { name ->
-                            fields = fields.mapIndexed { current, old ->
-                                if (current == index) old.copy(name = name) else old
-                            }
-                            error = null
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        label = { Text("정보 항목 ${index + 1} 이름") },
-                        singleLine = true,
-                    )
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
+                        OutlinedTextField(
+                            value = field.name,
+                            onValueChange = { name ->
+                                fields = fields.mapIndexed { current, old ->
+                                    if (current == index) old.copy(name = name) else old
+                                }
+                                error = null
+                            },
+                            modifier = Modifier.weight(1f),
+                            label = { Text("정보 항목 ${index + 1} 이름") },
+                            singleLine = true,
+                        )
                         TextButton(
                             enabled = index > 0,
+                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp),
+                            modifier = Modifier.semantics {
+                                contentDescription = "정보 항목 ${index + 1} 위로 이동"
+                            },
                             onClick = {
                                 val next = fields.toMutableList()
                                 val fieldToMove = next.removeAt(index)
@@ -410,6 +415,10 @@ private fun LabelEditorDialog(
                         ) { Text("위로") }
                         TextButton(
                             enabled = index < fields.lastIndex,
+                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp),
+                            modifier = Modifier.semantics {
+                                contentDescription = "정보 항목 ${index + 1} 아래로 이동"
+                            },
                             onClick = {
                                 val next = fields.toMutableList()
                                 val fieldToMove = next.removeAt(index)
@@ -418,12 +427,16 @@ private fun LabelEditorDialog(
                             },
                         ) { Text("아래로") }
                         TextButton(
+                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp),
+                            modifier = Modifier.semantics {
+                                contentDescription = "정보 항목 ${index + 1} 삭제"
+                            },
                             onClick = {
                                 fields = fields.filterIndexed { current, _ -> current != index }
                                 fieldCountText = fields.size.toString()
                                 error = null
                             },
-                        ) { Text("삭제") }
+                        ) { Text("삭제", color = MaterialTheme.colorScheme.error) }
                     }
                 }
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
