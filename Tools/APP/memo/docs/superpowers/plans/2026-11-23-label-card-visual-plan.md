@@ -106,7 +106,7 @@
 - 수정: `outputs/PeopleNotes.apk`
 - 수정: `docs/implementation-plan.md`
 
-- [ ] 빌드 산출물을 `outputs/PeopleNotes.apk`로 복사하고 해시가 일치하는지 확인한다.
-- [ ] 패키지 ID, min/target API, 백업 제외 설정과 디버그 서명을 확인한다.
-- [ ] 완료 기록과 `git diff --check`를 갱신한다.
-- [ ] `build: 카드 화면 변경 APK 갱신`으로 커밋한다.
+- [x] 빌드 산출물을 `outputs/PeopleNotes.apk`로 복사하고 해시가 일치하는지 확인한다.
+- [x] 패키지 ID, min/target API, 백업 제외 설정과 디버그 서명을 확인한다.
+- [x] 완료 기록과 `git diff --check`를 갱신한다.
+- [x] `build: 카드 화면 변경 APK 갱신`으로 커밋한다.

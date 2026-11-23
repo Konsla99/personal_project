@@ -158,6 +158,12 @@
 - 최신 디버그 APK는 `outputs/PeopleNotes.apk`에 있으며, 패키지 ID와 min/target API, 백업 제외 설정 및 서명을 확인했다.
 - APK 빌드와 메타데이터 검증을 완료했다. 에뮬레이터에서의 화면 조작 확인과 자동화 테스트는 실행하지 않았다.
 
+### 2026-11-23 추가 화면 피드백 반영
+
+- 카드 제목을 크게 하고 정보 42%·메모 58%의 좌우 패널 템플릿으로 바꿨다. 카드 상세도 넓은 화면에서 정보와 메모 그룹을 좌우로, 좁은 화면에서 세로로 표시한다.
+- 라벨 항목의 위·아래·삭제 버튼은 입력란 오른쪽에 나란히 배치했다. 새 카드 생성 대화상자에서 입력한 선택 메모는 카드·정보 값과 함께 Room 트랜잭션으로 저장한다.
+- 최신 디버그 APK를 `outputs/PeopleNotes.apk`로 갱신했다. 패키지·API·백업 제외 설정·서명을 확인했고, 자동화 테스트와 에뮬레이터 화면 조작은 실행하지 않았다.
+
 ## Plan Self-Review
 
 - **Coverage:** Covers arbitrary label kinds and per-label fields, CRUD/cascades, label and card search, label sorting, card detail memos, horizontal navigation/back, internal storage/uninstall behavior, source docs, project architecture, and APK.
