@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.vtoree.memo.data.DataCardEntity
+import com.vtoree.memo.data.DEFAULT_LABEL_COLOR_HEX
 import com.vtoree.memo.data.DetailMemoEntity
 import com.vtoree.memo.data.LabelFieldDraft
 import com.vtoree.memo.data.LabelListItem
@@ -133,6 +134,10 @@ class MemoViewModel(private val repository: MemoRepository) : ViewModel() {
 
     suspend fun saveLabel(labelId: String?, name: String, fields: List<LabelFieldDraft>) {
         repository.saveLabel(labelId, name, fields)
+    }
+
+    suspend fun saveLabel(labelId: String?, name: String, fields: List<LabelFieldDraft>, colorHex: String) {
+        repository.saveLabel(labelId, name, fields, colorHex)
     }
 
     suspend fun deleteLabel(labelId: String) {

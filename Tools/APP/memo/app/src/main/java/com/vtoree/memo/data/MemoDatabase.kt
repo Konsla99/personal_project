@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [
@@ -13,13 +15,21 @@ import androidx.room.RoomDatabase
         FieldValueEntity::class,
         DetailMemoEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class MemoDatabase : RoomDatabase() {
     abstract fun memoDao(): MemoDao
 
     companion object {
+        private val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL(
+                    "ALTER TABLE label_types ADD COLUMN colorHex TEXT NOT NULL DEFAULT '$DEFAULT_LABEL_COLOR_HEX'",
+                )
+            }
+        }
+
         @Volatile
         private var instance: MemoDatabase? = null
 
@@ -29,7 +39,7 @@ abstract class MemoDatabase : RoomDatabase() {
                     context.applicationContext,
                     MemoDatabase::class.java,
                     "label-memo.db",
-                ).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2).build().also { instance = it }
             }
     }
 }

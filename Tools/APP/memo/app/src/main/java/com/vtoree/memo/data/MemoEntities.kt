@@ -1,6 +1,7 @@
 package com.vtoree.memo.data
 
 import androidx.room.Entity
+import androidx.room.ColumnInfo
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -10,7 +11,11 @@ data class LabelTypeEntity(
     @PrimaryKey val id: String,
     val name: String,
     val createdAt: Long,
+    @ColumnInfo(defaultValue = "'$DEFAULT_LABEL_COLOR_HEX'")
+    val colorHex: String = DEFAULT_LABEL_COLOR_HEX,
 )
+
+const val DEFAULT_LABEL_COLOR_HEX = "#DCE8E0"
 
 @Entity(
     tableName = "label_fields",

@@ -24,8 +24,8 @@ interface MemoDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertLabel(label: LabelTypeEntity)
 
-    @Query("UPDATE label_types SET name = :name WHERE id = :labelId")
-    suspend fun renameLabel(labelId: String, name: String)
+    @Query("UPDATE label_types SET name = :name, colorHex = :colorHex WHERE id = :labelId")
+    suspend fun updateLabel(labelId: String, name: String, colorHex: String)
 
     @Query("DELETE FROM label_types WHERE id = :labelId")
     suspend fun deleteLabel(labelId: String)

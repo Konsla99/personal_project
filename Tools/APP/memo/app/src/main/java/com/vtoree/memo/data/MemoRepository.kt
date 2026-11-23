@@ -33,8 +33,10 @@ class MemoRepository(private val database: MemoDatabase) {
         labelId: String?,
         name: String,
         fields: List<LabelFieldDraft>,
+        colorHex: String = DEFAULT_LABEL_COLOR_HEX,
     ): String = database.withTransaction {
         val normalizedName = name.trim().requireNonBlank("라벨 이름")
+        require(colorHex.isValidHexColor()) { "라벨 색상을 선택해 주세요." }
         val normalizedFields = fields.mapIndexed { index, field ->
             field.copy(name = field.name.trim().requireNonBlank("정보 이름")) to index
         }
@@ -44,10 +46,17 @@ class MemoRepository(private val database: MemoDatabase) {
 
         val id = labelId ?: UUID.randomUUID().toString()
         if (labelId == null) {
-            dao.insertLabel(LabelTypeEntity(id = id, name = normalizedName, createdAt = System.currentTimeMillis()))
+            dao.insertLabel(
+                LabelTypeEntity(
+                    id = id,
+                    name = normalizedName,
+                    createdAt = System.currentTimeMillis(),
+                    colorHex = colorHex,
+                ),
+            )
         } else {
             checkNotNull(dao.getLabel(id)) { "라벨을 찾을 수 없습니다." }
-            dao.renameLabel(id, normalizedName)
+            dao.updateLabel(id, normalizedName, colorHex)
         }
 
         val previousFields = if (labelId == null) emptyList() else dao.getFields(id)
@@ -156,3 +165,6 @@ private fun String.requireNonBlank(fieldName: String): String {
     require(isNotBlank()) { "${fieldName}을 입력해 주세요." }
     return this
 }
+
+private fun String.isValidHexColor(): Boolean =
+    length == 7 && first() == '#' && drop(1).all { it in '0'..'9' || it.lowercaseChar() in 'a'..'f' }
