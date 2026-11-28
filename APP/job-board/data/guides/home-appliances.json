@@ -53,12 +53,33 @@
         }
       ],
       "sources": [
-        { "title": "국가기술표준원 · 전기용품 안전관리제도", "url": "https://www.kats.go.kr/content.do?cmsid=44" },
-        { "title": "삼성전자 · Consumer Electronics 사업 정보", "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/" },
-        { "title": "LG전자 · 기업 정보와 사업부", "url": "https://www.lg.com/global/about-lg/corporate-information/" },
-        { "title": "쿠쿠 · 기업 소개와 제품군", "url": "https://www.cuckoo.co.kr/company/cuckooGuideCuckooIntroduce" }
+        {
+          "title": "국가기술표준원 · 전기용품 안전관리제도",
+          "url": "https://www.kats.go.kr/content.do?cmsid=44"
+        },
+        {
+          "title": "삼성전자 · Consumer Electronics 사업 정보",
+          "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/"
+        },
+        {
+          "title": "LG전자 · 기업 정보와 사업부",
+          "url": "https://www.lg.com/global/about-lg/corporate-information/"
+        },
+        {
+          "title": "쿠쿠 · 기업 소개와 제품군",
+          "url": "https://www.cuckoo.co.kr/company/cuckooGuideCuckooIntroduce"
+        }
       ],
-      "related": ["home-appliances-samsung-electronics", "home-appliances-lg-electronics", "home-appliances-cuckoo"]
+      "related": [
+        "home-appliances-samsung-electronics",
+        "home-appliances-lg-electronics",
+        "home-appliances-cuckoo"
+      ],
+      "figure": {
+        "src": "./assets/industry-guides/home-appliances.jpg",
+        "alt": "냉장고·세탁기·공기청정기의 열유동·기구·제어·스마트홈·시험·생산·사용 경험을 보여주는 새로 제작한 설명 그림.",
+        "caption": "가전 개발은 열·기구·전자·연결 기능과 안전·생산·사용 경험을 함께 다룹니다."
+      }
     },
     "home-appliances-samsung-electronics": {
       "updatedAt": "2026-11-28",
@@ -98,11 +119,24 @@
         }
       ],
       "sources": [
-        { "title": "삼성전자 · Consumer Electronics 사업 정보", "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/" },
-        { "title": "삼성전자 비즈니스 · 주방·리빙 가전과 SmartThings 솔루션", "url": "https://www.samsung.com/sec/business/info/sitemap/" },
-        { "title": "삼성전자 · 기업 및 사업부 개요", "url": "https://news.samsung.com/global/fast-facts" }
+        {
+          "title": "삼성전자 · Consumer Electronics 사업 정보",
+          "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/"
+        },
+        {
+          "title": "삼성전자 비즈니스 · 주방·리빙 가전과 SmartThings 솔루션",
+          "url": "https://www.samsung.com/sec/business/info/sitemap/"
+        },
+        {
+          "title": "삼성전자 · 기업 및 사업부 개요",
+          "url": "https://news.samsung.com/global/fast-facts"
+        }
       ],
-      "related": ["home-appliances-industry-map", "home-appliances-lg-electronics", "home-appliances-cuckoo"]
+      "related": [
+        "home-appliances-industry-map",
+        "home-appliances-lg-electronics",
+        "home-appliances-cuckoo"
+      ]
     },
     "home-appliances-lg-electronics": {
       "updatedAt": "2026-11-28",
@@ -142,12 +176,28 @@
         }
       ],
       "sources": [
-        { "title": "LG전자 · 기업 정보와 사업 구분", "url": "https://www.lg.com/global/about-lg/corporate-information/" },
-        { "title": "LG전자 · 사업 영역", "url": "https://www.lg.com/global/our-business/" },
-        { "title": "LG전자 · 2024-2025 지속가능경영보고서", "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2024-2025_LGE_Sustainability_Report_English.pdf" },
-        { "title": "LG Careers · 채용·직무 소개", "url": "https://careers.lg.com/channel/detail/lge" }
+        {
+          "title": "LG전자 · 기업 정보와 사업 구분",
+          "url": "https://www.lg.com/global/about-lg/corporate-information/"
+        },
+        {
+          "title": "LG전자 · 사업 영역",
+          "url": "https://www.lg.com/global/our-business/"
+        },
+        {
+          "title": "LG전자 · 2024-2025 지속가능경영보고서",
+          "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2024-2025_LGE_Sustainability_Report_English.pdf"
+        },
+        {
+          "title": "LG Careers · 채용·직무 소개",
+          "url": "https://careers.lg.com/channel/detail/lge"
+        }
       ],
-      "related": ["home-appliances-industry-map", "home-appliances-samsung-electronics", "home-appliances-cuckoo"]
+      "related": [
+        "home-appliances-industry-map",
+        "home-appliances-samsung-electronics",
+        "home-appliances-cuckoo"
+      ]
     },
     "home-appliances-cuckoo": {
       "updatedAt": "2026-11-28",
@@ -187,11 +237,936 @@
         }
       ],
       "sources": [
-        { "title": "쿠쿠 · 기업 소개와 제품군", "url": "https://www.cuckoo.co.kr/company/cuckooGuideCuckooIntroduce" },
-        { "title": "쿠쿠 · 공식 웹사이트", "url": "https://www.cuckoo.co.kr/" },
-        { "title": "국가기술표준원 · 전기용품 안전관리제도", "url": "https://www.kats.go.kr/content.do?cmsid=44" }
+        {
+          "title": "쿠쿠 · 기업 소개와 제품군",
+          "url": "https://www.cuckoo.co.kr/company/cuckooGuideCuckooIntroduce"
+        },
+        {
+          "title": "쿠쿠 · 공식 웹사이트",
+          "url": "https://www.cuckoo.co.kr/"
+        },
+        {
+          "title": "국가기술표준원 · 전기용품 안전관리제도",
+          "url": "https://www.kats.go.kr/content.do?cmsid=44"
+        }
       ],
-      "related": ["home-appliances-industry-map", "home-appliances-samsung-electronics", "home-appliances-lg-electronics"]
+      "related": [
+        "home-appliances-industry-map",
+        "home-appliances-samsung-electronics",
+        "home-appliances-lg-electronics"
+      ]
+    },
+    "home-appliances-role-thermal-design": {
+      "updatedAt": "2026-11-28",
+      "intro": "열유동 엔지니어는 냉장고·에어컨·공기청정기에서 열과 공기가 이동하는 경로를 설계합니다. 온도·습도·소음·에너지 소비를 함께 고려하며 냉매 회로, 단열, 팬·덕트와 센서 제어가 영향을 주고받습니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "열유동 엔지니어는 냉장고·에어컨·공기청정기에서 열과 공기가 이동하는 경로를 설계합니다. 온도·습도·소음·에너지 소비를 함께 고려하며 냉매 회로, 단열, 팬·덕트와 센서 제어가 영향을 주고받습니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "전도·대류·복사와 열저항 네트워크",
+            "증발·압축·응축·팽창을 잇는 냉동 사이클",
+            "팬 곡선, 유량·압력 손실과 열교환 성능",
+            "응축·성에·소음·전력 소비의 상충"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "가전 열유동·냉동공조 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "사용 조건 정의",
+                "detail": "실내외 온도·습도·부하와 목표 성능을 정합니다."
+              },
+              {
+                "label": "열·유동 경로 구성",
+                "detail": "단열, 열교환기, 팬과 덕트의 경계를 설정합니다."
+              },
+              {
+                "label": "해석·측정",
+                "detail": "온도 센서 위치와 유량 조건으로 에너지 흐름을 비교합니다."
+              },
+              {
+                "label": "제어·효율 개선",
+                "detail": "측정 결과와 사용 시나리오로 대안을 평가합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "열전달과 열저항 모델을 작은 상자로 계산합니다.",
+            "냉동 사이클 네 과정을 압력·온도 변화와 함께 그립니다.",
+            "가상 냉장 공간의 센서 위치와 측정 편차를 분석합니다.",
+            "공개 효율 자료와 제품 설명에서 비교 조건을 확인합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "단열 상자의 온도 회복 가상 데이터를 분석하고 센서 위치·문 열림 횟수 가정의 영향을 설명하세요. 냉매 회로나 고전압 장치는 다루지 않습니다."
+          ],
+          "items": [
+            "열경로·냉동 사이클 도식",
+            "온도 측정 계획·가상 데이터 그래프",
+            "효율·소음·응축 상충 분석"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "열교환기를 크게 만들면 무조건 성능이 좋아질까요?",
+              "answer": "열교환은 향상될 수 있지만 크기·재료비·유동 저항·팬 전력·소음·제조성도 달라집니다. 운전 조건과 시스템 전체 에너지를 확인해야 합니다.",
+              "followup": "시험실과 실제 가정 사용 결과가 다르면 어떻게 분석하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "국가기술표준원 · 전기용품 안전관리 안내",
+          "url": "https://www.kats.go.kr/content.do?cmsid=44"
+        },
+        {
+          "title": "LG전자 채용 · 직무·채용 정보",
+          "url": "https://careers.lg.com/channel/detail/lge"
+        },
+        {
+          "title": "삼성전자 · Consumer Electronics 사업",
+          "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/"
+        },
+        {
+          "title": "ENERGY STAR · 냉장고",
+          "url": "https://www.energystar.gov/products/refrigerators"
+        },
+        {
+          "title": "LG전자 · 기업 정보",
+          "url": "https://www.lg.com/global/about-lg/corporate-information/"
+        }
+      ],
+      "related": [
+        "home-appliances-industry-map",
+        "home-appliances-samsung-electronics",
+        "home-appliances-role-mechanical-design"
+      ]
+    },
+    "home-appliances-role-mechanical-design": {
+      "updatedAt": "2026-11-28",
+      "intro": "기구설계는 제품 외관·내부 구조·구동부·체결부·조작부가 수명·소음·안전·조립 조건을 만족하도록 설계합니다. CAD뿐 아니라 공차, 소재, 제조·조립 순서, 수리성과 실제 하중을 함께 고려합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "기구설계는 제품 외관·내부 구조·구동부·체결부·조작부가 수명·소음·안전·조립 조건을 만족하도록 설계합니다. CAD뿐 아니라 공차, 소재, 제조·조립 순서, 수리성과 실제 하중을 함께 고려합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "기구학·하중 경로·강성·피로와 체결",
+            "치수 공차·공차 누적과 조립성",
+            "플라스틱·금속 소재와 사출·판금·절삭 특성",
+            "진동·소음·마찰·마모가 사용자 체감에 주는 영향"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "가전 기구설계 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "요구·공간 정의",
+                "detail": "크기, 조작, 하중, 수명과 내부 부품 경계를 정합니다."
+              },
+              {
+                "label": "구조·소재 선정",
+                "detail": "강성·공차·제조·비용에 맞춘 부품 구조를 설계합니다."
+              },
+              {
+                "label": "조립·시험 검토",
+                "detail": "체결 순서, 공구 접근, 반복 조작과 진동을 확인합니다."
+              },
+              {
+                "label": "양산 피드백",
+                "detail": "시제품과 생산 편차를 반영해 도면·공차를 개선합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "기계제도와 치수·기하공차의 의미를 복습합니다.",
+            "간단한 힌지·손잡이를 CAD로 그리고 하중 경로를 표시합니다.",
+            "공차 누적이 조립 간극에 주는 영향을 계산합니다.",
+            "금형·판금·조립 공정에 따른 형상 선택을 비교합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "공기청정기 필터 덮개의 잠금 구조를 대상으로 사용 힘·반복 개폐·공차·청소·수리 접근성을 비교하세요."
+          ],
+          "items": [
+            "부품 3D 모델과 조립 분해도",
+            "공차 누적 계산 및 소재·공정 비교",
+            "시험 시나리오와 고장 가능성"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "부품 수를 줄이는 것이 항상 좋은 설계인가요?",
+              "answer": "원가와 조립 단계는 줄일 수 있지만 수리·교체·강도·공차·사용 편의에 영향을 줍니다. 기능과 수명주기 조건을 정하고 전체 조립·서비스 결과로 비교합니다.",
+              "followup": "시제품 덮개가 반복 사용 후 느슨해지면 무엇을 측정하고 비교하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "국가기술표준원 · 전기용품 안전관리 안내",
+          "url": "https://www.kats.go.kr/content.do?cmsid=44"
+        },
+        {
+          "title": "LG전자 채용 · 직무·채용 정보",
+          "url": "https://careers.lg.com/channel/detail/lge"
+        },
+        {
+          "title": "삼성전자 · Consumer Electronics 사업",
+          "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/"
+        },
+        {
+          "title": "ENERGY STAR · 냉장고",
+          "url": "https://www.energystar.gov/products/refrigerators"
+        },
+        {
+          "title": "LG전자 · 기업 정보",
+          "url": "https://www.lg.com/global/about-lg/corporate-information/"
+        }
+      ],
+      "related": [
+        "home-appliances-industry-map",
+        "home-appliances-lg-electronics",
+        "home-appliances-role-electronics-control"
+      ]
+    },
+    "home-appliances-role-electronics-control": {
+      "updatedAt": "2026-11-28",
+      "intro": "전자·제어 엔지니어는 센서 입력, 전원, MCU와 모터·히터 구동을 연결해 제품 기능이 조건에 맞게 동작하도록 만듭니다. 전기 안전, 오동작 방지, 대기전력과 전자파 적합성이 중요합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "전자·제어 엔지니어는 센서 입력, 전원, MCU와 모터·히터 구동을 연결해 제품 기능이 조건에 맞게 동작하도록 만듭니다. 전기 안전, 오동작 방지, 대기전력과 전자파 적합성이 중요합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "저전압 전원·아날로그 입력·ADC·센서 신호",
+            "피드백 제어와 상태기계, 임계값·히스테리시스",
+            "모터·팬·히터 구동과 보호 회로 개념",
+            "EMC, 접지, 절연·과전류 보호의 안전 역할"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "가전 전자회로·제어 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "입력·출력 정의",
+                "detail": "센서 범위와 액추에이터 상태·안전 경계를 정합니다."
+              },
+              {
+                "label": "제어 로직 설계",
+                "detail": "상태 전이, 제어 주기와 오류 상태를 명세합니다."
+              },
+              {
+                "label": "회로·펌웨어 검토",
+                "detail": "전원·신호·구동 경로와 보호 조건을 검토합니다."
+              },
+              {
+                "label": "저전압 시뮬레이션",
+                "detail": "가상 센서와 테스트 보드로 경계값·오류를 점검합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "전압·전류·저항과 센서 분압 회로를 복습합니다.",
+            "온도 센서의 히스테리시스 제어를 시뮬레이션합니다.",
+            "모터 대신 LED 같은 안전한 저전압 출력으로 상태 전이를 확인합니다.",
+            "KATS 안전 안내에서 안전확인·인증 개념을 읽습니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "저전압 교육 보드에서 가전 팬 속도 표시 상태를 모의하고 센서 단선·범위 초과를 처리하세요. 가정용 전원·고전압·실제 히터나 모터에 연결하지 않습니다."
+          ],
+          "items": [
+            "입출력 블록도와 회로 가정",
+            "상태기계 및 경계값 시험표",
+            "전기 안전·EMC 확인 질문"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "센서 노이즈로 출력이 반복해서 켜졌다 꺼지는 문제를 어떻게 줄이겠습니까?",
+              "answer": "센서 설치·필터링·샘플링을 확인하고 임계값 주변에 히스테리시스를 둘 수 있습니다. 필터 지연이 안전 반응을 늦추지 않는지 함께 검증해야 합니다.",
+              "followup": "고장 시 제품이 어떤 상태로 가야 하는지는 어떻게 결정하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "국가기술표준원 · 전기용품 안전관리 안내",
+          "url": "https://www.kats.go.kr/content.do?cmsid=44"
+        },
+        {
+          "title": "LG전자 채용 · 직무·채용 정보",
+          "url": "https://careers.lg.com/channel/detail/lge"
+        },
+        {
+          "title": "삼성전자 · Consumer Electronics 사업",
+          "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/"
+        },
+        {
+          "title": "ENERGY STAR · 냉장고",
+          "url": "https://www.energystar.gov/products/refrigerators"
+        },
+        {
+          "title": "LG전자 · 기업 정보",
+          "url": "https://www.lg.com/global/about-lg/corporate-information/"
+        }
+      ],
+      "related": [
+        "home-appliances-industry-map",
+        "home-appliances-cuckoo",
+        "home-appliances-role-iot-platform"
+      ]
+    },
+    "home-appliances-role-iot-platform": {
+      "updatedAt": "2026-11-28",
+      "intro": "가전 IoT 플랫폼은 제품이 안전하게 계정·네트워크에 등록되고 상태를 전달하며 앱과 서비스가 일관된 경험을 제공하도록 연결합니다. 기기 상태, 네트워크 장애, 개인정보와 소프트웨어 업데이트를 함께 고려합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "가전 IoT 플랫폼은 제품이 안전하게 계정·네트워크에 등록되고 상태를 전달하며 앱과 서비스가 일관된 경험을 제공하도록 연결합니다. 기기 상태, 네트워크 장애, 개인정보와 소프트웨어 업데이트를 함께 고려합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "기기-게이트웨이-클라우드-앱의 메시지 흐름과 경계",
+            "이벤트·명령·상태 동기화 및 재시도·중복 처리",
+            "기기 등록·인증·권한·보안 업데이트의 생명주기",
+            "데이터 최소화, 동의·보존·삭제와 개인정보 보호"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "가전 IoT·서비스 플랫폼 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "사용 사례 모델링",
+                "detail": "사용자 기능과 기기·앱·서버의 상태를 정의합니다."
+              },
+              {
+                "label": "메시지·API 설계",
+                "detail": "이벤트 구조, 오류 코드, 재시도와 버전 호환을 정합니다."
+              },
+              {
+                "label": "장애·보안 검토",
+                "detail": "오프라인·중복 명령·권한 오류·업데이트 실패를 점검합니다."
+              },
+              {
+                "label": "운영 지표 설계",
+                "detail": "연결 성공·지연·오류율과 최소 개인정보 지표를 추적합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "HTTP·MQTT와 이벤트 메시징 기본 개념을 학습합니다.",
+            "가짜 센서 데이터로 기기 상태를 보여주는 로컬 대시보드를 만듭니다.",
+            "단절·재접속·중복 이벤트를 테스트 데이터로 시뮬레이션합니다.",
+            "개인정보 안내를 참고해 필요한 데이터만 수집하는 설계를 작성합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "로컬에서 가짜 공기질 센서 데이터를 받아 그래프로 표시하고 네트워크 끊김과 마지막 업데이트 시각을 보여주세요. 실기기 인증 정보나 개인정보를 수집하지 않습니다."
+          ],
+          "items": [
+            "기기-서비스 데이터 흐름도",
+            "가상 이벤트 스키마·API 명세",
+            "오프라인·중복·권한 오류 시나리오"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "네트워크가 복구될 때 오래된 명령을 다시 실행하면 어떤 문제가 생길 수 있나요?",
+              "answer": "사용자는 이미 명령을 취소했거나 기기 상태가 달라졌을 수 있습니다. 명령 만료, 멱등성, 현재 상태 확인과 사용자 알림 기준을 설계해야 합니다.",
+              "followup": "오류 데이터를 추적하며 개인정보 노출을 줄이는 방법을 설명해보세요."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "국가기술표준원 · 전기용품 안전관리 안내",
+          "url": "https://www.kats.go.kr/content.do?cmsid=44"
+        },
+        {
+          "title": "LG전자 채용 · 직무·채용 정보",
+          "url": "https://careers.lg.com/channel/detail/lge"
+        },
+        {
+          "title": "삼성전자 · Consumer Electronics 사업",
+          "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/"
+        },
+        {
+          "title": "ENERGY STAR · 냉장고",
+          "url": "https://www.energystar.gov/products/refrigerators"
+        },
+        {
+          "title": "LG전자 · 기업 정보",
+          "url": "https://www.lg.com/global/about-lg/corporate-information/"
+        }
+      ],
+      "related": [
+        "home-appliances-industry-map",
+        "home-appliances-samsung-electronics",
+        "home-appliances-role-product-validation"
+      ]
+    },
+    "home-appliances-role-product-validation": {
+      "updatedAt": "2026-11-28",
+      "intro": "제품검증 엔지니어는 설계 요구와 안전·성능 기준을 제품 시험, 분석과 사용성 확인으로 증명합니다. 재현 가능한 조건과 합격 기준으로 설계가 의도한 환경에서 작동하는지 확인합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "제품검증 엔지니어는 설계 요구와 안전·성능 기준을 제품 시험, 분석과 사용성 확인으로 증명합니다. 재현 가능한 조건과 합격 기준으로 설계가 의도한 환경에서 작동하는지 확인합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "요구 기반 시험 설계와 객관적 합격 기준",
+            "신뢰성·수명 시험과 표본·가속 조건의 한계",
+            "안전인증·안전확인 제도와 제품군별 적용 범위",
+            "사용성 시험, 위험 분석, 장비 교정·측정 불확도"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "가전 제품검증·안전 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "요구·규격 매핑",
+                "detail": "제품 요구를 적용 시험·조건·기준에 연결합니다."
+              },
+              {
+                "label": "시험 준비",
+                "detail": "시료 버전, 장비 교정, 절차와 안전 조건을 확인합니다."
+              },
+              {
+                "label": "수행·분석",
+                "detail": "편차·실패·사용자 오류를 기록하고 재현성을 점검합니다."
+              },
+              {
+                "label": "결함 종결",
+                "detail": "원인·설계 변경·회귀 시험·승인 근거를 연결합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "제품 기능에 요구·측정 방법·합격 기준을 연결합니다.",
+            "공공 안전 안내에서 제품군별 적용 제도 차이를 확인합니다.",
+            "가상 결과에서 평균·분산·실패 모드를 함께 분석합니다.",
+            "재현 단계와 장비·버전을 포함한 결함 보고서를 작성합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "가상 공기청정기 센서 표시 기능에 대해 요구사항 기반 시험과 오류 입력 시험을 작성하고 실패 재현 계획을 세우세요."
+          ],
+          "items": [
+            "시험 요구 매트릭스",
+            "절차·시료·장비·합격 기준이 담긴 테스트 케이스",
+            "결함 보고 및 수정 후 회귀 확인"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "시험에서 제품이 한 번 실패하면 어떻게 다음 행동을 정하겠습니까?",
+              "answer": "결과를 보존하고 조건·장비·시료 버전을 확인해 재현성과 안전 영향을 평가합니다. 임의로 재시험해 실패를 없애지 않고 결함 조사와 변경 후 회귀 시험으로 종결합니다.",
+              "followup": "사용자 환경에서만 재현되는 문제를 시험실 조건으로 어떻게 옮기겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "국가기술표준원 · 전기용품 안전관리 안내",
+          "url": "https://www.kats.go.kr/content.do?cmsid=44"
+        },
+        {
+          "title": "LG전자 채용 · 직무·채용 정보",
+          "url": "https://careers.lg.com/channel/detail/lge"
+        },
+        {
+          "title": "삼성전자 · Consumer Electronics 사업",
+          "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/"
+        },
+        {
+          "title": "ENERGY STAR · 냉장고",
+          "url": "https://www.energystar.gov/products/refrigerators"
+        },
+        {
+          "title": "LG전자 · 기업 정보",
+          "url": "https://www.lg.com/global/about-lg/corporate-information/"
+        }
+      ],
+      "related": [
+        "home-appliances-industry-map",
+        "home-appliances-lg-electronics",
+        "home-appliances-role-manufacturing-automation"
+      ]
+    },
+    "home-appliances-role-manufacturing-automation": {
+      "updatedAt": "2026-11-28",
+      "intro": "제조·자동화 엔지니어는 가전 조립·검사·포장 공정에 설비와 제어를 적용해 품질·생산성·작업 안전을 높입니다. 자동화 장비를 늘리기보다 공정 변동, 작업자 역할, 설비 정지와 정비 조건을 먼저 이해해야 합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "제조·자동화 엔지니어는 가전 조립·검사·포장 공정에 설비와 제어를 적용해 품질·생산성·작업 안전을 높입니다. 자동화 장비를 늘리기보다 공정 변동, 작업자 역할, 설비 정지와 정비 조건을 먼저 이해해야 합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "공정 사이클 타임·택트·라인 밸런싱과 OEE",
+            "PLC 입출력, 순차 제어, 인터록과 비상정지 개념",
+            "센서·비전·로봇 적용 범위와 오검출·미검출 위험",
+            "설비 변경관리, 예방정비, 안전과 데이터 추적"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "가전 제조·자동화 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "공정 관찰",
+                "detail": "품질 요구, 반복 작업, 위험·병목과 예외를 기록합니다."
+              },
+              {
+                "label": "자동화 후보 선정",
+                "detail": "안전·품질·투자·정비를 비교해 범위를 정합니다."
+              },
+              {
+                "label": "제어·검사 설계",
+                "detail": "입출력, 인터록, 검사 기준과 불량 처리 흐름을 설계합니다."
+              },
+              {
+                "label": "시운전·개선",
+                "detail": "시뮬레이션과 승인된 절차로 성능·안전을 확인합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "일상 제품 조립 공정의 시간 관찰과 택트 계산을 합니다.",
+            "PLC 래더·상태기계 기본 예제를 시뮬레이터에서 익힙니다.",
+            "안전문·비상정지·불량 분리 인터록 요구를 문서화합니다.",
+            "정지 시간·불량 수를 분리해 가상 OEE를 계산합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "가상 소형 가전 포장 공정의 바코드 확인·누락 감지를 시뮬레이션하고 오검출·미검출과 정지 복구를 검토하세요. 실제 산업용 로봇이나 전원은 작동하지 않습니다."
+          ],
+          "items": [
+            "공정도와 자동화 전후 비교",
+            "입출력·인터록 상태도",
+            "안전·품질·정비 인수 체크리스트"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "작업자를 줄이는 자동화가 좋은 개선안인지 판단하기 전 무엇을 확인해야 할까요?",
+              "answer": "반복 작업 병목과 품질 위험을 줄이는지, 정지 시 영향과 정비·교육이 감당 가능한지 살펴야 합니다. 작업자 안전과 새 위험, 예외 처리와 투자 조건도 평가합니다.",
+              "followup": "자동화 뒤 불량은 줄었지만 설비 정지가 늘면 어떻게 판단하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "국가기술표준원 · 전기용품 안전관리 안내",
+          "url": "https://www.kats.go.kr/content.do?cmsid=44"
+        },
+        {
+          "title": "LG전자 채용 · 직무·채용 정보",
+          "url": "https://careers.lg.com/channel/detail/lge"
+        },
+        {
+          "title": "삼성전자 · Consumer Electronics 사업",
+          "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/"
+        },
+        {
+          "title": "ENERGY STAR · 냉장고",
+          "url": "https://www.energystar.gov/products/refrigerators"
+        },
+        {
+          "title": "LG전자 · 기업 정보",
+          "url": "https://www.lg.com/global/about-lg/corporate-information/"
+        }
+      ],
+      "related": [
+        "home-appliances-industry-map",
+        "home-appliances-cuckoo",
+        "home-appliances-role-product-planning-ux"
+      ]
+    },
+    "home-appliances-role-product-planning-ux": {
+      "updatedAt": "2026-11-28",
+      "intro": "제품기획·UX는 고객 생활 맥락을 조사해 기능·가격·사용 경험의 우선순위를 정하고 개발·디자인·생산·서비스와 실행 가능성을 맞춥니다. 구매 후의 설치·관리·수리·에너지 비용도 경험 범위에 포함됩니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "제품기획·UX는 고객 생활 맥락을 조사해 기능·가격·사용 경험의 우선순위를 정하고 개발·디자인·생산·서비스와 실행 가능성을 맞춥니다. 구매 후의 설치·관리·수리·에너지 비용도 경험 범위에 포함됩니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "시장 자료·인터뷰·관찰을 이용한 문제 정의와 편향 관리",
+            "사용자 여정, 핵심 과업, 접근성·사용성 지표",
+            "기능 우선순위와 원가·제조·서비스 가능성의 균형",
+            "제품 수명주기, 에너지, 수리·업데이트·폐기 관점"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "가전 제품기획·사용자경험 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "사용자·시장 조사",
+                "detail": "누구의 어떤 생활 상황인지 근거를 모아 정합니다."
+              },
+              {
+                "label": "요구 우선순위",
+                "detail": "빈도·영향·실현 가능성과 위험을 비교합니다."
+              },
+              {
+                "label": "경험 시제품",
+                "detail": "설치·조작·알림·청소·수리 흐름을 시험할 형태로 만듭니다."
+              },
+              {
+                "label": "검증·학습",
+                "detail": "사용성·품질·서비스 지표를 다음 개선에 반영합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "중립적인 인터뷰 질문과 관찰 기록을 설계합니다.",
+            "가전 설치-사용-청소-수리 사용자 여정을 그립니다.",
+            "기능 요구에 성공 지표·접근성·에너지·서비스 영향을 연결합니다.",
+            "경쟁 제품은 확인된 공개 기능과 출처를 분리해 비교합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "소형 가전 필터 교체 경험의 가상 조사 계획을 만들고 혼란 지점과 더 나은 안내·구조를 프로토타입으로 제안하세요."
+          ],
+          "items": [
+            "사용자 근거와 문제 정의",
+            "여정 지도·기능 우선순위 표",
+            "테스트 계획과 성공 지표"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "기능 아이디어가 많을 때 무엇을 먼저 개발할지 어떻게 정하겠습니까?",
+              "answer": "사용자 영향·빈도, 안전·규정, 제조·서비스 가능성, 비용과 불확실성을 함께 평가합니다. 기준을 공유하고 작은 프로토타입으로 가정을 확인한 뒤 범위를 조정합니다.",
+              "followup": "응답과 실제 구매·사용 행동이 다르면 어떤 근거를 추가하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "국가기술표준원 · 전기용품 안전관리 안내",
+          "url": "https://www.kats.go.kr/content.do?cmsid=44"
+        },
+        {
+          "title": "LG전자 채용 · 직무·채용 정보",
+          "url": "https://careers.lg.com/channel/detail/lge"
+        },
+        {
+          "title": "삼성전자 · Consumer Electronics 사업",
+          "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/"
+        },
+        {
+          "title": "ENERGY STAR · 냉장고",
+          "url": "https://www.energystar.gov/products/refrigerators"
+        },
+        {
+          "title": "LG전자 · 기업 정보",
+          "url": "https://www.lg.com/global/about-lg/corporate-information/"
+        }
+      ],
+      "related": [
+        "home-appliances-industry-map",
+        "home-appliances-samsung-electronics",
+        "home-appliances-role-service-quality"
+      ]
+    },
+    "home-appliances-role-service-quality": {
+      "updatedAt": "2026-11-28",
+      "intro": "서비스품질 엔지니어는 고객 문의·수리·반품 데이터에서 반복 문제를 찾고 부품·설계·제조·사용 조건의 원인을 조사해 재발을 막습니다. 개인정보 보호와 제품 버전·증상 기록이 현장 데이터를 해석하는 출발점입니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "서비스품질 엔지니어는 고객 문의·수리·반품 데이터에서 반복 문제를 찾고 부품·설계·제조·사용 조건의 원인을 조사해 재발을 막습니다. 개인정보 보호와 제품 버전·증상 기록이 현장 데이터를 해석하는 출발점입니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "VOC 분류와 증상·원인·해결을 구분하는 데이터 품질",
+            "제품 버전·환경·고장 시점별 계층 분석",
+            "8D·근본 원인 검증과 시정 후 효과 모니터링",
+            "수리성·부품 공급·회수·재활용 등 서비스 수명주기"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "가전 서비스품질·현장품질 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "현상 수집",
+                "detail": "제품 모델·버전·증상·조건을 최소 항목으로 기록합니다."
+              },
+              {
+                "label": "패턴·영향 분석",
+                "detail": "발생률, 지역·버전·환경별 편차와 고객 영향을 비교합니다."
+              },
+              {
+                "label": "원인·대책 검증",
+                "detail": "설계·공정·사용 정보를 검토하고 가설을 데이터로 확인합니다."
+              },
+              {
+                "label": "현장 환류",
+                "detail": "서비스 안내·부품·설계 변경과 효과 지표를 갱신합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "가상 VOC를 증상·모델·시점·환경별로 분류합니다.",
+            "제품 버전별 발생률을 비교하고 표본 편향을 확인합니다.",
+            "8D의 문제 정의-원인 검증-시정-효과 확인을 작성합니다.",
+            "개인 식별 정보 없이 필요한 분석 항목을 설계합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "가상 정수기 누수 신고를 분석해 빈도가 높은 조건을 찾고 제조·설치·사용 원인을 구분할 검증 계획을 제안하세요. 실제 고객 정보는 사용하지 않습니다."
+          ],
+          "items": [
+            "개인정보 없는 VOC 분류 체계",
+            "발생률 분석과 데이터 한계",
+            "검증 가능한 원인 가설·현장 개선안"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "신고 건수만으로 특정 모델의 문제가 크다고 판단하지 않아야 하는 이유는 무엇인가요?",
+              "answer": "판매 대수나 사용 기간 등 적절한 노출량으로 발생률을 계산해야 합니다. 지역·설치·사용 조건과 표본 편향을 살피고 비교 가능한 집단을 나눕니다.",
+              "followup": "수리 후에도 증상이 반복되면 어떤 데이터를 모아 대책을 평가하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "국가기술표준원 · 전기용품 안전관리 안내",
+          "url": "https://www.kats.go.kr/content.do?cmsid=44"
+        },
+        {
+          "title": "LG전자 채용 · 직무·채용 정보",
+          "url": "https://careers.lg.com/channel/detail/lge"
+        },
+        {
+          "title": "삼성전자 · Consumer Electronics 사업",
+          "url": "https://www.samsung.com/sec/about-us/business-area/consumer-electronics/"
+        },
+        {
+          "title": "ENERGY STAR · 냉장고",
+          "url": "https://www.energystar.gov/products/refrigerators"
+        },
+        {
+          "title": "LG전자 · 기업 정보",
+          "url": "https://www.lg.com/global/about-lg/corporate-information/"
+        }
+      ],
+      "related": [
+        "home-appliances-industry-map",
+        "home-appliances-lg-electronics",
+        "home-appliances-role-thermal-design"
+      ]
     }
   }
 }

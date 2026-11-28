@@ -24,6 +24,35 @@ function externalSource(source) {
   } catch { return null; }
 }
 
+function localFigure(figure, className) {
+  if (!figure || !/^\.\/assets\/[a-z0-9/-]+\.(?:png|jpg|webp|svg)$/.test(figure.src ?? "") || !figure.alt) return null;
+  const element = node("figure", null, className);
+  const image = node("img");
+  image.src = figure.src;
+  image.alt = figure.alt;
+  image.loading = "lazy";
+  image.decoding = "async";
+  element.append(image);
+  if (figure.caption) element.append(node("figcaption", figure.caption));
+  return element;
+}
+
+function renderDiagram(diagram) {
+  if (!Array.isArray(diagram?.steps) || diagram.steps.length < 2 || diagram.steps.length > 6) return null;
+  const figure = node("figure", null, "guide-process-figure");
+  if (diagram.title) figure.append(node("p", diagram.title, "guide-process-title"));
+  const steps = node("ol", null, "guide-process-steps");
+  for (const step of diagram.steps) {
+    const item = node("li", null, "guide-process-step");
+    item.append(node("strong", step.label));
+    if (step.detail) item.append(node("span", step.detail));
+    steps.append(item);
+  }
+  figure.append(steps);
+  if (diagram.caption) figure.append(node("figcaption", diagram.caption, "guide-process-caption"));
+  return figure;
+}
+
 function renderGuide(guide, article, guides) {
   document.title = `${guide.title} | 취업 준비 자료 | 커리어맵`;
   const wrap = node("article", null, "guide-article");
@@ -33,6 +62,8 @@ function renderGuide(guide, article, guides) {
   if (article.updatedAt) header.append(node("p", `정리 ${article.updatedAt}`, "guide-article-date"));
   wrap.append(header);
   if (article.intro) wrap.append(node("p", article.intro, "guide-article-intro"));
+  const heroFigure = localFigure(article.figure, "guide-hero-figure");
+  if (heroFigure) wrap.append(heroFigure);
   for (const section of article.sections ?? []) {
     const block = node("section", null, "guide-article-section");
     block.append(node("h2", section.heading));
@@ -42,6 +73,8 @@ function renderGuide(guide, article, guides) {
       for (const item of section.items) list.append(node("li", item));
       block.append(list);
     }
+    const diagram = renderDiagram(section.diagram);
+    if (diagram) block.append(diagram);
     for (const question of section.questions ?? []) {
       const card = node("div", null, "guide-question");
       card.append(node("h3", question.question), node("p", question.answer));

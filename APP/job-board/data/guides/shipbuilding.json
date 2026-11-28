@@ -53,12 +53,33 @@
         }
       ],
       "sources": [
-        { "title": "산업통상자원부 · 2025 조선해양인 신년인사회 및 차세대 선박 과제", "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/170022/view?mno=&pageIndex=202" },
-        { "title": "HD현대 채용 · 조선해양 부문 직무 소개", "url": "https://recruit.hd.com/kr/mainLayout/job/ship" },
-        { "title": "HD현대 · 조선·해양 사업 소개", "url": "https://esg.hd.com/en/esg-approach/business" },
-        { "title": "한화오션 · 사업 소개", "url": "https://www.hanwhaocean.com/en/" }
+        {
+          "title": "산업통상자원부 · 2025 조선해양인 신년인사회 및 차세대 선박 과제",
+          "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/170022/view?mno=&pageIndex=202"
+        },
+        {
+          "title": "HD현대 채용 · 조선해양 부문 직무 소개",
+          "url": "https://recruit.hd.com/kr/mainLayout/job/ship"
+        },
+        {
+          "title": "HD현대 · 조선·해양 사업 소개",
+          "url": "https://esg.hd.com/en/esg-approach/business"
+        },
+        {
+          "title": "한화오션 · 사업 소개",
+          "url": "https://www.hanwhaocean.com/en/"
+        }
       ],
-      "related": ["shipbuilding-hd-hyundai-heavy", "shipbuilding-hanwha-ocean", "shipbuilding-samsung-heavy"]
+      "related": [
+        "shipbuilding-hd-hyundai-heavy",
+        "shipbuilding-hanwha-ocean",
+        "shipbuilding-samsung-heavy"
+      ],
+      "figure": {
+        "src": "./assets/industry-guides/shipbuilding.jpg",
+        "alt": "상선 단면과 선체 구조·기관·배관·전장·블록 생산 및 조선소 직무를 보여주는 새로 제작한 설명 그림.",
+        "caption": "선박은 구조·기관·배관·전장 설계가 생산 순서와 함께 통합되는 프로젝트 제품입니다."
+      }
     },
     "shipbuilding-hd-hyundai-heavy": {
       "updatedAt": "2026-11-28",
@@ -98,11 +119,24 @@
         }
       ],
       "sources": [
-        { "title": "HD현대 채용 · 조선해양 부문 직무 소개", "url": "https://recruit.hd.com/kr/mainLayout/job/ship" },
-        { "title": "HD현대 · 조선·해양 부문", "url": "https://esg.hd.com/en/esg-approach/business" },
-        { "title": "HD현대 채용 · 직무 안내", "url": "https://recruit.hd.com/kr/mainLayout" }
+        {
+          "title": "HD현대 채용 · 조선해양 부문 직무 소개",
+          "url": "https://recruit.hd.com/kr/mainLayout/job/ship"
+        },
+        {
+          "title": "HD현대 · 조선·해양 부문",
+          "url": "https://esg.hd.com/en/esg-approach/business"
+        },
+        {
+          "title": "HD현대 채용 · 직무 안내",
+          "url": "https://recruit.hd.com/kr/mainLayout"
+        }
       ],
-      "related": ["shipbuilding-industry-map", "shipbuilding-hanwha-ocean", "shipbuilding-samsung-heavy"]
+      "related": [
+        "shipbuilding-industry-map",
+        "shipbuilding-hanwha-ocean",
+        "shipbuilding-samsung-heavy"
+      ]
     },
     "shipbuilding-hanwha-ocean": {
       "updatedAt": "2026-11-28",
@@ -142,11 +176,24 @@
         }
       ],
       "sources": [
-        { "title": "한화오션 · 공식 사업 소개", "url": "https://www.hanwhaocean.com/en/" },
-        { "title": "한화오션 · 2025 사업 브로슈어", "url": "https://www.hanwhaocean.com/pdf/Hanwha_Ocean_Brochure_EN_2025.pdf" },
-        { "title": "한화오션 · 상선 제품 소개", "url": "https://www.hanwhaocean.com/whatwedo/cv/" }
+        {
+          "title": "한화오션 · 공식 사업 소개",
+          "url": "https://www.hanwhaocean.com/en/"
+        },
+        {
+          "title": "한화오션 · 2025 사업 브로슈어",
+          "url": "https://www.hanwhaocean.com/pdf/Hanwha_Ocean_Brochure_EN_2025.pdf"
+        },
+        {
+          "title": "한화오션 · 상선 제품 소개",
+          "url": "https://www.hanwhaocean.com/whatwedo/cv/"
+        }
       ],
-      "related": ["shipbuilding-industry-map", "shipbuilding-hd-hyundai-heavy", "shipbuilding-samsung-heavy"]
+      "related": [
+        "shipbuilding-industry-map",
+        "shipbuilding-hd-hyundai-heavy",
+        "shipbuilding-samsung-heavy"
+      ]
     },
     "shipbuilding-samsung-heavy": {
       "updatedAt": "2026-11-28",
@@ -186,11 +233,904 @@
         }
       ],
       "sources": [
-        { "title": "삼성중공업 · 회사 소개", "url": "https://samsungshi.com/En/Greeting.aspx" },
-        { "title": "삼성중공업 · 선박 제품 및 기술", "url": "https://www.samsungshi.com/En/Ps_ship.aspx" },
-        { "title": "삼성중공업 · Cedar FLNG 진수와 Smart Shipyard", "url": "https://www.samsungshi.com/En/Notice_news_view.aspx?keyfield=&keyword=&no=148" }
+        {
+          "title": "삼성중공업 · 회사 소개",
+          "url": "https://samsungshi.com/En/Greeting.aspx"
+        },
+        {
+          "title": "삼성중공업 · 선박 제품 및 기술",
+          "url": "https://www.samsungshi.com/En/Ps_ship.aspx"
+        },
+        {
+          "title": "삼성중공업 · Cedar FLNG 진수와 Smart Shipyard",
+          "url": "https://www.samsungshi.com/En/Notice_news_view.aspx?keyfield=&keyword=&no=148"
+        }
       ],
-      "related": ["shipbuilding-industry-map", "shipbuilding-hd-hyundai-heavy", "shipbuilding-hanwha-ocean"]
+      "related": [
+        "shipbuilding-industry-map",
+        "shipbuilding-hd-hyundai-heavy",
+        "shipbuilding-hanwha-ocean"
+      ]
+    },
+    "shipbuilding-role-basic-design": {
+      "updatedAt": "2026-11-28",
+      "intro": "기본설계는 선주 요구와 운항 조건을 선박 크기·속력·적재·에너지·공간 배치 목표로 바꾸고 상세설계와 생산의 기준을 세웁니다. 선박 전체 성능을 다루므로 선형·중량·추진·복원성·일정의 상충을 관리합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "기본설계는 선주 요구와 운항 조건을 선박 크기·속력·적재·에너지·공간 배치 목표로 바꾸고 상세설계와 생산의 기준을 세웁니다. 선박 전체 성능을 다루므로 선형·중량·추진·복원성·일정의 상충을 관리합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "주요 치수와 배수량·부력·무게중심의 관계",
+            "저항·추진·속력 요구와 동력 소비의 기초",
+            "중량 추정과 복원성 검토가 설계 변경에 받는 영향",
+            "선주 사양서, 기본도면, 상세설계 기준의 역할"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "조선 기본설계 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "요구 해석",
+                "detail": "운항 구역·화물·속력·연료·규정 조건을 정리합니다."
+              },
+              {
+                "label": "주요 치수 검토",
+                "detail": "선형·배수량·중량·적재 용량의 균형을 맞춥니다."
+              },
+              {
+                "label": "개념 배치",
+                "detail": "주요 구획·기관·화물 공간과 시스템 경계를 정합니다."
+              },
+              {
+                "label": "기준선 확정",
+                "detail": "성능 가정·위험·도면·사양을 상세설계에 전달합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "부력·배수량·무게중심을 작은 부유체 예제로 설명합니다.",
+            "선주 요구를 설계 변수와 검토 근거로 연결합니다.",
+            "공개 선박 제품 정보를 비교해 운항 목적과 설계 제약을 요약합니다.",
+            "HD현대 직무 소개와 IMO 에너지 효율 개요를 함께 읽습니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "가상의 연안 화물선 개념안으로 화물·항속·속력 요구를 설계 목표와 검토 질문으로 바꾸세요. 실제 항해 안전 설계나 승인 치수를 제시하지 않습니다."
+          ],
+          "items": [
+            "요구-설계 변수 연결표",
+            "주요 배치 개념 스케치",
+            "상충 조건과 추가 확인 항목"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "초기 선박 개념설계에서 중량 추정 오차가 중요한 이유는 무엇인가요?",
+              "answer": "중량과 분포는 흘수·복원성·적재·속력 계산과 연결되고 설계가 구체화된 뒤 수정 비용도 커집니다. 추정 출처와 불확실성을 기록하고 단계별 실적으로 갱신해야 합니다.",
+              "followup": "속력과 연료 효율을 동시에 높이라는 요구가 있을 때 어떤 협의를 시작하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "HD현대 채용 · 조선 직무 소개",
+          "url": "https://recruit.hd.com/kr/mainLayout/job/ship"
+        },
+        {
+          "title": "국제해사기구(IMO) · 선박 에너지 효율 개선",
+          "url": "https://www.imo.org/en/ourwork/environment/pages/improving%20the%20energy%20efficiency%20of%20ships.aspx"
+        },
+        {
+          "title": "한화오션 · 사업 소개",
+          "url": "https://www.hanwhaocean.com/en/"
+        },
+        {
+          "title": "삼성중공업 · 선박 제품",
+          "url": "https://www.samsungshi.com/En/Ps_ship.aspx"
+        }
+      ],
+      "related": [
+        "shipbuilding-industry-map",
+        "shipbuilding-hd-hyundai-heavy",
+        "shipbuilding-role-structural-design"
+      ]
+    },
+    "shipbuilding-role-structural-design": {
+      "updatedAt": "2026-11-28",
+      "intro": "선체 구조설계는 파랑·적재·자중 등 운항 하중을 견디도록 선체의 종·횡 구조와 판·보강재 구성을 정합니다. 계산, 규칙 검토, 해석과 피로·부식 고려를 연결해 구조 안전성과 제작성을 확인합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "선체 구조설계는 파랑·적재·자중 등 운항 하중을 견디도록 선체의 종·횡 구조와 판·보강재 구성을 정합니다. 계산, 규칙 검토, 해석과 피로·부식 고려를 연결해 구조 안전성과 제작성을 확인합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "선체 종강도와 국부 하중의 하중 경로",
+            "판·보강재의 굽힘, 좌굴, 피로와 응력 집중",
+            "부식 여유, 재료 등급, 용접 상세와 수명 영향",
+            "유한요소 모델의 경계·하중 조건과 검증 범위"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "선체 구조설계 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "하중 조건 파악",
+                "detail": "구조 구역과 적용할 하중·지지 조건을 확인합니다."
+              },
+              {
+                "label": "구조 배치",
+                "detail": "판 두께와 보강재 방향을 하중 전달 경로에 맞춥니다."
+              },
+              {
+                "label": "계산·검토",
+                "detail": "규칙 계산과 해석, 피로·좌굴 가능성을 비교합니다."
+              },
+              {
+                "label": "제작성 검토",
+                "detail": "용접 접근성·공차·검사 위치와 설계 가정을 기록합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "재료역학의 보·판 굽힘과 좌굴을 간단한 예제로 학습합니다.",
+            "구조 부재 하중 경로와 경계 조건을 도식화합니다.",
+            "공개 자료에서 피로·부식이 구조 수명에 주는 영향을 요약합니다.",
+            "해석 결과와 손 계산을 비교해 추세를 확인합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "교육용 얇은 판과 보강재 모델의 하중 방향을 바꿔 변형 추세를 비교하고 가정을 설명하세요. 실제 선박 구조치수나 승인용 계산서는 만들지 않습니다."
+          ],
+          "items": [
+            "하중·지지조건 도식",
+            "간이 계산 또는 해석 비교",
+            "피로·부식·용접 검토 목록"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "해석에서 최대 응력이 허용치보다 낮으면 설계를 바로 확정해도 될까요?",
+              "answer": "하중·경계조건·재료·결함 가정이 적절한지 확인합니다. 피로, 좌굴, 국부 상세, 용접 품질과 제조 공차가 별도 검토를 요구할 수 있습니다.",
+              "followup": "계산 결과와 규칙 기반 판단이 다르면 어떤 순서로 조사하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "HD현대 채용 · 조선 직무 소개",
+          "url": "https://recruit.hd.com/kr/mainLayout/job/ship"
+        },
+        {
+          "title": "국제해사기구(IMO) · 선박 에너지 효율 개선",
+          "url": "https://www.imo.org/en/ourwork/environment/pages/improving%20the%20energy%20efficiency%20of%20ships.aspx"
+        },
+        {
+          "title": "한화오션 · 사업 소개",
+          "url": "https://www.hanwhaocean.com/en/"
+        },
+        {
+          "title": "삼성중공업 · 선박 제품",
+          "url": "https://www.samsungshi.com/En/Ps_ship.aspx"
+        }
+      ],
+      "related": [
+        "shipbuilding-industry-map",
+        "shipbuilding-hanwha-ocean",
+        "shipbuilding-role-piping-outfitting"
+      ]
+    },
+    "shipbuilding-role-piping-outfitting": {
+      "updatedAt": "2026-11-28",
+      "intro": "배관·의장설계는 냉각수·공기·소화·생활용수 등 시스템이 정해진 유량과 압력으로 기능하도록 장비·밸브·관로·지지대와 정비 공간을 배치합니다. 구획 간섭, 부식, 진동, 안전 접근과 제작 순서가 중요합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "배관·의장설계는 냉각수·공기·소화·생활용수 등 시스템이 정해진 유량과 압력으로 기능하도록 장비·밸브·관로·지지대와 정비 공간을 배치합니다. 구획 간섭, 부식, 진동, 안전 접근과 제작 순서가 중요합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "유량·압력 손실·펌프 양정의 기초",
+            "P&ID 기호와 장비·밸브 기능의 관계",
+            "재료·압력 등급·온도·부식과 연결 방식",
+            "3D 간섭·지지·열팽창·점검 공간 검토"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "선박 배관·의장설계 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "시스템 요구",
+                "detail": "유체·유량·압력·온도·안전 조건을 정리합니다."
+              },
+              {
+                "label": "계통 구성",
+                "detail": "펌프·밸브·열교환기·계측을 계통도로 연결합니다."
+              },
+              {
+                "label": "경로 배치",
+                "detail": "구획·구조·전선과 간섭, 지지·정비 공간을 검토합니다."
+              },
+              {
+                "label": "제작·시험 자료",
+                "detail": "자재·용접·검사 기록의 일관성을 확인합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "유량·압력·펌프 양정 관계를 물 순환 예제로 연습합니다.",
+            "작은 냉각 계통의 P&ID와 장비 목록을 그립니다.",
+            "구조·전선·보행 공간과 관로 간섭 체크리스트를 만듭니다.",
+            "배관 재료·압력 등급·부식 조건 선택에 필요한 입력을 정리합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "교육용 실내 냉각수 순환 장치의 계통도를 만들고 누설 감지·차단 밸브·정비 공간을 포함한 검토안을 작성하세요."
+          ],
+          "items": [
+            "계통도와 장비 목록",
+            "유량·압력 가정 및 계산서",
+            "간섭·정비·안전 검토표"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "배관 경로를 짧게 만드는 것만으로 좋은 설계라고 할 수 없는 이유는 무엇인가요?",
+              "answer": "압력손실 외에도 열팽창, 진동, 지지, 부식, 검사·교체 접근과 간섭을 고려해야 합니다. 전체 수명주기와 안전 조건을 포함해 대안을 평가해야 합니다.",
+              "followup": "설계 변경으로 관로가 이동하면 어떤 분야와 문서를 함께 확인해야 합니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "HD현대 채용 · 조선 직무 소개",
+          "url": "https://recruit.hd.com/kr/mainLayout/job/ship"
+        },
+        {
+          "title": "국제해사기구(IMO) · 선박 에너지 효율 개선",
+          "url": "https://www.imo.org/en/ourwork/environment/pages/improving%20the%20energy%20efficiency%20of%20ships.aspx"
+        },
+        {
+          "title": "한화오션 · 사업 소개",
+          "url": "https://www.hanwhaocean.com/en/"
+        },
+        {
+          "title": "삼성중공업 · 선박 제품",
+          "url": "https://www.samsungshi.com/En/Ps_ship.aspx"
+        }
+      ],
+      "related": [
+        "shipbuilding-industry-map",
+        "shipbuilding-samsung-heavy",
+        "shipbuilding-role-electrical-control"
+      ]
+    },
+    "shipbuilding-role-electrical-control": {
+      "updatedAt": "2026-11-28",
+      "intro": "전기·제어 엔지니어는 발전·배전·구동·조명·경보·자동화 장치의 전력과 신호 흐름을 설계합니다. 염분·진동·공간 제약을 고려해 회로도, 부하 목록, 케이블 경로와 시험 근거를 연결합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "전기·제어 엔지니어는 발전·배전·구동·조명·경보·자동화 장치의 전력과 신호 흐름을 설계합니다. 염분·진동·공간 제약을 고려해 회로도, 부하 목록, 케이블 경로와 시험 근거를 연결합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "단상·삼상 전력, 유효·피상전력, 부하와 보호",
+            "단선도와 배전, 케이블 허용 전류의 기초",
+            "센서-제어기-구동기 피드백과 경보 로직",
+            "중요 부하, 중복성, 전자파·접지·환경 보호"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "선박 전기·제어 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "부하·기능 목록",
+                "detail": "전력·제어 요구, 우선순위와 운전 상태를 정리합니다."
+              },
+              {
+                "label": "계통 구성",
+                "detail": "전원-배전-부하와 보호·계측 경계를 도식화합니다."
+              },
+              {
+                "label": "제어·케이블 설계",
+                "detail": "신호·전력 경로, 간섭, 환경 보호와 접근성을 검토합니다."
+              },
+              {
+                "label": "통합 시험",
+                "detail": "경보·정전·센서 이상을 안전한 시뮬레이션으로 확인합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "전력·회로 기초와 전기 안전 원칙을 복습합니다.",
+            "가상 선박 구역의 부하표와 단선도를 작성합니다.",
+            "수위 센서 기반 펌프 경보 흐름과 고장 표시를 시뮬레이션합니다.",
+            "케이블·접지·전기 장비 환경 요구를 공개 자료로 비교합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "저전압 교육용 펌프 모형의 수위 경보를 위해 입출력 목록, 상태도와 단선 개념도를 설계하세요. 실제 선박 전원이나 고전압 장비를 작업하지 않습니다."
+          ],
+          "items": [
+            "부하 목록과 단선도",
+            "센서·경보 I/O 및 상태도",
+            "고장 상태 검증 표"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "주 전원이 끊겼을 때 모든 부하에 전원을 유지해야 하나요?",
+              "answer": "모든 부하를 동일하게 유지하는 것은 비효율적일 수 있습니다. 기능 중요도와 안전 요구에 따라 부하를 분류하고 필요한 비상 전원과 차단 순서를 설계해야 합니다.",
+              "followup": "센서 단선과 실제 저수위 상황을 어떻게 구분해 경보하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "HD현대 채용 · 조선 직무 소개",
+          "url": "https://recruit.hd.com/kr/mainLayout/job/ship"
+        },
+        {
+          "title": "국제해사기구(IMO) · 선박 에너지 효율 개선",
+          "url": "https://www.imo.org/en/ourwork/environment/pages/improving%20the%20energy%20efficiency%20of%20ships.aspx"
+        },
+        {
+          "title": "한화오션 · 사업 소개",
+          "url": "https://www.hanwhaocean.com/en/"
+        },
+        {
+          "title": "삼성중공업 · 선박 제품",
+          "url": "https://www.samsungshi.com/En/Ps_ship.aspx"
+        }
+      ],
+      "related": [
+        "shipbuilding-industry-map",
+        "shipbuilding-hd-hyundai-heavy",
+        "shipbuilding-role-production-engineering"
+      ]
+    },
+    "shipbuilding-role-production-engineering": {
+      "updatedAt": "2026-11-28",
+      "intro": "조선 생산기술은 선박을 대형 블록과 작업 패키지로 나누고 도크·안벽·크레인·작업장에 맞춰 건조 순서와 물류를 설계합니다. 프로젝트별 도면 변경, 공간·중량 제약과 여러 공정의 병행이 중요한 변수입니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "조선 생산기술은 선박을 대형 블록과 작업 패키지로 나누고 도크·안벽·크레인·작업장에 맞춰 건조 순서와 물류를 설계합니다. 프로젝트별 도면 변경, 공간·중량 제약과 여러 공정의 병행이 중요한 변수입니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "블록 분할·탑재 순서와 중량·공간 제약",
+            "공정 네트워크, 임계경로, 선후행 작업과 자원 평준화",
+            "작업장 이동·양중·적치 물류의 병목",
+            "도면 완성도, 자재 조달과 현장 준비의 일정 영향"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "조선 생산기술·생산관리 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "제품·현장 분해",
+                "detail": "선체와 의장 작업을 블록·구역·패키지로 나눕니다."
+              },
+              {
+                "label": "순서·자원 계획",
+                "detail": "선후관계, 공간, 크레인, 작업반과 자재를 배정합니다."
+              },
+              {
+                "label": "진도·장애 관리",
+                "detail": "실적과 계획 차이, 선행 조건 누락·간섭을 추적합니다."
+              },
+              {
+                "label": "재계획·학습",
+                "detail": "변경과 지연 영향을 평가하고 다음 계획을 개선합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "가상 작업 패키지의 선후관계 네트워크와 임계경로를 계산합니다.",
+            "블록 적치 공간과 이동 동선을 격자 지도에 표시합니다.",
+            "도면·자재·작업장·인력의 작업 준비 체크리스트를 만듭니다.",
+            "HD현대 공개 직무에서 생산계획·공정 업무의 경계를 확인합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "작업 패키지 6개, 크레인 1대, 도면 승인 지연이 있는 가상 조립장을 만들고 일정 변경안과 병목 대응을 비교하세요."
+          ],
+          "items": [
+            "작업분해구조와 선후관계도",
+            "공간·자원 배치 지도",
+            "변경 전후 일정·위험 요약"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "조선소 진도율이 계획보다 낮을 때 일정만 단축하면 해결되지 않을 수 있는 이유는 무엇인가요?",
+              "answer": "지연 원인은 도면·자재·선행 공정·작업 공간·품질 재작업일 수 있습니다. 병목과 준비 상태를 확인하고 병행 가능성, 자원, 변경 영향을 평가해야 합니다.",
+              "followup": "도면 변경이 현장에 전달되지 않아 재작업이 생겼다면 어떤 통제를 추가하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "HD현대 채용 · 조선 직무 소개",
+          "url": "https://recruit.hd.com/kr/mainLayout/job/ship"
+        },
+        {
+          "title": "국제해사기구(IMO) · 선박 에너지 효율 개선",
+          "url": "https://www.imo.org/en/ourwork/environment/pages/improving%20the%20energy%20efficiency%20of%20ships.aspx"
+        },
+        {
+          "title": "한화오션 · 사업 소개",
+          "url": "https://www.hanwhaocean.com/en/"
+        },
+        {
+          "title": "삼성중공업 · 선박 제품",
+          "url": "https://www.samsungshi.com/En/Ps_ship.aspx"
+        }
+      ],
+      "related": [
+        "shipbuilding-industry-map",
+        "shipbuilding-hanwha-ocean",
+        "shipbuilding-role-welding-quality"
+      ]
+    },
+    "shipbuilding-role-welding-quality": {
+      "updatedAt": "2026-11-28",
+      "intro": "용접 품질 직무는 접합부가 설계 기준과 승인된 절차에 따라 제작됐는지 확인하고 결함·변형을 관리합니다. 작업자 자격, 재료·용접 조건, 검사 방법과 기록의 추적성이 중요합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "용접 품질 직무는 접합부가 설계 기준과 승인된 절차에 따라 제작됐는지 확인하고 결함·변형을 관리합니다. 작업자 자격, 재료·용접 조건, 검사 방법과 기록의 추적성이 중요합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "열영향부·잔류응력·변형이 재료와 치수에 주는 영향",
+            "WPS/PQR/WPQ의 목적과 자격·절차 구분",
+            "외관·초음파·방사선 등 비파괴검사의 적용 한계",
+            "검사 표본, 판정 기준, 장비 교정과 결함 기록"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "조선 용접·비파괴검사 품질 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "절차·재료 확인",
+                "detail": "모재, 소모재, 작업 위치와 승인 절차 버전을 확인합니다."
+              },
+              {
+                "label": "작업 전 준비",
+                "detail": "자격, 표면 상태, 환경과 치수 기준을 점검합니다."
+              },
+              {
+                "label": "검사·판정",
+                "detail": "승인된 방법과 판정 기준에 따라 검사·기록합니다."
+              },
+              {
+                "label": "부적합 종결",
+                "detail": "결함 범위를 평가하고 승인된 보수·재검사 근거를 남깁니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "용접 금속·열영향부·변형의 일반 원리를 복습합니다.",
+            "WPS·PQR·작업자 자격 기록이 증명하는 내용을 비교합니다.",
+            "비파괴검사별 결함 검출 범위와 제한을 비교합니다.",
+            "검사 장비·자격·판정 기준 확인 체크리스트를 만듭니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "용접하지 않고 가상 교육용 판재 사례의 검사 계획·시편 기록·부적합 보고서 형식을 만들어 보세요. 실제 현장 판정은 자격자의 승인 절차를 따릅니다."
+          ],
+          "items": [
+            "검사 계획과 적용 근거",
+            "절차·자격·장비 확인표",
+            "부적합 및 재검사 기록 예시"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "결함을 발견했을 때 임의로 보수 작업을 지시하지 말아야 하는 이유는 무엇인가요?",
+              "answer": "결함 종류·범위와 부재 중요도, 승인 절차가 보수 방법을 결정합니다. 통제 없이 보수하면 잔류응력·변형이나 이력 누락을 만들 수 있어 검토와 재검사가 필요합니다.",
+              "followup": "검사 결과가 서로 다르면 어떤 요인을 점검하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "HD현대 채용 · 조선 직무 소개",
+          "url": "https://recruit.hd.com/kr/mainLayout/job/ship"
+        },
+        {
+          "title": "국제해사기구(IMO) · 선박 에너지 효율 개선",
+          "url": "https://www.imo.org/en/ourwork/environment/pages/improving%20the%20energy%20efficiency%20of%20ships.aspx"
+        },
+        {
+          "title": "한화오션 · 사업 소개",
+          "url": "https://www.hanwhaocean.com/en/"
+        },
+        {
+          "title": "삼성중공업 · 선박 제품",
+          "url": "https://www.samsungshi.com/En/Ps_ship.aspx"
+        }
+      ],
+      "related": [
+        "shipbuilding-industry-map",
+        "shipbuilding-samsung-heavy",
+        "shipbuilding-role-green-propulsion"
+      ]
+    },
+    "shipbuilding-role-green-propulsion": {
+      "updatedAt": "2026-11-28",
+      "intro": "친환경 추진 직무는 선박 운항 패턴을 바탕으로 엔진·전기 추진·연료·폐열 회수 대안을 비교하고 효율·배출·안전·공급 인프라를 함께 검토합니다. 연료 이름만 바꾸지 않고 시스템 전 과정의 제약을 평가합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "친환경 추진 직무는 선박 운항 패턴을 바탕으로 엔진·전기 추진·연료·폐열 회수 대안을 비교하고 효율·배출·안전·공급 인프라를 함께 검토합니다. 연료 이름만 바꾸지 않고 시스템 전 과정의 제약을 평가합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "연료 에너지 밀도, 변환 손실과 추진 체인 효율",
+            "설계 효율(EEDI/EEXI)·운항 지표(CII)의 목적 차이",
+            "연료 저장·공급·안전 설비의 공간·중량 영향",
+            "수명주기 배출과 규제·연료 공급망 불확실성"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "조선 친환경 추진·에너지 시스템 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "운항 조건 정의",
+                "detail": "거리·속력·대기·부하 패턴과 비교 경계를 설정합니다."
+              },
+              {
+                "label": "대안 체계화",
+                "detail": "연료·엔진·전기 추진·효율 장치를 기능 블록으로 비교합니다."
+              },
+              {
+                "label": "시나리오 분석",
+                "detail": "에너지 소비·배출·공간·비용·공급 가정을 바꿔 봅니다."
+              },
+              {
+                "label": "규정·안전 검토",
+                "detail": "IMO 기준과 위험·인프라 조건을 확인합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "에너지 단위와 효율·출력·소비 관계를 복습합니다.",
+            "IMO 자료에서 설계·운항 효율 지표의 목적을 확인합니다.",
+            "같은 운항 패턴에 다른 추진 효율 가정을 적용해 계산표를 만듭니다.",
+            "대안별 연료 공급·저장·공간·안전·전 과정 배출을 비교합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "가상의 단거리 선박 운항 프로파일에서 두 추진 에너지 경로를 가정 기반으로 비교하세요. 실제 승인 설계나 위험 연료 취급 절차를 제시하지 않습니다."
+          ],
+          "items": [
+            "운항 프로파일과 계산 경계",
+            "대안 비교표·민감도 분석",
+            "규정·안전·공급망 추가 조사 항목"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "운항 탄소 지표가 나빠지면 바로 엔진 교체가 답이라고 할 수 없는 이유는 무엇인가요?",
+              "answer": "운항 속력·적재·대기·항로와 관리 방식도 소비에 영향을 줍니다. 설계 효율과 운항 지표를 구분하고 데이터 품질과 운영 조건을 확인한 뒤 대안을 비교합니다.",
+              "followup": "연료별 온실가스 배출을 비교할 때 어떤 시스템 경계를 명시하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "HD현대 채용 · 조선 직무 소개",
+          "url": "https://recruit.hd.com/kr/mainLayout/job/ship"
+        },
+        {
+          "title": "국제해사기구(IMO) · 선박 에너지 효율 개선",
+          "url": "https://www.imo.org/en/ourwork/environment/pages/improving%20the%20energy%20efficiency%20of%20ships.aspx"
+        },
+        {
+          "title": "한화오션 · 사업 소개",
+          "url": "https://www.hanwhaocean.com/en/"
+        },
+        {
+          "title": "삼성중공업 · 선박 제품",
+          "url": "https://www.samsungshi.com/En/Ps_ship.aspx"
+        }
+      ],
+      "related": [
+        "shipbuilding-industry-map",
+        "shipbuilding-hd-hyundai-heavy",
+        "shipbuilding-role-commissioning-project"
+      ]
+    },
+    "shipbuilding-role-commissioning-project": {
+      "updatedAt": "2026-11-28",
+      "intro": "시운전 엔지니어는 설치된 선박 시스템이 문서·성능·안전 기준에 맞게 통합되고 인도 준비가 되었는지 단계별로 확인합니다. 시험과 조율은 승인된 프로젝트 계획·안전 절차 안에서 선주·선급·여러 팀과 함께 진행됩니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "시운전 엔지니어는 설치된 선박 시스템이 문서·성능·안전 기준에 맞게 통합되고 인도 준비가 되었는지 단계별로 확인합니다. 시험과 조율은 승인된 프로젝트 계획·안전 절차 안에서 선주·선급·여러 팀과 함께 진행됩니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "시스템 완료도와 선행 조건, 시험 전 준비 확인",
+            "시험 절차·수용 기준·계측기와 결과 기록의 관계",
+            "Punch list의 등급·책임·기한·종결 증거 관리",
+            "일정·자원·위험·변경을 포함한 프로젝트 통제"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "조선 시운전·프로젝트 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "완료 조건 검토",
+                "detail": "시스템 구성, 도면, 선행 작업과 안전 조건을 확인합니다."
+              },
+              {
+                "label": "시험 계획 정렬",
+                "detail": "절차·인원·계측·수용 기준과 의존 관계를 맞춥니다."
+              },
+              {
+                "label": "통합 확인",
+                "detail": "시험 결과와 미결 사항을 기록하고 관계 부서를 조정합니다."
+              },
+              {
+                "label": "인도 준비",
+                "detail": "미결 조치와 문서·교육·승인 자료 종결을 확인합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "가상 펌프 시스템에 완료 체크리스트와 시험 전제조건을 작성합니다.",
+            "시험 케이스에 목적·조건·계측·합격 기준·기록 형식을 넣습니다.",
+            "일정 네트워크로 시험 간 선후관계와 지연 영향을 계산합니다.",
+            "Punch list를 심각도·책임·기한·증거로 추적합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "교육용 수처리 장치의 인수 시험 계획을 만들고 센서 오류라는 미결 사항이 일정과 승인에 주는 영향을 기록하세요."
+          ],
+          "items": [
+            "시스템 완료 체크리스트",
+            "시험 케이스와 결과 기록 양식",
+            "미결 항목·일정·책임 추적표"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "시험에서 예상 밖 결과가 나오면 일정 때문에 다음 단계로 넘어가도 될까요?",
+              "answer": "수용 기준과 안전·시스템 의존성 영향을 먼저 평가합니다. 미결 사항 심각도와 승인된 예외 절차를 확인하고 권한자 결정과 근거를 기록하겠습니다.",
+              "followup": "서로 다른 부서가 원인을 다르게 설명하면 조율을 어떻게 시작하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "HD현대 채용 · 조선 직무 소개",
+          "url": "https://recruit.hd.com/kr/mainLayout/job/ship"
+        },
+        {
+          "title": "국제해사기구(IMO) · 선박 에너지 효율 개선",
+          "url": "https://www.imo.org/en/ourwork/environment/pages/improving%20the%20energy%20efficiency%20of%20ships.aspx"
+        },
+        {
+          "title": "한화오션 · 사업 소개",
+          "url": "https://www.hanwhaocean.com/en/"
+        },
+        {
+          "title": "삼성중공업 · 선박 제품",
+          "url": "https://www.samsungshi.com/En/Ps_ship.aspx"
+        }
+      ],
+      "related": [
+        "shipbuilding-industry-map",
+        "shipbuilding-hanwha-ocean",
+        "shipbuilding-role-basic-design"
+      ]
     }
   }
 }

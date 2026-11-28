@@ -55,12 +55,33 @@
         }
       ],
       "sources": [
-        { "title": "한국자동차모빌리티산업협회 · 2025년 평가 및 2026년 전망", "url": "https://www.kama.or.kr/NewsController?board_id=12366&boardmaster_id=industry&cmd=V&menunum=0004" },
-        { "title": "현대자동차 인재채용 · 직무 소개", "url": "https://talent.hyundai.com/team/introduction.hc" },
-        { "title": "기아 · Software & AI", "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai" },
-        { "title": "현대모비스 · 기업 소개", "url": "https://www.mobis.com/en/aboutus/aboutus.do" }
+        {
+          "title": "한국자동차모빌리티산업협회 · 2025년 평가 및 2026년 전망",
+          "url": "https://www.kama.or.kr/NewsController?board_id=12366&boardmaster_id=industry&cmd=V&menunum=0004"
+        },
+        {
+          "title": "현대자동차 인재채용 · 직무 소개",
+          "url": "https://talent.hyundai.com/team/introduction.hc"
+        },
+        {
+          "title": "기아 · Software & AI",
+          "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai"
+        },
+        {
+          "title": "현대모비스 · 기업 소개",
+          "url": "https://www.mobis.com/en/aboutus/aboutus.do"
+        }
       ],
-      "related": ["automotive-hyundai-motor", "automotive-kia", "automotive-hyundai-mobis"]
+      "related": [
+        "automotive-hyundai-motor",
+        "automotive-kia",
+        "automotive-hyundai-mobis"
+      ],
+      "figure": {
+        "src": "./assets/industry-guides/automotive.jpg",
+        "alt": "전기차 단면과 배터리·전력변환기·모터·차량 전자 시스템의 관계를 보여주는 새로 제작한 설명 그림.",
+        "caption": "자동차 제품은 기계·전동화·전자·소프트웨어 시스템이 함께 작동합니다."
+      }
     },
     "automotive-hyundai-motor": {
       "updatedAt": "2026-11-28",
@@ -100,11 +121,24 @@
         }
       ],
       "sources": [
-        { "title": "현대자동차 인재채용 · 직무 소개", "url": "https://talent.hyundai.com/team/introduction.hc" },
-        { "title": "현대자동차 인재채용 · 직무 인터뷰 및 공고", "url": "https://talent.hyundai.com/eng/team/list.hc" },
-        { "title": "KAMA · 자동차 산업 전망", "url": "https://www.kama.or.kr/NewsController?board_id=12366&boardmaster_id=industry&cmd=V&menunum=0004" }
+        {
+          "title": "현대자동차 인재채용 · 직무 소개",
+          "url": "https://talent.hyundai.com/team/introduction.hc"
+        },
+        {
+          "title": "현대자동차 인재채용 · 직무 인터뷰 및 공고",
+          "url": "https://talent.hyundai.com/eng/team/list.hc"
+        },
+        {
+          "title": "KAMA · 자동차 산업 전망",
+          "url": "https://www.kama.or.kr/NewsController?board_id=12366&boardmaster_id=industry&cmd=V&menunum=0004"
+        }
       ],
-      "related": ["automotive-industry-map", "automotive-kia", "automotive-hyundai-mobis"]
+      "related": [
+        "automotive-industry-map",
+        "automotive-kia",
+        "automotive-hyundai-mobis"
+      ]
     },
     "automotive-kia": {
       "updatedAt": "2026-11-28",
@@ -144,11 +178,24 @@
         }
       ],
       "sources": [
-        { "title": "기아 · 기업 정보 및 중장기 전략", "url": "https://worldwide.kia.com/en/company/investor-relations/corporate-information" },
-        { "title": "기아 · Software & AI", "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai" },
-        { "title": "기아 · 2026 CEO Investor Day", "url": "https://worldwide.kia.com/en/newsroom/view/?id=161633" }
+        {
+          "title": "기아 · 기업 정보 및 중장기 전략",
+          "url": "https://worldwide.kia.com/en/company/investor-relations/corporate-information"
+        },
+        {
+          "title": "기아 · Software & AI",
+          "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai"
+        },
+        {
+          "title": "기아 · 2026 CEO Investor Day",
+          "url": "https://worldwide.kia.com/en/newsroom/view/?id=161633"
+        }
       ],
-      "related": ["automotive-industry-map", "automotive-hyundai-motor", "automotive-hyundai-mobis"]
+      "related": [
+        "automotive-industry-map",
+        "automotive-hyundai-motor",
+        "automotive-hyundai-mobis"
+      ]
     },
     "automotive-hyundai-mobis": {
       "updatedAt": "2026-11-28",
@@ -188,11 +235,936 @@
         }
       ],
       "sources": [
-        { "title": "현대모비스 · 기업 소개", "url": "https://www.mobis.com/en/aboutus/aboutus.do" },
-        { "title": "현대모비스 · 제품 및 기술", "url": "https://www.mobis.com/en/tech/tech.do" },
-        { "title": "현대자동차 · 직무 소개", "url": "https://talent.hyundai.com/team/introduction.hc" }
+        {
+          "title": "현대모비스 · 기업 소개",
+          "url": "https://www.mobis.com/en/aboutus/aboutus.do"
+        },
+        {
+          "title": "현대모비스 · 제품 및 기술",
+          "url": "https://www.mobis.com/en/tech/tech.do"
+        },
+        {
+          "title": "현대자동차 · 직무 소개",
+          "url": "https://talent.hyundai.com/team/introduction.hc"
+        }
       ],
-      "related": ["automotive-industry-map", "automotive-hyundai-motor", "automotive-kia"]
+      "related": [
+        "automotive-industry-map",
+        "automotive-hyundai-motor",
+        "automotive-kia"
+      ]
+    },
+    "automotive-role-vehicle-systems": {
+      "updatedAt": "2026-11-28",
+      "intro": "차량 시스템 통합은 제동·조향·전장·소프트웨어처럼 여러 팀이 만든 하위 기능이 차량 수준의 목표와 안전 조건을 함께 만족하게 조정합니다. 대표 결과물은 시스템 요구사항, 인터페이스 정의, 검증 추적표와 통합 이슈 기록입니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "차량 시스템 통합은 제동·조향·전장·소프트웨어처럼 여러 팀이 만든 하위 기능이 차량 수준의 목표와 안전 조건을 함께 만족하게 조정합니다. 대표 결과물은 시스템 요구사항, 인터페이스 정의, 검증 추적표와 통합 이슈 기록입니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "고객 요구를 측정 가능한 시스템 요구로 나누는 요구사항 분해",
+            "기능·전기·기계·소프트웨어 사이의 인터페이스와 신호 흐름",
+            "기능 간 성능·원가·무게·전력의 상충 관계와 트레이드오프",
+            "요구사항-시험 항목을 연결하는 추적성과 V 모델의 검증·확인 차이"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "차량 시스템 통합 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "요구 정리",
+                "detail": "사용 상황과 성공 기준을 문장과 측정 값으로 명확히 합니다."
+              },
+              {
+                "label": "기능 분해",
+                "detail": "상위 기능을 하위 시스템과 담당 팀의 책임으로 나눕니다."
+              },
+              {
+                "label": "통합 검토",
+                "detail": "인터페이스, 예외 상황, 변경 영향과 위험을 함께 확인합니다."
+              },
+              {
+                "label": "검증 종결",
+                "detail": "시험 근거를 요구사항에 연결하고 미해결 항목을 추적합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "사용자 상황을 하나 정해 요구사항과 수용 기준을 5개 작성합니다.",
+            "기능 블록도와 신호·전원·기구 인터페이스 표를 그립니다.",
+            "요구사항별 검증 방법(분석·검사·시험·시연)을 지정합니다.",
+            "공식 직무 소개에서 지원 회사의 시스템 책임 범위를 비교합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "가상의 차량 실내 공조 기능을 대상으로 요구사항, 인터페이스, 고장 시 안전한 동작을 정리해 시스템 설계 노트를 만드세요. 실제 차량 제어 또는 도로 시험 없이 문서와 시뮬레이션으로만 수행합니다."
+          ],
+          "items": [
+            "요구사항-검증 추적표",
+            "시스템 블록도와 인터페이스 표",
+            "상충 조건 및 선택 근거 1쪽"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "서로 다른 팀의 요구가 충돌하면 어떤 기준으로 조정하겠습니까?",
+              "answer": "우선 법규·안전과 사용자 요구를 분리해 필수 조건을 확인하고, 측정 가능한 성능·원가·일정 기준을 합의합니다. 각 대안의 영향과 가정을 기록해 책임자 검토를 받고, 결정 뒤에는 요구사항과 시험 계획을 함께 갱신하겠습니다.",
+              "followup": "결정 근거가 틀렸다고 드러나면 어떤 문서와 이해관계자를 먼저 업데이트하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "현대자동차 인재채용 · 직무 소개",
+          "url": "https://talent.hyundai.com/team/introduction.hc"
+        },
+        {
+          "title": "미국 에너지부 AFDC · 전기차 기초",
+          "url": "https://afdc.energy.gov/files/u/publication/electric_vehicles"
+        },
+        {
+          "title": "MathWorks · AUTOSAR 문서",
+          "url": "https://www.mathworks.com/help/autosar/index.html"
+        },
+        {
+          "title": "미국 NHTSA · 운전자 보조 기술",
+          "url": "https://www.nhtsa.gov/vehicle-safety/driver-assistance-technologies"
+        },
+        {
+          "title": "기아 · Software & AI",
+          "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai"
+        }
+      ],
+      "related": [
+        "automotive-industry-map",
+        "automotive-hyundai-motor",
+        "automotive-role-electrification"
+      ]
+    },
+    "automotive-role-electrification": {
+      "updatedAt": "2026-11-28",
+      "intro": "전동화 파워트레인은 배터리의 전기에너지를 구동력으로 바꾸고, 가속·감속·충전 과정의 열과 전력을 관리합니다. 역할에 따라 셀·팩, 배터리관리시스템, 인버터, 모터, 감속기와 차량 통합 중 담당 범위가 달라집니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "전동화 파워트레인은 배터리의 전기에너지를 구동력으로 바꾸고, 가속·감속·충전 과정의 열과 전력을 관리합니다. 역할에 따라 셀·팩, 배터리관리시스템, 인버터, 모터, 감속기와 차량 통합 중 담당 범위가 달라집니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "전압·전류·전력·에너지의 관계와 직류-교류 변환",
+            "모터의 토크·회전수·효율 맵과 감속기의 역할",
+            "배터리 셀·모듈·팩 구성, SOC/SOH 추정의 의미",
+            "열 발생·냉각·회생제동이 효율과 안전에 주는 영향"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "전동화 파워트레인 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "에너지 요구",
+                "detail": "주행·가속 상황에서 필요한 출력과 에너지 조건을 정합니다."
+              },
+              {
+                "label": "구성품 선택",
+                "detail": "배터리, 전력변환기, 모터와 냉각 경계를 나눕니다."
+              },
+              {
+                "label": "효율 분석",
+                "detail": "운전점별 손실과 열을 비교해 설계 선택을 검토합니다."
+              },
+              {
+                "label": "안전 검증",
+                "detail": "저전압 시뮬레이션과 문서 검토로 경계 조건을 확인합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "기초 회로와 전력·에너지 단위를 복습합니다.",
+            "공개 EV 입문 자료를 읽고 배터리-인버터-모터 에너지 흐름을 그립니다.",
+            "가상의 모터 효율 표를 만들어 운전점별 손실을 비교합니다.",
+            "DOE 대체연료 데이터센터의 EV 개요와 완성차 직무 소개를 대조합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "공개된 가상 효율 데이터를 사용해 일정 주행 패턴에서 에너지 소비를 계산하고, 배터리·모터 효율 가정이 결과에 미치는 영향을 분석하세요. 고전압 장비를 다루지 않습니다."
+          ],
+          "items": [
+            "에너지 흐름도와 변수 정의",
+            "계산 시트 또는 간단한 Python 분석",
+            "가정·한계·설계 선택 요약"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "전동화 시스템에서 효율 하나만 최대화하면 충분하지 않은 이유는 무엇인가요?",
+              "answer": "효율은 주행거리와 발열에 중요하지만 비용, 출력, 무게, 충전 시간, 내구성, 열관리와 안전이 함께 만족되어야 합니다. 운전 조건과 시스템 경계를 먼저 정하고 목표 간 상충을 비교해야 합니다.",
+              "followup": "서로 다른 주행 조건에서 어떤 변수의 민감도를 먼저 확인하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "현대자동차 인재채용 · 직무 소개",
+          "url": "https://talent.hyundai.com/team/introduction.hc"
+        },
+        {
+          "title": "미국 에너지부 AFDC · 전기차 기초",
+          "url": "https://afdc.energy.gov/files/u/publication/electric_vehicles"
+        },
+        {
+          "title": "MathWorks · AUTOSAR 문서",
+          "url": "https://www.mathworks.com/help/autosar/index.html"
+        },
+        {
+          "title": "미국 NHTSA · 운전자 보조 기술",
+          "url": "https://www.nhtsa.gov/vehicle-safety/driver-assistance-technologies"
+        },
+        {
+          "title": "기아 · Software & AI",
+          "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai"
+        }
+      ],
+      "related": [
+        "automotive-industry-map",
+        "automotive-kia",
+        "automotive-role-embedded-software"
+      ]
+    },
+    "automotive-role-embedded-software": {
+      "updatedAt": "2026-11-28",
+      "intro": "차량 임베디드 소프트웨어는 센서 입력을 읽고 제어 로직을 실행한 뒤 액추에이터나 다른 제어기와 통신하는 기능을 만듭니다. 코드는 제한된 메모리·시간·전력 조건에서 예외 상태까지 예측 가능하게 동작해야 합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "차량 임베디드 소프트웨어는 센서 입력을 읽고 제어 로직을 실행한 뒤 액추에이터나 다른 제어기와 통신하는 기능을 만듭니다. 코드는 제한된 메모리·시간·전력 조건에서 예외 상태까지 예측 가능하게 동작해야 합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "마이크로컨트롤러, 인터럽트, 타이머, 메모리와 실시간성",
+            "상태기계와 입력-처리-출력 구조 및 경계값 처리",
+            "차량 네트워크 메시지·주기·오류 검출 개념",
+            "AUTOSAR 계층과 응용 소프트웨어-기본 소프트웨어 역할 분리"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "차량 임베디드 소프트웨어 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "요구 분석",
+                "detail": "입력·출력, 실행 주기, 상태와 실패 조건을 정의합니다."
+              },
+              {
+                "label": "모듈 구현",
+                "detail": "상태기계와 단위 시험을 사용해 기능을 작은 모듈로 작성합니다."
+              },
+              {
+                "label": "통신 통합",
+                "detail": "가상 메시지와 인터페이스를 맞추고 오류 상태를 처리합니다."
+              },
+              {
+                "label": "정적·동적 검증",
+                "detail": "코드 규칙, 경계값, 시간 조건을 시뮬레이터에서 확인합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "C 기초와 포인터·비트 연산·정수 오버플로를 복습합니다.",
+            "상태기계, 단위 시험, 버전 관리로 작은 센서 알림 프로그램을 만듭니다.",
+            "AUTOSAR 공식 문서에서 계층 구조와 RTE 역할을 개념 수준으로 읽습니다.",
+            "CAN 메시지의 ID·주기·값 범위를 가진 가상 데이터로 수신 로직을 시험합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "버튼·온도 센서가 있는 가상 공조 패널의 상태기계를 구현하고, 정상·센서 단선·범위 초과 입력을 시뮬레이션하세요. 차량 제어기에 연결하거나 실차에 배포하지 않습니다."
+          ],
+          "items": [
+            "상태 전이도와 인터페이스 정의",
+            "단위 테스트 및 경계값 결과",
+            "오류 상태 처리와 코드 구조 설명"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "임베디드 기능의 시간 제약과 일반 응용 프로그램의 차이를 설명해 보세요.",
+              "answer": "임베디드는 정해진 시간 안에 입력을 처리하지 못하면 기능 안전이나 사용자 경험에 영향을 줄 수 있습니다. 실행 주기, 최악 실행 시간, 자원 한도와 오류 상태 복구를 설계·시험에서 함께 다룹니다.",
+              "followup": "주기 내 처리가 보장되지 않는 상황을 어떻게 재현하고 기록하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "현대자동차 인재채용 · 직무 소개",
+          "url": "https://talent.hyundai.com/team/introduction.hc"
+        },
+        {
+          "title": "미국 에너지부 AFDC · 전기차 기초",
+          "url": "https://afdc.energy.gov/files/u/publication/electric_vehicles"
+        },
+        {
+          "title": "MathWorks · AUTOSAR 문서",
+          "url": "https://www.mathworks.com/help/autosar/index.html"
+        },
+        {
+          "title": "미국 NHTSA · 운전자 보조 기술",
+          "url": "https://www.nhtsa.gov/vehicle-safety/driver-assistance-technologies"
+        },
+        {
+          "title": "기아 · Software & AI",
+          "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai"
+        }
+      ],
+      "related": [
+        "automotive-industry-map",
+        "automotive-hyundai-mobis",
+        "automotive-role-adas-validation"
+      ]
+    },
+    "automotive-role-adas-validation": {
+      "updatedAt": "2026-11-28",
+      "intro": "ADAS 검증은 센서와 소프트웨어가 정해진 운행 조건에서 기대한 경고·제어를 내고, 범위를 벗어난 상황에서는 위험을 줄이는지 확인합니다. 핵심은 기능 홍보가 아니라 적용 가능 조건(ODD), 시나리오, 측정 지표와 잔여 위험을 명확히 하는 것입니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "ADAS 검증은 센서와 소프트웨어가 정해진 운행 조건에서 기대한 경고·제어를 내고, 범위를 벗어난 상황에서는 위험을 줄이는지 확인합니다. 핵심은 기능 홍보가 아니라 적용 가능 조건(ODD), 시나리오, 측정 지표와 잔여 위험을 명확히 하는 것입니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "센서의 시야·해상도·환경 제약과 센서 융합의 기초",
+            "ODD와 요구사항을 시험 가능한 시나리오로 바꾸는 방법",
+            "SIL/HIL 시뮬레이션, 회귀시험, 경계·예외 조건",
+            "정밀도·재현율·지연·가용성 등 기능별 적절한 지표"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "ADAS 검증 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "운행 범위 정의",
+                "detail": "속도·조도·도로 형태 같은 적용 조건과 제외 조건을 정합니다."
+              },
+              {
+                "label": "시나리오 작성",
+                "detail": "정상·경계·센서 저하·오류 상황을 재현 가능한 입력으로 만듭니다."
+              },
+              {
+                "label": "시뮬레이션 실행",
+                "detail": "기대 결과와 실제 출력을 비교해 실패 조건을 기록합니다."
+              },
+              {
+                "label": "위험 검토",
+                "detail": "실패 심각도, 사용자 안내와 추가 시험 필요성을 추적합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "NHTSA 운전자 보조 기술 안내를 읽고 기능과 운전자 책임의 경계를 요약합니다.",
+            "고정된 가상 시나리오 10개와 기대 결과를 표로 작성합니다.",
+            "정확도만으로 평가할 때 놓치는 거짓 경고·미탐·지연 사례를 정리합니다.",
+            "자동 생성 입력을 제한된 시뮬레이터에서 비교하고 시험 결과를 재현 가능하게 저장합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "직접 만든 가상 교차로·차선·조도 조건을 이용해 경고 기능의 시험 시나리오와 결과표를 설계하세요. 공공도로 주행 시험, 차량 개조, 제어값 최적화는 범위에 넣지 않습니다."
+          ],
+          "items": [
+            "ODD와 제외 조건 표",
+            "시나리오-기대 결과-측정 지표 매트릭스",
+            "실패 사례 분석 및 추가 시험 제안"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "ADAS 기능의 시험 범위를 어떻게 정하고 빠진 사례를 찾겠습니까?",
+              "answer": "먼저 기능의 의도된 사용 조건을 ODD로 명확히 하고 요구사항마다 정상·경계·고장 시나리오를 연결합니다. 위험도가 높은 조건, 센서 한계와 상호작용 조합을 우선하고 재현 가능한 시험 데이터와 지표를 남깁니다.",
+              "followup": "시뮬레이션에서 정상인데 실제 환경에서 다를 수 있는 이유를 어떻게 다루겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "현대자동차 인재채용 · 직무 소개",
+          "url": "https://talent.hyundai.com/team/introduction.hc"
+        },
+        {
+          "title": "미국 에너지부 AFDC · 전기차 기초",
+          "url": "https://afdc.energy.gov/files/u/publication/electric_vehicles"
+        },
+        {
+          "title": "MathWorks · AUTOSAR 문서",
+          "url": "https://www.mathworks.com/help/autosar/index.html"
+        },
+        {
+          "title": "미국 NHTSA · 운전자 보조 기술",
+          "url": "https://www.nhtsa.gov/vehicle-safety/driver-assistance-technologies"
+        },
+        {
+          "title": "기아 · Software & AI",
+          "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai"
+        }
+      ],
+      "related": [
+        "automotive-industry-map",
+        "automotive-hyundai-motor",
+        "automotive-role-manufacturing-engineering"
+      ]
+    },
+    "automotive-role-manufacturing-engineering": {
+      "updatedAt": "2026-11-28",
+      "intro": "생산기술은 설계된 제품이 공장에서 안전하고 일관된 품질로 만들어지도록 공정 순서, 설비, 작업 방법과 검사 지점을 준비합니다. 신차 양산 준비에서는 공정 능력, 작업성, 설비 조건, 공급사와의 변경 관리가 중요합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "생산기술은 설계된 제품이 공장에서 안전하고 일관된 품질로 만들어지도록 공정 순서, 설비, 작업 방법과 검사 지점을 준비합니다. 신차 양산 준비에서는 공정 능력, 작업성, 설비 조건, 공급사와의 변경 관리가 중요합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "공정 흐름도·작업 요소 분해, 사이클 타임과 택트 타임",
+            "라인 밸런싱과 병목·대기·재공품 분석",
+            "PFMEA의 고장 형태·영향·예방·검출 관점",
+            "설비 가동률, 작업 안전, 추적성과 오류 방지 설계"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "자동차 생산기술 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "제품 검토",
+                "detail": "도면·공차·체결·검사 요구가 제조 가능한지 봅니다."
+              },
+              {
+                "label": "공정 계획",
+                "detail": "작업 순서, 설비, 인력, 검사 포인트와 물류 동선을 정합니다."
+              },
+              {
+                "label": "시운전·개선",
+                "detail": "시험 생산 자료로 병목·불량·작업 위험을 찾아 수정합니다."
+              },
+              {
+                "label": "양산 안정화",
+                "detail": "변경 이력과 공정 지표를 확인하며 표준 작업을 정착시킵니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "일상 제품 하나로 공정 흐름도를 8~12단계로 그립니다.",
+            "작업 시간 표본으로 택트와 병목을 계산하고 균형안을 비교합니다.",
+            "PFMEA 형식으로 한 공정의 잠재 실패와 예방·검출 수단을 적습니다.",
+            "공식 생산기술 직무 소개에서 양산 준비와 개선 업무를 확인합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "가상의 조립 라인에 5개 작업 구간과 작업 시간을 설정하고, 수요 변화에 맞춘 배치안을 비교하세요. 실제 설비나 로봇을 작동하지 않고 표·시뮬레이션으로 평가합니다."
+          ],
+          "items": [
+            "공정도와 작업자-설비 관계도",
+            "기준·개선안 사이클 타임 계산",
+            "리스크와 안전·품질 확인 목록"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "생산량을 높이는 개선안이 품질이나 안전을 악화시킬 때 어떻게 판단하겠습니까?",
+              "answer": "먼저 품질 기준과 작업자 안전을 필수 제약으로 두고, 그 안에서 병목과 변동 원인을 확인합니다. 개선 전후를 같은 조건의 데이터로 비교하고 표준 작업·검사·교육도 함께 갱신하겠습니다.",
+              "followup": "개선 효과가 교대조나 제품 사양에 따라 달라지면 어떤 자료를 더 보겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "현대자동차 인재채용 · 직무 소개",
+          "url": "https://talent.hyundai.com/team/introduction.hc"
+        },
+        {
+          "title": "미국 에너지부 AFDC · 전기차 기초",
+          "url": "https://afdc.energy.gov/files/u/publication/electric_vehicles"
+        },
+        {
+          "title": "MathWorks · AUTOSAR 문서",
+          "url": "https://www.mathworks.com/help/autosar/index.html"
+        },
+        {
+          "title": "미국 NHTSA · 운전자 보조 기술",
+          "url": "https://www.nhtsa.gov/vehicle-safety/driver-assistance-technologies"
+        },
+        {
+          "title": "기아 · Software & AI",
+          "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai"
+        }
+      ],
+      "related": [
+        "automotive-industry-map",
+        "automotive-kia",
+        "automotive-role-quality-reliability"
+      ]
+    },
+    "automotive-role-quality-reliability": {
+      "updatedAt": "2026-11-28",
+      "intro": "품질·신뢰성 직무는 고객이 요구한 성능이 생산 편차와 사용 환경에서도 유지되는지 확인하고, 문제가 발생하면 원인을 제거해 재발을 막습니다. 예방, 탐지, 원인 검증과 개선 효과 확인을 연결합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "품질·신뢰성 직무는 고객이 요구한 성능이 생산 편차와 사용 환경에서도 유지되는지 확인하고, 문제가 발생하면 원인을 제거해 재발을 막습니다. 예방, 탐지, 원인 검증과 개선 효과 확인을 연결합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "CTQ와 규격·측정 시스템의 차이 및 측정 불확도",
+            "SPC 관리도와 공정 변동의 공통·특수 원인 구분",
+            "FMEA의 위험 우선순위와 예방·검출 통제",
+            "8D·5Why를 활용한 근본 원인 검증과 재발 방지"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "자동차 품질·신뢰성 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "문제 정의",
+                "detail": "고객 영향, 발생 조건, 기간과 확인된 사실을 분리합니다."
+              },
+              {
+                "label": "원인 조사",
+                "detail": "공정·부품·측정·사용 조건을 나누고 증거를 비교합니다."
+              },
+              {
+                "label": "개선 검증",
+                "detail": "원인을 바꾼 뒤 같은 지표와 조건으로 효과를 측정합니다."
+              },
+              {
+                "label": "표준 반영",
+                "detail": "관리계획, 작업표준, 교육과 유사 공정 개선을 갱신합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "평균·분산·관리 한계의 의미를 가상 데이터로 연습합니다.",
+            "가상 측정값에 관리도를 적용하고 특별 원인 후보를 설명합니다.",
+            "FMEA 표에 고장 형태·영향·원인·통제를 연결합니다.",
+            "8D 형식으로 사실·가설·검증 실험·재발방지를 구분합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "가상 부품 치수 데이터에서 시간에 따른 변동을 탐색하고, 관리도 이상 신호를 골라 원인 검증 계획을 작성하세요."
+          ],
+          "items": [
+            "문제 정의와 측정 조건",
+            "변동 분석 차트",
+            "검증 가능한 원인 가설과 재발 방지 조치"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "상관관계가 보이는 변수를 곧바로 근본 원인이라고 결론 내리면 안 되는 이유는 무엇인가요?",
+              "answer": "함께 움직이는 두 변수는 제3의 조건이나 표본 편향 때문에 관계를 보일 수 있습니다. 원인 가설을 세운 뒤 조건을 통제한 비교나 추가 측정으로 재현성을 확인하고 개선 효과가 유지되는지도 확인해야 합니다.",
+              "followup": "측정 장비 자체의 편향이 의심되면 어떤 검사를 먼저 하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "현대자동차 인재채용 · 직무 소개",
+          "url": "https://talent.hyundai.com/team/introduction.hc"
+        },
+        {
+          "title": "미국 에너지부 AFDC · 전기차 기초",
+          "url": "https://afdc.energy.gov/files/u/publication/electric_vehicles"
+        },
+        {
+          "title": "MathWorks · AUTOSAR 문서",
+          "url": "https://www.mathworks.com/help/autosar/index.html"
+        },
+        {
+          "title": "미국 NHTSA · 운전자 보조 기술",
+          "url": "https://www.nhtsa.gov/vehicle-safety/driver-assistance-technologies"
+        },
+        {
+          "title": "기아 · Software & AI",
+          "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai"
+        }
+      ],
+      "related": [
+        "automotive-industry-map",
+        "automotive-hyundai-mobis",
+        "automotive-role-materials-chassis"
+      ]
+    },
+    "automotive-role-materials-chassis": {
+      "updatedAt": "2026-11-28",
+      "intro": "소재·차체·섀시 엔지니어는 강성·강도·충돌 안전·내구·중량·원가·제조성을 고려해 구조와 소재를 선택합니다. 부품 설계, 접합 방식과 시험 조건을 연결해 의도한 하중에서 기능이 유지되는지 설명합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "소재·차체·섀시 엔지니어는 강성·강도·충돌 안전·내구·중량·원가·제조성을 고려해 구조와 소재를 선택합니다. 부품 설계, 접합 방식과 시험 조건을 연결해 의도한 하중에서 기능이 유지되는지 설명합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "응력·변형률·탄성계수·항복과 안전율",
+            "피로·좌굴·진동·부식 등 반복·환경 하중의 손상",
+            "강재·알루미늄·고분자 물성과 접합·성형성",
+            "유한요소해석 경계조건·모델 한계와 시험 상관성"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "자동차 소재·차체·섀시 엔지니어의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "하중 정의",
+                "detail": "부품의 지지 조건, 방향, 크기와 사용 환경을 정합니다."
+              },
+              {
+                "label": "재료·형상 선정",
+                "detail": "필요 성능과 가공·접합·원가 조건을 비교합니다."
+              },
+              {
+                "label": "해석·시제품",
+                "detail": "가정을 점검하고 안전한 시편 시험을 설계합니다."
+              },
+              {
+                "label": "설계 반영",
+                "detail": "시험 편차와 제조성을 반영해 도면·검증 근거를 갱신합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "재료역학의 단순 보 굽힘 문제를 손 계산으로 풀고 가정을 적습니다.",
+            "재료 데이터시트에서 강도·밀도·부식 정보를 찾아 표로 비교합니다.",
+            "기본 CAD 형상에 하중과 지지조건을 명확히 표시합니다.",
+            "해석 결과를 맹신하지 않고 메시·경계조건·시험 상관성을 설명합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "가상의 브래킷을 대상으로 같은 하중에서 두 소재 후보의 무게·변형·제조성·비용을 비교하는 설계 메모를 만드세요. 실제 차량 구조부품으로 사용하거나 파괴시험을 하지 않습니다."
+          ],
+          "items": [
+            "하중·경계조건 스케치",
+            "소재 비교표와 선택 이유",
+            "해석/계산 가정 및 검증 계획"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "경량화와 강성·내구 요구가 상충할 때 어떻게 설계 대안을 비교하겠습니까?",
+              "answer": "규격과 안전 요구를 제약조건으로 정하고 소재·단면 형상·접합·제조 공정을 비교합니다. 단일 해석 수치뿐 아니라 피로·부식·공차·수리성·원가를 검토하고 시험 근거를 제안합니다.",
+              "followup": "해석과 시험이 다르게 나왔을 때 검토할 원인 순서를 말해보세요."
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "현대자동차 인재채용 · 직무 소개",
+          "url": "https://talent.hyundai.com/team/introduction.hc"
+        },
+        {
+          "title": "미국 에너지부 AFDC · 전기차 기초",
+          "url": "https://afdc.energy.gov/files/u/publication/electric_vehicles"
+        },
+        {
+          "title": "MathWorks · AUTOSAR 문서",
+          "url": "https://www.mathworks.com/help/autosar/index.html"
+        },
+        {
+          "title": "미국 NHTSA · 운전자 보조 기술",
+          "url": "https://www.nhtsa.gov/vehicle-safety/driver-assistance-technologies"
+        },
+        {
+          "title": "기아 · Software & AI",
+          "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai"
+        }
+      ],
+      "related": [
+        "automotive-industry-map",
+        "automotive-hyundai-motor",
+        "automotive-role-product-ux"
+      ]
+    },
+    "automotive-role-product-ux": {
+      "updatedAt": "2026-11-28",
+      "intro": "제품기획·UX 직무는 운전자와 탑승자의 상황을 조사해 기능 우선순위와 정보 흐름을 정의하고, 소프트웨어·차량 시스템·서비스 조직과 구현 가능성을 맞춥니다. 주의 분산, 접근성, 연결 상태와 개인정보 고려가 중요합니다. 기업별 직무명과 담당 범위는 다를 수 있으므로 아래 학습 항목은 준비를 위한 권장 경로로 보고 실제 채용 요건은 최신 공고에서 확인하세요.",
+      "sections": [
+        {
+          "heading": "직무의 역할과 결과물",
+          "paragraphs": [
+            "제품기획·UX 직무는 운전자와 탑승자의 상황을 조사해 기능 우선순위와 정보 흐름을 정의하고, 소프트웨어·차량 시스템·서비스 조직과 구현 가능성을 맞춥니다. 주의 분산, 접근성, 연결 상태와 개인정보 고려가 중요합니다.",
+            "직무를 탐색할 때는 채용공고의 실제 담당 제품·시스템, 협업 분야, 단계(개발·양산·운영)를 확인하세요. 아래는 학습용 공통 직무 지도이며 특정 회사의 채용 요건을 대신하지 않습니다."
+          ]
+        },
+        {
+          "heading": "핵심 이론",
+          "paragraphs": [
+            "아래 개념은 정의만 외우기보다 어떤 입력과 가정을 두고 결과를 어떤 증거로 확인하는지 연결해 학습하세요."
+          ],
+          "items": [
+            "사용자 조사에서 관찰 사실과 해석·가설을 분리하는 방법",
+            "사용자 여정, 작업 흐름, 핵심 과업과 사용성 지표",
+            "기능 우선순위에서 가치·실현 가능성·위험의 균형",
+            "차량 주의 분산, 접근성, 연결 실패·개인정보 경계"
+          ]
+        },
+        {
+          "heading": "업무 흐름: 산출물이 검증되기까지",
+          "paragraphs": [
+            "대표 업무 흐름을 간단히 나타냈습니다. 실제 업무는 설계 변경과 검토를 거쳐 앞 단계로 되돌아갈 수 있습니다."
+          ],
+          "diagram": {
+            "title": "자동차 제품기획·커넥티드 UX의 학습용 업무 흐름",
+            "steps": [
+              {
+                "label": "상황 탐색",
+                "detail": "운전 전·중·후의 사용자 목표와 제약을 관찰합니다."
+              },
+              {
+                "label": "문제 구체화",
+                "detail": "빈도·영향·맥락을 기준으로 해결 문제를 좁힙니다."
+              },
+              {
+                "label": "경험 설계",
+                "detail": "정보 구조, 상호작용과 오류·오프라인 상태를 프로토타입합니다."
+              },
+              {
+                "label": "평가·조정",
+                "detail": "사용성 근거와 안전·기술 제약으로 우선순위를 조정합니다."
+              }
+            ],
+            "caption": "실제 절차·승인 단계는 회사·제품·적용 기준에 따라 달라집니다."
+          }
+        },
+        {
+          "heading": "학습 로드맵과 공개 자료 활용",
+          "paragraphs": [
+            "기초 개념에서 시작해 작은 산출물을 만들고, 지원 기업의 공식 직무 소개와 최신 공고에 적힌 범위를 비교하세요. 툴 이름보다 문제 정의·가정·검증 방법을 설명하는 연습이 먼저입니다."
+          ],
+          "items": [
+            "중립적인 인터뷰 질문을 만들고 가상 응답을 분류합니다.",
+            "차량 내 한 과업의 현재·개선 사용자 여정을 도식화합니다.",
+            "운전 중 시선 분산을 줄이는 음성·정차 후 흐름 대안을 비교합니다.",
+            "성공 지표와 개인정보·연결 실패 상태를 정의합니다."
+          ],
+          "ordered": true
+        },
+        {
+          "heading": "직접 해 볼 포트폴리오 과제",
+          "paragraphs": [
+            "차량 충전소 찾기 기능의 정보 흐름을 설계하고, 신호가 끊겼을 때와 목적지가 변경될 때의 대안을 프로토타입으로 표현하세요. 운전 중 기기 사용 시험은 하지 않습니다."
+          ],
+          "items": [
+            "근거가 있는 문제 정의서",
+            "사용자 여정과 간단한 화면·대화 프로토타입",
+            "성공 지표·접근성·오류 상태 점검표"
+          ]
+        },
+        {
+          "heading": "면접에서 설명해보기",
+          "questions": [
+            {
+              "question": "사용자가 요청한 기능을 만드는 것과 실제 문제를 해결하는 것이 다를 때 어떻게 하겠습니까?",
+              "answer": "요청을 해결책으로 바로 받아들이기보다 어떤 맥락에서 문제가 생기는지 확인합니다. 관찰과 인터뷰 근거로 문제를 다시 정의하고 안전·기술·사업 조건을 포함한 대안을 시험해 효과를 비교합니다.",
+              "followup": "사용자 의견이 서로 다를 때 우선순위를 어떤 기준으로 정하겠습니까?"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "현대자동차 인재채용 · 직무 소개",
+          "url": "https://talent.hyundai.com/team/introduction.hc"
+        },
+        {
+          "title": "미국 에너지부 AFDC · 전기차 기초",
+          "url": "https://afdc.energy.gov/files/u/publication/electric_vehicles"
+        },
+        {
+          "title": "MathWorks · AUTOSAR 문서",
+          "url": "https://www.mathworks.com/help/autosar/index.html"
+        },
+        {
+          "title": "미국 NHTSA · 운전자 보조 기술",
+          "url": "https://www.nhtsa.gov/vehicle-safety/driver-assistance-technologies"
+        },
+        {
+          "title": "기아 · Software & AI",
+          "url": "https://org-worldwide.kia.com/en/innovation/software-and-ai"
+        }
+      ],
+      "related": [
+        "automotive-industry-map",
+        "automotive-kia",
+        "automotive-role-vehicle-systems"
+      ]
     }
   }
 }
