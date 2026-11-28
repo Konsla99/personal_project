@@ -1,0 +1,95 @@
+{
+  "articles": {
+    "semiconductor-wafer-thermal": {
+      "updatedAt":"2026-11-28",
+      "intro":"웨이퍼는 여러 반도체 회로를 반복해서 만드는 얇은 기판입니다. 기판의 상태와 열처리 조건은 이후 공정과 소자의 특성에 영향을 줍니다.",
+      "sections":[
+        {"heading":"기판에서 확인할 것","paragraphs":["반도체 제조에는 고순도 실리콘 단결정을 얇게 자르고 표면을 가공한 웨이퍼가 널리 쓰입니다. 웨이퍼의 크기만이 아니라 결정 방향, 도핑 상태, 두께와 표면 결함도 후속 공정의 조건이 됩니다."],"items":["결정과 도핑: 전하의 이동과 전기적 특성에 영향을 준다.","표면 상태: 입자, 흠집, 금속 오염과 평탄도를 관리한다.","공정 이력: 같은 제품이어도 처리 순서와 장비 이력이 다르면 결과를 비교해야 한다."]},
+        {"heading":"열처리의 역할","paragraphs":["열처리는 목적에 따라 불순물 활성화, 막의 특성 변화, 산화 등 여러 단계에 사용됩니다. 목표 온도뿐 아니라 올라가고 내려가는 속도, 처리 시간, 분위기 가스와 웨이퍼 내 온도 차이를 함께 관리합니다."],"items":["온도 균일도가 나쁘면 웨이퍼 위치별 결과가 달라질 수 있다.","열 예산은 앞서 만든 구조가 이후 가열에 얼마나 영향을 받는지도 고려한다.","목표 공정에 맞춰 장비의 처리 속도와 결과 균일도를 비교한다."]},
+        {"heading":"직무와 면접 연결","questions":[{"question":"같은 조건으로 처리한 웨이퍼에서 중심과 가장자리 결과가 다르다면?","answer":"측정 방법을 먼저 확인하고, 위치별 온도·가스 흐름·기판 상태와 이전 공정 이력을 비교합니다. 한 번의 결과만으로 원인을 단정하지 않고 같은 조건의 반복과 다른 장비 비교로 가설을 좁힙니다.","followup":"어떤 측정점과 비교군을 먼저 정할까요?"}]}
+      ],
+      "sources":[{"title":"Intel · 웨이퍼와 다이 기초","url":"https://www.intel.com/content/www/us/en/newsroom/tech101/explaining-common-chip-terms.html"},{"title":"Lam Research · 공정 기술 목록","url":"https://www.lamresearch.com/products/our-products/"}],"related":["semiconductor-deposition","semiconductor-cmp-metrology","semiconductor-process-role"]
+    },
+    "semiconductor-deposition": {
+      "updatedAt":"2026-11-28",
+      "intro":"증착은 기판에 필요한 물질을 얇은 막으로 만드는 과정입니다. 절연, 전도, 보호 등 막의 목적과 구조가 방법 선택의 출발점입니다.",
+      "sections":[
+        {"heading":"대표 방법 비교","items":["PVD: 물질을 물리적으로 이동시켜 표면에 쌓는다. 입자가 도달하는 방향과 구조의 모양을 함께 고려한다.","CVD: 공급한 기체의 화학 반응을 이용해 막을 형성한다. 전구체, 온도와 반응 조건을 조절한다.","ALD: 서로 다른 반응 물질을 순서대로 공급하고 표면에서 제한되는 반응을 반복한다. 세밀한 두께 제어에 유리하지만 처리 시간도 고려한다.","PECVD: 플라즈마로 반응을 돕는 CVD 방식이다. 플라즈마 활용 여부와 ALD의 반응 방식은 서로 다른 분류 기준이다."]},
+        {"heading":"결과를 보는 지표","items":["두께와 균일도: 웨이퍼 위치별 막 두께와 웨이퍼 간 차이를 본다.","피복성: 깊고 좁은 구조의 옆면과 바닥까지 막이 형성됐는지 본다.","막질: 조성·밀도·전기적 성질·응력·접착 상태를 용도에 맞게 평가한다.","생산성: 처리 시간, 장비 상태와 재현성을 함께 고려한다."]},
+        {"heading":"문제 해결 예시","paragraphs":["막 두께의 가장자리 편차가 커졌다면 측정 위치와 보정 상태를 확인한 다음 온도 분포, 가스 공급, 챔버 부품 상태 및 최근 유지보수 이력을 비교합니다. 한 조건만 바꾸는 실험과 반복 측정으로 결과를 확인합니다."]},
+        {"heading":"연습 질문","questions":[{"question":"깊은 구조에 막을 균일하게 형성하려면 무엇을 비교해야 할까요?","answer":"공급 물질이 구조 안에 도달하는 방식과 표면 반응, 피복성, 두께 균일도를 비교해야 합니다. 성능과 더불어 처리 시간과 비용도 함께 고려합니다.","followup":"두께가 일정해도 막질이 달라질 수 있는 이유는 무엇일까요?"}]}
+      ],
+      "sources":[{"title":"Lam Research · 증착·식각 제품","url":"https://www.lamresearch.com/products/our-products/"},{"title":"ASML · 제조 공정 개요","url":"https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made"}],"related":["semiconductor-lithography","semiconductor-etch-clean","semiconductor-interview-prep"]
+    },
+    "semiconductor-lithography": {
+      "updatedAt":"2026-11-28",
+      "intro":"노광은 회로 패턴을 빛과 광학계를 이용해 감광막에 전달하는 단계입니다. 이후 현상과 식각까지 연결해야 실제 재료층에 원하는 구조가 만들어집니다.",
+      "sections":[
+        {"heading":"패턴이 만들어지는 흐름","items":["웨이퍼 표면에 감광막을 고르게 도포한다.","마스크에 담긴 패턴을 광학계를 통해 감광막에 노출한다.","열처리와 현상으로 감광막의 일부를 제거해 패턴을 만든다.","열린 부분을 식각하거나 다음 공정에 이용한 뒤 필요한 경우 감광막을 제거한다."]},
+        {"heading":"주요 지표","paragraphs":["선폭은 만들어진 패턴의 크기를, 오버레이는 서로 다른 층의 패턴이 얼마나 잘 맞는지를 나타냅니다. 초점과 노광량의 허용 범위도 양산 안정성에 중요합니다. 파장과 광학계의 개구수는 해상도에 영향을 주지만 실제 결과는 감광막과 공정 조건에도 좌우됩니다."],"items":["선폭과 위치가 목표와 얼마나 다른가", "웨이퍼 위치와 장비에 따라 결과가 얼마나 달라지는가", "결함이 감광막, 마스크, 노광 또는 다음 공정 중 어디에서 발생했는가"]},
+        {"heading":"DUV와 EUV","paragraphs":["노광에 쓰는 빛의 파장과 광학계는 장비 종류에 따라 다릅니다. EUV는 공기 중에서도 강하게 흡수되므로 광로를 진공 환경으로 유지하고 반사형 광학계를 사용합니다. 공정 도입 여부와 사용 층은 제품과 제조사에 따라 다릅니다."]}
+      ],
+      "sources":[{"title":"ASML · 노광의 원리","url":"https://www.asml.com/en/technology/lithography-principles"},{"title":"ASML · EUV 장비","url":"https://www.asml.com/en/products/euv-lithography-systems"}],"related":["semiconductor-etch-clean","semiconductor-cmp-metrology","semiconductor-interview-prep"]
+    },
+    "semiconductor-etch-clean": {
+      "updatedAt":"2026-11-28",
+      "intro":"식각은 필요한 부분을 남기면서 특정 재료를 제거해 패턴을 전달합니다. 이후 감광막과 잔여물을 제거하고 표면을 정리하는 단계까지 이어집니다.",
+      "sections":[
+        {"heading":"제거 방법과 선택","paragraphs":["습식 식각은 액체 화학 반응을 이용하고, 건식 식각은 기체와 플라즈마 등을 이용합니다. 제거해야 할 재료, 구조 방향과 손상 허용 범위에 따라 방법과 조건을 고릅니다."],"items":["식각 속도: 단위 시간 동안 제거되는 정도", "선택비: 목표 막과 다른 막의 제거 속도 비율", "방향성: 옆으로도 제거되는지, 아래 방향으로 주로 진행되는지", "균일도와 손상: 위치별 차이와 주변 구조의 손상 여부"]},
+        {"heading":"감광막 제거와 세정","paragraphs":["패턴 전사 후 더 이상 필요 없는 감광막을 제거하고 잔여물이나 오염을 정리합니다. 세정은 오염을 줄이는 동시에 남겨야 할 막과 구조에 손상을 주지 않도록 관리해야 합니다. 공정마다 제거 대상과 허용 조건이 다릅니다."]},
+        {"heading":"면접에서 설명하기","questions":[{"question":"식각이 너무 오래 진행되면 어떤 문제가 생길 수 있을까요?","answer":"목표 막을 모두 제거한 뒤에도 식각이 계속되면 아래층이나 보호해야 할 구조에 손상을 줄 수 있습니다. 종료 시점, 선택비와 공정 편차를 함께 확인해야 합니다.","followup":"반대로 일부 위치에서만 제거가 덜 됐다면 무엇을 비교할까요?"}]}
+      ],
+      "sources":[{"title":"Lam Research · 식각 기초","url":"https://newsroom.lamresearch.com/etch-essentials-semiconductor-manufacturing"},{"title":"Lam Research · 공정 제품","url":"https://www.lamresearch.com/products/our-products/"}],"related":["semiconductor-lithography","semiconductor-cleaning-coating","semiconductor-interview-prep"]
+    },
+    "semiconductor-cmp-metrology": {
+      "updatedAt":"2026-11-28",
+      "intro":"CMP는 화학 작용과 기계적 연마를 이용해 표면을 평탄하게 만드는 공정입니다. 검사와 계측은 만들어진 표면과 패턴을 확인해 다음 공정과 수율 관리를 돕습니다.",
+      "sections":[
+        {"heading":"왜 평탄화가 필요한가","paragraphs":["여러 막과 패턴이 쌓이면 표면 높이가 달라질 수 있습니다. CMP는 패드, 연마제와 화학 작용을 이용해 표면 상태를 조절합니다. 지나친 제거, 표면 흠집, 패턴별 높이 차이와 오염이 생기지 않도록 공정 조건을 관리해야 합니다."]},
+        {"heading":"검사와 계측의 차이","items":["검사: 결함이 있는 위치나 유형을 찾아 이상 분포를 본다.","계측: 막 두께, 선폭, 층간 정렬처럼 특정 특성을 측정한다.","분석: 전기적 불량이나 결함의 구조·성분을 확인해 원인 가설을 세운다.","피드백: 측정 결과와 공정·장비 이력을 비교하고 필요한 조치를 검증한다."]},
+        {"heading":"데이터를 볼 때","paragraphs":["측정값이 목표를 벗어나면 공정 조건뿐 아니라 계측 장비의 보정, 측정점 선택, 샘플 수와 웨이퍼 위치를 확인합니다. 한 지표가 정상이어도 다른 지표나 실제 전기적 성능이 정상이라고 단정할 수는 없습니다."]}
+      ],
+      "sources":[{"title":"ASML · 계측과 검사","url":"https://www.asml.com/en/technology/lithography-principles/measuring-accuracy"},{"title":"SK하이닉스 · 분석·계측·검사 직무","url":"https://news.skhynix.co.kr/ambassador-hypidia-1/"}],"related":["semiconductor-process-yield","semiconductor-electrical-test","semiconductor-process-role"]
+    },
+    "semiconductor-chemicals-gases": {
+      "updatedAt":"2026-11-28",
+      "intro":"반도체 공정에는 막 형성, 세정, 식각과 장비 환경 유지를 위한 다양한 재료가 쓰입니다. 재료의 역할과 품질 관리가 공정 결과에 어떻게 이어지는지 이해하는 것이 중요합니다.",
+      "sections":[
+        {"heading":"어디에 쓰이나요?","items":["증착 전구체와 반응 가스: 표면 반응을 통해 필요한 막을 형성한다.","식각 가스와 세정액: 특정 재료나 잔여물을 제거한다.","감광 재료: 빛에 반응해 패턴을 만드는 데 사용한다.","공급·정화 환경: 재료가 공정에 도달하기까지 순도와 안정적인 유량을 관리한다."]},
+        {"heading":"품질과 공급 관리","paragraphs":["공정 재료의 미세한 오염이나 공급 조건 변화도 결과에 영향을 줄 수 있습니다. 소재 기업은 순도와 제조 이력, 제품 품질, 운송·공급 조건과 고객사 요구를 함께 관리합니다. 정확한 허용 기준은 제품과 공정마다 달라 일반화할 수 없습니다."]},
+        {"heading":"직무를 연결하기","items":["소재 연구: 요구 특성에 맞는 재료와 제조 방법을 연구한다.","분석·품질: 조성과 불순물, 품질 변동을 측정한다.","공정·고객 기술: 고객 장비와 공정에서의 사용 결과를 검토한다.","안전·환경: 물질별 지침과 현장 절차에 따라 취급·관리한다."]}
+      ],
+      "sources":[{"title":"Intel · 제조 시설의 가스와 화학물질","url":"https://virtualmuseum.intel.com/fabtour/gases-chemicals.html"},{"title":"Lam Research · 제조 공정","url":"https://www.lamresearch.com/products/our-processes/"}],"related":["semiconductor-facility-infrastructure","semiconductor-deposition","semiconductor-company-types"]
+    },
+    "semiconductor-consumables": {
+      "updatedAt":"2026-11-28",
+      "intro":"공정 장비의 부품과 소모재는 웨이퍼를 고정하거나 공정 환경을 유지하고 장비가 안정적으로 동작하도록 돕습니다.",
+      "sections":[
+        {"heading":"어떤 역할을 하나요?","items":["장비 내부 부품은 기체 흐름과 공정 공간을 형성하거나 웨이퍼를 지지한다.","실링 부품은 장비의 기밀과 공정 환경 유지에 관여한다.","필터와 배관 부품은 공급 계통의 오염과 조건 변화를 관리하는 데 사용된다.","연마 패드처럼 공정 중 마모되거나 교체 주기가 필요한 재료도 있다."]},
+        {"heading":"부품 품질을 보는 관점","paragraphs":["재료가 공정 조건을 견디는지, 입자나 오염을 발생시키지 않는지, 교체 뒤에도 같은 결과가 나오는지를 살핍니다. 같은 부품이라도 장비 모델과 사용 공정에 따라 요구 조건이 다르므로 호환성을 확인해야 합니다."],"items":["수명과 마모 상태, 교체 전후 결과", "부품 세정·보관·운송 중 오염 가능성", "공정 결과와 정비 이력의 관계"]},
+        {"heading":"관련 직무","paragraphs":["부품 소재 개발은 내구성과 오염 특성을 다루고, 품질 엔지니어는 입고·제조·고객 사용 중의 변동을 관리합니다. 설비 엔지니어는 교체 및 점검 이력을 공정 결과와 연결해 이상 징후를 확인합니다."]}
+      ],
+      "sources":[{"title":"Lam Research · 장비 공정과 유지보수 분야","url":"https://www.lamresearch.com/products/our-products/"},{"title":"Intel · 제조 현장에 필요한 기술","url":"https://www.intel.com/content/www/us/en/newsroom/opinion/intel-addresses-semiconductor-workforce-shortage.html"}],"related":["semiconductor-cleaning-coating","semiconductor-facility-infrastructure","semiconductor-equipment-role"]
+    },
+    "semiconductor-cleaning-coating": {
+      "updatedAt":"2026-11-28",
+      "intro":"반도체 제조에서는 웨이퍼 표면뿐 아니라 장비 내부와 부품의 오염 관리도 중요합니다. 세정과 코팅은 관리 대상과 목적을 구분해 이해해야 합니다.",
+      "sections":[
+        {"heading":"웨이퍼와 부품의 관리","paragraphs":["웨이퍼 세정은 공정 이후 남은 물질이나 입자를 줄여 다음 단계에 적합한 표면을 만드는 데 목적이 있습니다. 장비 부품 세정은 공정 중 쌓인 잔여물을 관리해 안정적인 사용을 돕습니다. 두 작업은 처리 대상과 허용 조건이 다릅니다."]},
+        {"heading":"코팅을 보는 관점","paragraphs":["부품 표면의 코팅은 사용 환경에서 기재를 보호하거나 표면 특성을 조절하는 목적으로 활용될 수 있습니다. 코팅 재료, 접착 상태, 마모 및 입자 발생 여부는 실제 공정에 맞춰 평가해야 합니다."],"items":["처리 전후 표면 상태와 잔여 오염을 비교한다.","부품 수명과 반복 사용 후의 변화를 추적한다.","기존 공정 조건을 바꾸지 않고 유지할 수 있는지 확인한다."]},
+        {"heading":"관련 역량","paragraphs":["표면 분석, 재료 특성, 세정 공정과 품질 문서화가 연결됩니다. 면접에서는 사용한 분석 방법의 목적과 측정 결과가 무엇을 보여 주는지 설명할 수 있도록 준비하세요."]}
+      ],
+      "sources":[{"title":"Lam Research · 세정 공정","url":"https://www.lamresearch.com/products/our-processes/"}],"related":["semiconductor-consumables","semiconductor-etch-clean","semiconductor-cmp-metrology"]
+    },
+    "semiconductor-facility-infrastructure": {
+      "updatedAt":"2026-11-28",
+      "intro":"반도체 생산은 개별 공정 장비뿐 아니라 전기·가스·물·온도·배기 등 공장 기반 설비가 안정적으로 동작해야 가능합니다.",
+      "sections":[
+        {"heading":"기반 설비의 역할","items":["전력: 장비와 공장 설비가 필요한 전기를 안정적으로 공급받도록 한다.","용수와 가스: 제조에 필요한 공급 계통과 품질을 관리한다.","공조와 청정 환경: 온도·습도와 입자 관리가 필요한 환경을 유지한다.","배기와 처리: 공정 부산물과 사용 물질을 현장 기준에 맞춰 처리한다."]},
+        {"heading":"직무에서 보는 지표","paragraphs":["기반 설비 직무는 공급 안정성, 설비 상태와 에너지 효율을 함께 살핍니다. 이상이 발생하면 영향 범위를 확인하고 안전 절차에 따라 조치한 뒤 공정 장비와 협력해 복구 결과를 검증합니다. 실제 작업은 해당 사업장의 정해진 절차와 교육을 따라야 합니다."]},
+        {"heading":"준비해 볼 질문","questions":[{"question":"공급 압력의 변동이 나타났을 때 무엇부터 확인할까요?","answer":"안전과 운영 절차에 따라 이상 신호의 범위와 시점을 확인하고, 계측기 상태와 관련 공급 설비·공정 영향 여부를 비교합니다. 원인을 특정하기 전에는 임의로 조작하지 않습니다.","followup":"공정 결과 변화와 공급 설비의 기록을 어떻게 시간 순서로 맞출까요?"}]}
+      ],
+      "sources":[{"title":"Intel · 반도체 제조의 가스·화학물질","url":"https://virtualmuseum.intel.com/fabtour/gases-chemicals.html"},{"title":"Intel · 제조 현장 역량","url":"https://www.intel.com/content/www/us/en/newsroom/opinion/intel-addresses-semiconductor-workforce-shortage.html"}],"related":["semiconductor-chemicals-gases","semiconductor-equipment-role","semiconductor-role-exploration"]
+    }
+  }
+}

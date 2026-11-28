@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-28",
+  "sources": [
+    {
+      "id": "inthiswork",
+      "name": "IN THIS WORK · 인디스워크",
+      "baseUrl": "https://inthiswork.com/",
+      "automationAccess": "pending",
+      "postingMetadataReuse": "pending",
+      "editorialSummaryReuse": "pending",
+      "imageReuse": "pending",
+      "commercialUse": "pending",
+      "reviewedAt": "2026-11-26",
+      "evidence": [
+        {
+          "date": "2026-11-26",
+          "url": "https://inthiswork.com/",
+          "finding": "홈페이지 푸터에 © All rights reserved가 표시됩니다. 별도의 자동 수집·요약·이미지 사용·재게시·상업 이용 허가는 확인하지 못했습니다."
+        }
+      ]
+    },
+    {
+      "id": "saramin",
+      "name": "사람인",
+      "baseUrl": "https://www.saramin.co.kr/zf_user/jobs/list/job-category",
+      "automationAccess": "blocked_without_prior_consent",
+      "postingMetadataReuse": "pending",
+      "editorialSummaryReuse": "pending",
+      "imageReuse": "pending",
+      "commercialUse": "pending",
+      "reviewedAt": "2026-11-26",
+      "evidence": [
+        {
+          "date": "2026-11-26",
+          "url": "https://www.saramin.co.kr/zf_user/help/terms-of-service/company",
+          "finding": "기업회원 약관은 사전 명시적 동의 없이 API 통신이나 크롤링 등 자동화된 수단으로 데이터베이스에 접근하거나 데이터베이스 정보의 전부 또는 일부를 수집하는 행위를 금지합니다."
+        }
+      ]
+    },
+    {
+      "id": "flashmemory",
+      "name": "FlashMemory · 반도체 취업선배",
+      "baseUrl": "https://flashmemory.co.kr/",
+      "automationAccess": "pending",
+      "postingMetadataReuse": "pending",
+      "editorialSummaryReuse": "pending",
+      "imageReuse": "pending",
+      "commercialUse": "pending",
+      "reviewedAt": "2026-11-28",
+      "evidence": [
+        {
+          "date": "2026-11-28",
+          "url": "https://flashmemory.co.kr/about/",
+          "finding": "공개 교육 페이지와 자료 출처 표시 원칙을 확인했습니다. 주제를 참고해 독립적인 글과 연습 문항을 작성하며 원문 문장·문항·이미지는 복사하지 않습니다. 별도의 원본 상업적 재사용 허가는 확인하지 않았습니다."
+        }
+      ]
+    },
+    {
+      "id": "flashmemory-drive-pdf",
+      "name": "2026 반도체 기업 정리 PDF · FlashMemory",
+      "baseUrl": "https://drive.google.com/file/d/1p7-Y9fTtrt4r4_wg-7eoGqNdmFjuEOQY/view",
+      "automationAccess": "pending",
+      "postingMetadataReuse": "pending",
+      "editorialSummaryReuse": "pending",
+      "imageReuse": "pending",
+      "commercialUse": "pending",
+      "reviewedAt": "2026-11-28",
+      "evidence": [
+        {
+          "date": "2026-11-28",
+          "url": "https://drive.google.com/file/d/1p7-Y9fTtrt4r4_wg-7eoGqNdmFjuEOQY/view",
+          "finding": "공개 Drive 뷰어에서 제목·목차·기업 정보 일부를 확인했습니다. 소유자가 다운로드를 제한하며 별도의 본문·이미지 재사용 또는 상업 이용 허가는 확인되지 않았습니다. 주제별로 새 설명을 작성하고 본문·그림은 복제하지 않습니다."
+        }
+      ]
+    }
+  ]
+}

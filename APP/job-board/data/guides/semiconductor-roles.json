@@ -1,0 +1,56 @@
+{
+  "articles": {
+    "semiconductor-role-exploration": {
+      "updatedAt":"2026-11-28",
+      "intro":"반도체 직무는 이름이 비슷해도 회사와 사업부별 업무가 다를 수 있습니다. 관심 있는 문제와 사용하는 데이터를 기준으로 직무를 비교한 뒤 공식 공고를 확인하세요.",
+      "sections":[
+        {"heading":"제조와 개발","items":["공정기술·개발: 웨이퍼에 원하는 막과 구조를 만들고 조건과 결과의 관계를 분석한다.","공정 통합·설계: 여러 공정 단계가 연결된 뒤 목표 구조와 제품 특성을 만족하는지 살펴본다.","설비기술: 장비 상태, 가동과 점검, 공정 결과의 관계를 이해하고 안정적인 운영을 돕는다.","소자: 구조와 재료가 전류·전압 같은 전기적 특성에 미치는 영향을 분석한다."]},
+        {"heading":"설계와 품질","items":["회로 설계·검증: 목표 기능과 성능에 맞는 회로를 설계하고 검증한다.","평가·분석: 전기적 실패 조건과 구조·성분 분석 결과를 연결해 원인을 좁힌다.","패키징: 칩의 연결·보호·열·신뢰성을 함께 고려한다.","품질·데이터: 검사 결과와 제조 데이터를 이용해 변동과 고객 요구를 관리한다.","기반 설비: 전력·가스·용수·공조 등 제조 환경의 안정적인 운영을 지원한다."]},
+        {"heading":"비교하는 방법","paragraphs":["직무명만 비교하지 말고 실제 공고에서 동사에 주목하세요. ‘조건을 개선한다’, ‘장비를 유지한다’, ‘회로를 검증한다’는 문장은 다른 업무를 뜻합니다. 업무별로 필요한 기초 지식, 분석 자료, 실제 산출물과 근무 환경을 적고 본인의 경험과 비교합니다."],"items":["관심 직무 2~3개의 공고를 각각 2건 이상 읽는다.","반복되는 업무와 필수·우대 조건을 나눈다.","내가 이미 수행한 활동과 앞으로 보완할 활동을 구분한다.","직무와 관련된 질문에 목적·원리·측정 지표 순서로 답해 본다."]}
+      ],
+      "sources":[{"title":"SK하이닉스 · 양산기술 직무","url":"https://news.skhynix.co.kr/ambassador-job-log-ep1/"},{"title":"SK하이닉스 · 분석·계측·검사","url":"https://news.skhynix.co.kr/ambassador-hypidia-1/"},{"title":"FlashMemory · 직무 탐색 주제 참고","url":"https://flashmemory.co.kr/career/"}],"related":["semiconductor-process-role","semiconductor-equipment-role","role-skill-map"]
+    },
+    "semiconductor-process-role": {
+      "updatedAt":"2026-11-28",
+      "intro":"공정기술은 원하는 구조와 특성이 안정적으로 만들어지도록 조건과 결과를 관리하는 일입니다. 세부 책임은 회사와 공정 조직마다 다릅니다.",
+      "sections":[
+        {"heading":"어떤 문제를 다루나요?","items":["공정 조건을 평가하고 목표 막질·패턴·전기적 특성과 비교한다.","웨이퍼 위치와 장비별 측정값, 결함·수율 변화를 분석한다.","이상 발생 시 장비·소재·이전 공정과 측정 상태를 함께 살핀다.","조건 변경의 효과를 비교하고 재현 여부와 부작용을 확인한다."]},
+        {"heading":"기본 학습 순서","items":["웨이퍼와 제조 흐름: 여러 공정이 반복되는 이유", "관심 공정: 증착·노광·식각·세정의 목적과 입력 조건", "측정: 두께·선폭·결함·전기 특성 중 공정에 맞는 지표", "데이터: 평균·산포, 웨이퍼 위치와 시간별 변화", "문제 해결: 가설, 비교군, 실험과 재현 확인"]},
+        {"heading":"가상의 실무 질문","questions":[{"question":"특정 장비를 거친 웨이퍼의 막 두께 편차가 커졌습니다. 어떻게 접근할까요?","answer":"측정 방법과 발생 시점을 확인한 뒤 같은 장비의 유지보수 이력, 온도·가스 기록, 다른 장비와 이전 공정 결과를 비교합니다. 가능한 원인을 한 번에 단정하지 않고 비교 가능한 조건을 정해 재현 여부를 확인합니다.","followup":"공정 조건을 바꾸기 전에 안전과 운영상 확인할 사항은 무엇일까요?"}]},
+        {"heading":"경험과 연결하기","paragraphs":["학교 실험이나 공개 데이터 분석에서도 목표, 바꾼 조건, 통제한 조건, 결과와 한계를 정리하면 문제 해결 역량을 설명할 수 있습니다. 현장 장비를 사용하지 않았다면 사용한 것처럼 말하지 않습니다."]}
+      ],
+      "sources":[{"title":"SK하이닉스 · 양산기술 직무","url":"https://news.skhynix.co.kr/ambassador-job-log-ep1/"},{"title":"NIST · 공정 관리 기법","url":"https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc12.htm"}],"related":["semiconductor-deposition","semiconductor-process-yield","semiconductor-interview-prep"]
+    },
+    "semiconductor-equipment-role": {
+      "updatedAt":"2026-11-28",
+      "intro":"설비 직무는 장비가 요구되는 상태로 안정적으로 작동하도록 점검하고 문제를 분석합니다. 제조사 설비 직무와 장비사의 고객 서비스 직무는 소속과 업무 범위가 다를 수 있습니다.",
+      "sections":[
+        {"heading":"주요 업무의 예","items":["장비 점검 및 정비 이력을 확인하고 이상 징후를 추적한다.","압력·온도·유량·전기 신호 등 장비 상태를 관련 공정 결과와 비교한다.","계획된 유지보수와 장비 복구 이후 재현성과 상태를 확인한다.","공정 담당자 및 장비 공급사와 원인과 조치 내용을 공유한다."]},
+        {"heading":"공부할 기초","paragraphs":["기계·전기·제어 지식에 더해 진공과 가스 공급, 열, 센서·구동부의 기초를 공부할 수 있습니다. 부품의 역할을 외운 뒤에는 장비 상태가 변했을 때 웨이퍼 결과가 어떻게 영향을 받을 수 있는지 생각해 보세요."]},
+        {"heading":"사례를 정리하는 틀","items":["현상: 어떤 알람과 결과 변화가 언제 발생했는가?", "범위: 한 장비·부품·제품에만 나타나는가?", "비교: 정상 시점, 다른 장비와 공정 이력은 어떠한가?", "검증: 조치 후 장비 상태와 실제 결과가 재현되는가?"]},
+        {"heading":"안전과 협업","paragraphs":["장비는 전기·가스·진공과 움직이는 부품을 포함할 수 있습니다. 실제 작업은 교육과 현장 안전 절차에 따라 수행해야 하며, 면접 답변에서도 확인되지 않은 임의 조작보다 영향 범위 확인과 협업을 강조하는 편이 적절합니다."]}
+      ],
+      "sources":[{"title":"SK하이닉스 · 양산기술과 장비 업무","url":"https://news.skhynix.co.kr/ambassador-job-log-ep1/"},{"title":"Intel · 제조 현장의 기술과 안전","url":"https://www.intel.com/content/www/us/en/newsroom/opinion/intel-addresses-semiconductor-workforce-shortage.html"}],"related":["semiconductor-process-role","semiconductor-consumables","semiconductor-facility-infrastructure"]
+    },
+    "semiconductor-analysis-role": {
+      "updatedAt":"2026-11-28",
+      "intro":"평가·분석 직무는 제품과 공정에서 발견된 문제를 측정 가능한 증거로 좁혀 갑니다. 제품 평가와 물리·화학 분석은 회사별로 한 조직에 있거나 나뉘어 있을 수 있습니다.",
+      "sections":[
+        {"heading":"어떤 질문을 다루나요?","items":["어떤 조건에서 전기적 실패가 나타나는가?", "결함이 웨이퍼의 특정 위치나 공정 이력에 집중되는가?", "구조·성분·표면 관찰이 전기적 현상과 어떤 관련이 있는가?", "개선 조치 이후 같은 현상이 줄었고 다른 문제가 생기지 않았는가?"]},
+        {"heading":"분석의 흐름","paragraphs":["문제를 정의하고 정상 제품과 불량 제품의 차이를 정리합니다. 검사와 계측으로 위치를 좁히고, 필요에 따라 구조나 성분을 관찰합니다. 그 결과를 공정 이력과 연결하되 관찰 사실과 원인 가설을 따로 기록합니다."]},
+        {"heading":"준비할 경험","paragraphs":["전공 실험이나 데이터 프로젝트에서 측정 방법, 비교군, 결과와 한계를 기록한 경험이 도움이 됩니다. 실제로 쓰지 않은 분석 장비를 다룰 수 있다고 주장하지 말고, 공부한 원리와 직접 수행한 범위를 구분하세요."]}
+      ],
+      "sources":[{"title":"SK하이닉스 · 분석·계측·검사","url":"https://news.skhynix.co.kr/ambassador-hypidia-1/"},{"title":"ASML · 계측과 검사","url":"https://www.asml.com/en/technology/lithography-principles/measuring-accuracy"}],"related":["semiconductor-electrical-test","semiconductor-cmp-metrology","semiconductor-process-yield"]
+    },
+    "role-skill-map": {
+      "updatedAt":"2026-11-28",
+      "intro":"직무 역량 지도는 공고에 반복해서 나오는 업무와 필요한 지식을 직접 정리한 표입니다. 서로 다른 직무명이나 사업부가 섞이지 않도록 비교 범위를 먼저 정하세요.",
+      "sections":[
+        {"heading":"공고에서 추출할 항목","items":["업무: 어떤 문제를 해결하거나 어떤 결과물을 만드는가", "필수 조건: 지원에 필요한 전공·자격·경험은 무엇인가", "우대 조건: 있으면 도움이 된다고 명시된 경험은 무엇인가", "도구·지식: 장비, 공정, 분석 방법 또는 프로그래밍 언어가 등장하는가", "근무 조건: 사업부, 지역, 고용 형태와 확인일은 무엇인가"]},
+        {"heading":"직접 표 만들기","paragraphs":["같은 직무의 공고를 몇 건 고르고 한 행에 하나의 요구를 적습니다. 예를 들어 ‘공정 데이터 분석’이라는 업무 옆에 관련 지식과 본인이 수행한 실험·프로젝트를 연결합니다. 경험이 없다면 학습 계획으로 표시하고 이미 수행한 것처럼 채우지 않습니다."]},
+        {"heading":"우선순위 정하기","items":["필수 조건과 반복적으로 등장하는 핵심 업무를 먼저 살핀다.","나의 경험으로 설명할 수 있는 것과 추가 학습이 필요한 것을 나눈다.","조건이 명시되지 않았으면 요구한다고 추정하지 않는다.","공고가 바뀔 수 있으므로 링크와 확인일을 남긴다."]}
+      ],
+      "sources":[{"title":"SK하이닉스 · 양산기술 직무 예시","url":"https://news.skhynix.co.kr/ambassador-job-log-ep1/"}],"related":["semiconductor-role-exploration","experience-portfolio-tip","semiconductor-interview-prep"]
+    }
+  }
+}

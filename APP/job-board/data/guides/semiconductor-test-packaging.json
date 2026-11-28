@@ -1,0 +1,54 @@
+{
+  "articles": {
+    "semiconductor-electrical-test": {
+      "updatedAt":"2026-11-28",
+      "intro":"전기적 테스트는 반도체가 요구된 입력에 대해 정해진 출력과 특성을 보이는지 확인하는 과정입니다. 테스트 결과는 선별뿐 아니라 설계·제조의 문제를 좁히는 단서가 됩니다.",
+      "sections":[
+        {"heading":"무엇을 확인하나요?","items":["기능: 정해진 동작을 수행하고 기대한 결과를 내는지 확인한다.","전기 특성: 전압, 전류, 동작 속도와 같은 값을 기준과 비교한다.","동작 조건: 온도나 전압 등 서로 다른 조건에서 요구 사항을 만족하는지 확인한다.","위치와 분포: 웨이퍼상 불량 위치, 제품군과 공정 이력을 함께 비교한다."]},
+        {"heading":"테스트 흐름","paragraphs":["웨이퍼 단계에서 다이를 검사하고, 다이를 분리해 패키징한 후에도 제품을 검사할 수 있습니다. 적용하는 검사와 순서는 제품과 제조 흐름에 따라 다릅니다. 모든 불량을 한 가지 검사로 찾을 수 있다고 가정하지 말고 어떤 결함을 검출할 수 있는지 평가해야 합니다."]},
+        {"heading":"면접에서 설명하기","questions":[{"question":"불량이 특정 웨이퍼 위치에 집중됐다면 어떻게 조사할까요?","answer":"위치 분포를 여러 웨이퍼와 공정 장비 이력에 비교하고 측정기 접촉 상태나 검사 조건도 확인합니다. 공정상 원인과 측정상 원인을 구분할 비교가 필요합니다.","followup":"서로 다른 장비에서 같은 형태가 반복되면 어떤 가설을 더 볼까요?"}]}
+      ],
+      "sources":[{"title":"Intel · 반도체 조립과 테스트","url":"https://www.intel.com/content/www/us/en/newsroom/tech101/manufacturing/how-silicon-die-become-chip-packages.html"},{"title":"SK하이닉스 · 분석·계측·검사","url":"https://news.skhynix.co.kr/ambassador-hypidia-1/"}],"related":["semiconductor-test-interface","semiconductor-process-yield","semiconductor-cmp-metrology"]
+    },
+    "semiconductor-test-interface": {
+      "updatedAt":"2026-11-28",
+      "intro":"테스트 장비가 칩의 단자에 신호를 주고 결과를 받으려면 칩과 장비 사이를 안정적으로 연결하는 부품이 필요합니다.",
+      "sections":[
+        {"heading":"주요 연결 부품","items":["프로브 카드: 웨이퍼 상태의 다이 단자에 접촉해 검사 장비와 연결한다.","테스트 소켓: 패키징된 제품과 검사 장비를 연결하는 데 사용된다.","보드와 접속 부품: 전원과 신호가 장비와 제품 사이를 오갈 수 있도록 돕는다."]},
+        {"heading":"왜 접촉 품질이 중요한가","paragraphs":["접촉이 불안정하거나 오염되면 제품의 실제 상태와 무관한 측정 오류가 발생할 수 있습니다. 고속 신호는 연결부의 전기적 특성에도 민감하므로 접촉 반복성, 마모, 신호 품질과 열 조건을 함께 봅니다."]},
+        {"heading":"문제 해결 질문","questions":[{"question":"같은 제품을 다시 검사했을 때 결과가 바뀐다면?","answer":"검사 조건과 장비 기록을 확인하고 접촉 부품의 상태, 오염과 위치를 점검합니다. 다른 소켓이나 장비, 기준 제품을 이용한 비교로 제품 자체의 문제와 검사 경로의 문제를 구분합니다.","followup":"부품을 바꿨을 때도 같은 결과가 반복되면 어떤 다음 비교가 필요할까요?"}]}
+      ],
+      "sources":[{"title":"Intel · 조립과 테스트","url":"https://www.intel.com/content/www/us/en/newsroom/tech101/manufacturing/how-silicon-die-become-chip-packages.html"}],"related":["semiconductor-electrical-test","semiconductor-packaging-equipment","semiconductor-process-yield"]
+    },
+    "semiconductor-packaging-equipment": {
+      "updatedAt":"2026-11-28",
+      "intro":"패키징은 제조된 다이를 외부와 연결하고 보호해 실제 시스템에 사용할 수 있도록 만드는 과정입니다. 전기 신호뿐 아니라 열과 기계적 신뢰성도 함께 고려합니다.",
+      "sections":[
+        {"heading":"제조 이후의 흐름","items":["웨이퍼에서 개별 다이를 분리한다.","다이를 기판이나 다른 다이와 연결한다.","외부 환경과 기계적 손상을 고려해 조립·보호한다.","전기적 기능과 외관을 검사해 요구 조건을 확인한다."]},
+        {"heading":"장비와 품질의 접점","paragraphs":["다이 가공과 이송, 연결 및 조립 과정에는 위치 정밀도와 오염 관리가 필요합니다. 외관 검사는 표면이나 연결부의 이상을 찾는 데 도움을 주지만 전기적 기능 시험을 대체하지는 않습니다. 검사 결과를 결함 위치와 공정 이력에 연결해 봅니다."]},
+        {"heading":"첨단 패키징을 공부할 때","paragraphs":["여러 다이를 가깝게 연결하거나 쌓는 구조에서는 연결 밀도, 신호 경로, 전력과 발열이 함께 중요해집니다. 한 기술의 이름을 외우기보다 어떤 연결 문제를 해결하는지와 검증이 필요한 항목을 먼저 정리하세요."]}
+      ],
+      "sources":[{"title":"Intel · 다이에서 패키지까지","url":"https://www.intel.com/content/www/us/en/newsroom/tech101/manufacturing/how-silicon-die-become-chip-packages.html"},{"title":"삼성 파운드리 · 패키징 협력","url":"https://semiconductor.samsung.com/foundry/safe/"}],"related":["semiconductor-osat-services","semiconductor-test-interface","semiconductor-memory-basics"]
+    },
+    "semiconductor-osat-services": {
+      "updatedAt":"2026-11-28",
+      "intro":"OSAT는 반도체 조립·패키징과 테스트를 외부 고객에게 제공하는 기업군을 가리킵니다. 사업 범위는 회사와 제품에 따라 다릅니다.",
+      "sections":[
+        {"heading":"고객에게 제공하는 일","items":["제조된 다이를 패키지 구조에 맞게 조립하고 연결한다.","제품과 사용 환경에 맞춰 전기적 특성과 기능을 검사한다.","고객 요구에 맞는 품질과 납기, 공정 안정성을 관리한다.","패키지 구조·재료·테스트 기술을 개발하거나 고객사와 함께 검토한다."]},
+        {"heading":"직무를 구분하기","paragraphs":["패키지 개발은 구조와 재료의 선택에, 공정기술은 조립 조건과 수율에, 테스트 직무는 검사 조건과 결과 분석에 초점을 둘 수 있습니다. 고객 기술이나 품질 직무는 고객 요구사항과 데이터 대응을 함께 다루기도 합니다."]},
+        {"heading":"기업 탐색 체크","items":["어떤 제품과 패키지 종류를 다루는가?", "기술 개발과 양산 운영 중 공고의 중심 업무는 무엇인가?", "측정·분석, 재료, 장비 또는 고객 대응 중 어떤 역량이 필요한가?"]}
+      ],
+      "sources":[{"title":"삼성 파운드리 · OSAT 협력 설명","url":"https://semiconductor.samsung.com/foundry/safe/"},{"title":"Intel · 조립과 테스트","url":"https://www.intel.com/content/www/us/en/newsroom/tech101/manufacturing/how-silicon-die-become-chip-packages.html"}],"related":["semiconductor-packaging-equipment","semiconductor-company-types","semiconductor-electrical-test"]
+    },
+    "semiconductor-multi-process-equipment": {
+      "updatedAt":"2026-11-28",
+      "intro":"일부 장비 기업은 여러 제조 단계에 쓰이는 장비와 공정 기술을 함께 제공합니다. 회사 이름만 외우기보다 지원 제품이 어느 공정의 어떤 문제를 해결하는지 살펴보세요.",
+      "sections":[
+        {"heading":"공정별 장비의 역할","items":["증착 장비: 도체나 절연체 등의 얇은 막을 만든다.","식각·세정 장비: 필요한 부분을 제거하고 표면을 정리한다.","노광 장비: 빛과 광학계를 이용해 패턴을 감광막에 전달한다.","검사·계측 장비: 결함과 치수를 확인해 공정 관리에 필요한 정보를 제공한다."]},
+        {"heading":"장비 회사의 직무","paragraphs":["기구·전기·제어 개발은 장비를 설계하고, 공정 응용은 고객의 목표 결과에 맞는 조건을 검토합니다. 설치와 서비스 담당자는 장비 상태를 확인하고 고객 현장에서 문제를 해결합니다. 구체적인 업무 비중은 회사와 제품별 공고를 확인해야 합니다."]},
+        {"heading":"조사해 볼 것","items":["회사의 제품이 증착·식각·세정·검사 중 어느 단계에 쓰이는가?", "장비 결과를 고객이 무엇으로 평가하는가?", "공고가 요구하는 전공·분석 도구·현장 업무는 무엇인가?"]}
+      ],
+      "sources":[{"title":"Lam Research · 공정별 제품","url":"https://www.lamresearch.com/products/our-products/"},{"title":"ASML · 노광의 원리","url":"https://www.asml.com/en/technology/lithography-principles"}],"related":["semiconductor-equipment-role","semiconductor-deposition","semiconductor-etch-clean"]
+    }
+  }
+}

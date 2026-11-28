@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="산업, 직무, 준비 주제별 취업 자료를 찾아보세요.">
+    <title>취업 준비 자료 | 커리어맵</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./details.css">
+    <link rel="stylesheet" href="./pages.css">
+    <script src="./config.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="커리어맵 홈"><span class="brand-mark">C</span><span>career<span class="brand-accent">map</span></span></a>
+      <nav aria-label="주요 메뉴"><a href="./jobs.html">채용 공고</a><a href="./resources.html" aria-current="page">취업 준비 자료</a><a href="./community.html">커뮤니티</a></nav>
+      <a class="header-link" href="./index.html">서비스 홈</a>
+    </header>
+    <main id="top" class="listing-page">
+      <section id="guides" class="content-section guides-section">
+        <div class="section-heading"><div><p class="eyebrow">CAREER RESOURCES</p><h1>취업 준비 자료</h1><p class="section-subtitle">관심 분야와 준비 단계에 맞는 자료를 찾아보세요.</p></div></div>
+        <div class="guide-filter-group"><p class="guide-filter-label">분야</p><div id="guide-industries" class="guide-categories" role="group" aria-label="준비 자료 분야"></div></div>
+        <div class="semiconductor-hub-intro" id="semiconductor-intro" hidden>
+          <div class="semiconductor-hub-copy"><p class="eyebrow">INDUSTRY AT A GLANCE</p><h2>반도체 분야를<br>차근차근 알아보기</h2><p>설계부터 제조, 소재·장비, 테스트, 패키징까지. 관심 있는 분야의 원리와 직무를 살펴보세요.</p></div>
+          <img class="semiconductor-hub-art" src="./assets/semiconductor-ecosystem.png" alt="칩 설계, 웨이퍼 제조, 소재·장비 공급, 테스트와 패키징이 연결된 반도체 산업 생태계 도식">
+        </div>
+        <div class="guide-controls">
+          <label class="guide-search"><span class="sr-only">준비 자료 검색</span><input id="guide-search" type="search" placeholder="자료 제목, 분야, 키워드 검색" autocomplete="off"></label>
+          <p class="guide-result-count" aria-live="polite"><strong id="guide-result-count">0</strong>개 자료</p>
+        </div>
+        <div class="guide-filter-group"><p class="guide-filter-label">준비 주제</p><div id="guide-categories" class="guide-categories" role="group" aria-label="준비 자료 주제"></div></div>
+        <div class="guide-grid" id="guide-list"></div>
+        <p class="empty-state" id="guide-empty-state" hidden>검색 조건에 맞는 자료가 없습니다.<br><button id="reset-guide-filters" class="text-button">분야·주제·검색어 초기화</button></p>
+        <p class="data-note">산업·기업 정보는 참고 출처와 각 기업의 공식 안내에서 최신 내용을 확인하세요.</p>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="./index.html"><span class="brand-mark">C</span><span>career<span class="brand-accent">map</span></span></a><p>산업과 직무 이해를 돕는 독립적인 취업 준비 자료입니다.</p><span>© 2026 career map</span></footer>
+  </body>
+</html>

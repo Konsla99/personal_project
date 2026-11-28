@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="직무, 산업, 경력 조건별 채용 공고를 검색하세요.">
+    <title>채용 공고 | 커리어맵</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./details.css">
+    <link rel="stylesheet" href="./pages.css">
+    <script src="./config.js" defer></script>
+    <script type="module" src="./ads.js"></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="커리어맵 홈"><span class="brand-mark">C</span><span>career<span class="brand-accent">map</span></span></a>
+      <nav aria-label="주요 메뉴"><a href="./jobs.html" aria-current="page">채용 공고</a><a href="./resources.html">취업 준비 자료</a><a href="./community.html">커뮤니티</a></nav>
+      <a class="header-link" href="./index.html">서비스 홈</a>
+    </header>
+    <main id="top" class="listing-page">
+      <section id="jobs" class="content-section jobs-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">OPEN POSITIONS</p><h1>채용 공고</h1><p class="section-subtitle">관심 산업과 직무에 맞춰 기회를 살펴보세요.</p></div>
+          <p class="result-count"><strong id="result-count">0</strong>개의 공고</p>
+        </div>
+        <div class="browse-by">
+          <div class="browse-heading"><span aria-hidden="true">✦</span><div><strong>분야로 빠르게 찾아보기</strong><p>관심 직무나 산업을 선택해 공고를 모아보세요.</p></div></div>
+          <div class="category-tabs" role="tablist" aria-label="분류 기준"><button class="category-tab is-active" role="tab" aria-selected="true" data-taxonomy="occupations">직무별</button><button class="category-tab" role="tab" aria-selected="false" data-taxonomy="industries">산업별</button></div>
+          <div class="category-chips" id="category-chips" aria-label="직무·산업 분류"></div>
+        </div>
+        <div class="filters" role="search">
+          <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">공고 검색</span><input id="search" type="search" placeholder="회사, 직무, 키워드 검색" autocomplete="off"></label>
+          <label><span class="sr-only">산업군</span><select id="industry"><option value="">전체 산업</option></select></label>
+          <label><span class="sr-only">경력 구분</span><select id="experience"><option value="">경력 전체</option><option>신입</option><option>경력</option><option>인턴</option></select></label>
+          <label><span class="sr-only">고용 형태</span><select id="employment"><option value="">고용 형태</option><option>정규직</option><option>계약직</option><option>인턴</option></select></label>
+          <label><span class="sr-only">정렬</span><select id="sort"><option value="latest">최근 확인순</option><option value="deadline">마감 임박순</option></select></label>
+        </div>
+        <div class="active-filters" id="active-filters" aria-live="polite"></div>
+        <div class="ad-slot" data-ad-placement="listing-top" aria-label="광고" hidden></div>
+        <div class="job-list" id="job-list" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>조건에 맞는 공고가 없습니다.<br><button id="reset-filters" class="text-button">검색 조건 초기화</button></p>
+        <div class="ad-slot" data-ad-placement="listing-bottom" aria-label="광고" hidden></div>
+        <p class="data-note"><span aria-hidden="true">ⓘ</span> 공고 정보는 각 기업의 공식 채용 페이지에서 최종 확인해 주세요.</p>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="./index.html"><span class="brand-mark">C</span><span>career<span class="brand-accent">map</span></span></a><p>공고 원문은 각 기업의 공식 페이지에서 확인하세요.</p><span>© 2026 career map</span></footer>
+  </body>
+</html>
