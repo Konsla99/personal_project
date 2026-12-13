@@ -186,6 +186,34 @@
                 </Border>
                 <ContentControl x:Name="ViewHost" Grid.Row="2" />
             </Grid>
+            <GridSplitter x:Name="TaskDetailsPanelSplitter" Grid.Column="3" Width="12"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                          ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
+                          ShowsPreview="False" Background="Transparent" Cursor="SizeWE"
+                          Focusable="True" DragCompleted="TaskDetailsPanelSplitter_DragCompleted"
+                          ToolTip="{loc:Translate TaskDetailsPanel_Resize}"
+                          AutomationProperties.Name="{loc:Translate TaskDetailsPanel_Resize}">
+                <GridSplitter.Template>
+                    <ControlTemplate TargetType="{x:Type GridSplitter}">
+                        <Grid Background="{TemplateBinding Background}">
+                            <Border x:Name="Grip" Width="3" Height="44" CornerRadius="2"
+                                    Background="#CBD5E1" HorizontalAlignment="Center"
+                                    VerticalAlignment="Center" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Grip" Property="Background" Value="#718096" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="Grip" Property="Background" Value="#405ED0" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Grip" Property="Visibility" Value="Collapsed" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </GridSplitter.Template>
+            </GridSplitter>
             <views:SelectedTaskDetailsPanel x:Name="TaskDetailsPanel" Grid.Column="4" />
             <Button x:Name="ExpandTaskDetailsPanelButton" Grid.Column="4" Content="‹"
                     Style="{StaticResource ActionButtonStyle}" Width="34" Height="42" Padding="0"

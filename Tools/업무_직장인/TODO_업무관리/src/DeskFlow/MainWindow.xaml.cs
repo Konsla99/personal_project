@@ -114,6 +114,26 @@ public partial class MainWindow : Window
     {
         _userSettings = settings;
         ApplyPanelLayout();
+        SavePanelSettings();
+    }
+
+    private void TaskDetailsPanelSplitter_DragCompleted(object sender, DragCompletedEventArgs e)
+    {
+        if (_userSettings.IsTaskDetailsPanelCollapsed)
+            return;
+
+        _userSettings = _userSettings with
+        {
+            TaskDetailsPanelWidth = Math.Clamp(
+                TaskDetailsPanelColumn.ActualWidth,
+                UserInterfaceSettings.MinimumTaskDetailsPanelWidth,
+                UserInterfaceSettings.MaximumTaskDetailsPanelWidth)
+        };
+        SavePanelSettings();
+    }
+
+    private void SavePanelSettings()
+    {
         try
         {
             _userSettingsStore.Save(_userSettings);
@@ -137,7 +157,20 @@ public partial class MainWindow : Window
         ContextPanel.Visibility = contextPanelCollapsed ? Visibility.Collapsed : Visibility.Visible;
         ExpandContextPanelButton.Visibility = contextPanelCollapsed ? Visibility.Visible : Visibility.Collapsed;
 
-        TaskDetailsPanelColumn.Width = new GridLength(taskDetailsPanelCollapsed ? 42 : 320);
+        TaskDetailsPanelColumn.MinWidth = taskDetailsPanelCollapsed
+            ? 42
+            : UserInterfaceSettings.MinimumTaskDetailsPanelWidth;
+        TaskDetailsPanelColumn.MaxWidth = taskDetailsPanelCollapsed
+            ? 42
+            : UserInterfaceSettings.MaximumTaskDetailsPanelWidth;
+        TaskDetailsPanelColumn.Width = new GridLength(taskDetailsPanelCollapsed
+            ? 42
+            : Math.Clamp(_userSettings.TaskDetailsPanelWidth,
+                UserInterfaceSettings.MinimumTaskDetailsPanelWidth,
+                UserInterfaceSettings.MaximumTaskDetailsPanelWidth));
+        TaskDetailsPanelSplitter.Visibility = taskDetailsPanelCollapsed
+            ? Visibility.Collapsed
+            : Visibility.Visible;
         TaskDetailsPanel.Visibility = taskDetailsPanelCollapsed ? Visibility.Collapsed : Visibility.Visible;
         ExpandTaskDetailsPanelButton.Visibility = taskDetailsPanelCollapsed ? Visibility.Visible : Visibility.Collapsed;
     }

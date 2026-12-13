@@ -196,4 +196,5 @@
 <data name="Startup_ChangeFailed" xml:space="preserve"><value>자동 실행 설정을 변경하지 못했습니다: {0}</value></data>
 <data name="Settings_Title" xml:space="preserve"><value>설정</value></data>
 <data name="Startup_EnabledByPolicy" xml:space="preserve"><value>PC 정책에 따라 자동 실행이 항상 켜져 있어 앱에서 끌 수 없습니다.</value></data>
+<data name="TaskDetailsPanel_Resize" xml:space="preserve"><value>업무 상세 패널 너비 조절</value></data>
 </root>

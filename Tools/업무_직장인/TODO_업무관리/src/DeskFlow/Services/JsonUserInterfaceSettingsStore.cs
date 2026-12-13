@@ -5,9 +5,14 @@ namespace DeskFlow.Services;
 
 public sealed record UserInterfaceSettings
 {
+    public const double DefaultTaskDetailsPanelWidth = 320;
+    public const double MinimumTaskDetailsPanelWidth = 240;
+    public const double MaximumTaskDetailsPanelWidth = 500;
+
     public string LanguageCode { get; init; } = "ko";
     public bool IsWorkspaceContextPanelCollapsed { get; init; }
     public bool IsTaskDetailsPanelCollapsed { get; init; }
+    public double TaskDetailsPanelWidth { get; init; } = DefaultTaskDetailsPanelWidth;
 }
 
 public sealed class JsonUserInterfaceSettingsStore
@@ -32,7 +37,11 @@ public sealed class JsonUserInterfaceSettingsStore
             using var stream = File.OpenRead(_path);
             var settings = JsonSerializer.Deserialize<UserInterfaceSettings>(stream, Options)
                            ?? new UserInterfaceSettings();
-            return settings with { LanguageCode = NormalizeLanguageCode(settings.LanguageCode) };
+            return settings with
+            {
+                LanguageCode = NormalizeLanguageCode(settings.LanguageCode),
+                TaskDetailsPanelWidth = NormalizeTaskDetailsPanelWidth(settings.TaskDetailsPanelWidth)
+            };
         }
         catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
         {
@@ -51,7 +60,11 @@ public sealed class JsonUserInterfaceSettingsStore
         {
             using (var stream = File.Create(temporaryPath))
                 JsonSerializer.Serialize(stream,
-                    settings with { LanguageCode = NormalizeLanguageCode(settings.LanguageCode) }, Options);
+                    settings with
+                    {
+                        LanguageCode = NormalizeLanguageCode(settings.LanguageCode),
+                        TaskDetailsPanelWidth = NormalizeTaskDetailsPanelWidth(settings.TaskDetailsPanelWidth)
+                    }, Options);
 
             File.Move(temporaryPath, _path, overwrite: true);
         }
@@ -64,4 +77,14 @@ public sealed class JsonUserInterfaceSettingsStore
 
     private static string NormalizeLanguageCode(string? languageCode)
         => string.Equals(languageCode, "en", StringComparison.OrdinalIgnoreCase) ? "en" : "ko";
+
+    private static double NormalizeTaskDetailsPanelWidth(double width)
+    {
+        if (!double.IsFinite(width))
+            return UserInterfaceSettings.DefaultTaskDetailsPanelWidth;
+
+        return Math.Clamp(width,
+            UserInterfaceSettings.MinimumTaskDetailsPanelWidth,
+            UserInterfaceSettings.MaximumTaskDetailsPanelWidth);
+    }
 }
