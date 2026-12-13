@@ -1,6 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.ComponentModel;
+using DeskFlow.Controls;
 using DeskFlow.Models;
 using DeskFlow.Services;
 
@@ -10,12 +12,30 @@ public partial class TaskListView : UserControl, ITaskView
 {
     private readonly HashSet<Guid> _expandedItemIds = [];
     private bool _restoringSelection;
+    private ScrollViewer? _taskTreeScrollViewer;
 
     public WorkItem? SelectedItem => (TaskTree.SelectedItem as WorkItemViewNode)?.Item;
     public IReadOnlySet<Guid> ExpandedItemIds => _expandedItemIds;
     public event Action? SelectionChanged;
 
-    public TaskListView() => InitializeComponent();
+    public TaskListView()
+    {
+        InitializeComponent();
+        TaskTree.Loaded += TaskTree_Loaded;
+        TaskTree.PreviewMouseWheel += TaskTree_PreviewMouseWheel;
+    }
+
+    private void TaskTree_Loaded(object sender, RoutedEventArgs e)
+    {
+        TaskTree.ApplyTemplate();
+        _taskTreeScrollViewer = MouseWheelSpeedRouter.FindDescendantScrollViewer(TaskTree);
+    }
+
+    private void TaskTree_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (_taskTreeScrollViewer is { } scrollViewer)
+            MouseWheelSpeedRouter.ApplyMultiplierAndHandle(e, 2, scrollViewer);
+    }
 
     public void SetItems(
         IReadOnlyCollection<WorkItem> allItems,

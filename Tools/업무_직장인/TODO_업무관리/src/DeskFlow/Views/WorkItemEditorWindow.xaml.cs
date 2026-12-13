@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Collections.ObjectModel;
 using System.IO;
 using Microsoft.Win32;
+using DeskFlow.Controls;
 using DeskFlow.Models;
 using DeskFlow.Services;
 
@@ -26,6 +27,7 @@ public partial class WorkItemEditorWindow : Window
         string? initialStatusId = null)
     {
         InitializeComponent();
+        EditorScrollViewer.PreviewMouseWheel += (_, e) => MouseWheelSpeedRouter.ApplyMultiplierForOuterViewer(e, 2, EditorScrollViewer);
         Language = System.Windows.Markup.XmlLanguage.GetLanguage(LocalizationService.Current.Culture.IetfLanguageTag);
         _draftWorkspace = workspace.Copy();
         _fixedParentId = fixedParentId;
